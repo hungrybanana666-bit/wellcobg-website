@@ -263,7 +263,7 @@ body {
    ========================================================================== */
 .hero-runway {
   position: relative;
-  height: 240vh;
+  height: 165vh;
   background: var(--void);
 }
 .hero-sticky {
@@ -276,12 +276,14 @@ body {
   flex-direction: column;
   justify-content: space-between;
   padding: 112px var(--gutter) 32px;
+  will-change: transform;
 }
 #scroll-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
   display: block;
   z-index: 0;
 }

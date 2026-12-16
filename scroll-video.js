@@ -22,27 +22,15 @@
   let useSequence = false;
 
   function resizeCanvas() {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(rect.width * dpr);
-    canvas.height = Math.floor(rect.height * dpr);
+    // Match native 1280x720 WebP frame resolution (4x faster paint, CSS object-fit:cover handles full-bleed)
+    canvas.width = 1280;
+    canvas.height = 720;
     drawCurrent();
   }
 
-  function drawCover(img, zoom = 1.0) {
+  function drawCover(img) {
     if (!img || !img.complete || !img.naturalWidth) return;
-    const cw = canvas.width;
-    const ch = canvas.height;
-    const iw = img.naturalWidth;
-    const ih = img.naturalHeight;
-    const scale = Math.max(cw / iw, ch / ih) * zoom;
-    const dw = iw * scale;
-    const dh = ih * scale;
-    const dx = (cw - dw) / 2;
-    const dy = (ch - dh) / 2;
-    ctx.fillStyle = '#06080c';
-    ctx.fillRect(0, 0, cw, ch);
-    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
   }
 
   function drawCurrent(heroProg = 0) {
@@ -90,8 +78,8 @@
 
     if (typeof Lenis !== 'undefined' && !reducedMotion) {
       const lenis = new Lenis({
-        lerp: 0.085,
-        wheelMultiplier: 1.0,
+        lerp: 0.16,
+        wheelMultiplier: 1.35,
         smoothTouch: false,
       });
       lenis.on('scroll', () => {
