@@ -128,6 +128,20 @@
       },
     });
 
+    // Also sync on direct window scroll (programmatic jumps / mobile touch)
+    window.addEventListener('scroll', () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.min(1, Math.max(0, window.scrollY / max));
+      if (useSequence && frameCount > 1) {
+        const next = Math.min(frameCount - 1, Math.max(0, Math.round(p * (frameCount - 1))));
+        if (next !== currentFrame) {
+          currentFrame = next;
+          drawCurrent(p);
+        }
+      }
+      updateHud(p);
+    }, { passive: true });
+
     // Subtle reveal animations for cards
     gsap.utils.toArray('.reveal').forEach((el) => {
       gsap.from(el, {
