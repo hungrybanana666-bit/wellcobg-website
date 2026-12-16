@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wellco BD Electromechanical Co. Ltd. — Industrial Solar PV EPC &amp; Building MEP | Dhaka, Bangladesh</title>
-  <meta name="description" content="Wellco BD Electromechanical Co. Ltd. (wellcobd.com) — Industrial Solar PV &amp; Energy Storage EPC, Building MEP Installation, and Local Dhaka 25-Year O&amp;M Support in Bangladesh. Contact Dominic Chow (+852 6361 3177)." />
+  <title>Wellco BD Electromechanical Co. Ltd. — Industrial Solar EPC &amp; Building MEP | Dhaka, Bangladesh</title>
+  <meta name="description" content="Wellco BD Electromechanical Co. Ltd. (wellcobd.com) — Industrial Solar PV &amp; Energy Storage EPC, Building MEP Installation, and Local Dhaka 25-Year O&amp;M Support. Contact Dominic Chow (+852 6361 3177)." />
   <link rel="icon" type="image/png" href="assets/logos/wellco_logo.png" />
 
-  <!-- Fonts -->
+  <!-- European Architectural Typography: Instrument Sans + IBM Plex Mono + Noto Sans SC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 
@@ -43,456 +43,534 @@
   </script>
 </head>
 <body>
-  <!-- Preloader -->
+  <!-- Minimal Architectural Preloader -->
   <div id="preloader">
-    <img src="assets/logos/wellco_logo.png" alt="Wellco BD Logo" class="loader-logo" />
+    <div class="loader-wordmark">WELLCO BD</div>
     <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
-    <div class="loader-pct" id="loader-pct">WELLCO BD · INITIALIZING</div>
+    <div class="loader-pct" id="loader-pct">LOADING 0%</div>
   </div>
 
-  <!-- Fixed Scroll-Scrubbed 3D Video Canvas -->
-  <div class="canvas-stage" aria-hidden="true">
-    <canvas id="scroll-canvas"></canvas>
-    <div class="canvas-vignette"></div>
-  </div>
-
-  <!-- Scroll Progress Bar & Telemetry HUD -->
   <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
-  <div class="hud-telemetry">
-    <span class="hud-dot"></span>
-    <span id="hud-chapter">01 / AERIAL SOLAR OVERVIEW</span>
-  </div>
 
-  <!-- Floating Glass Navbar -->
-  <header class="navbar">
-    <a href="#top" class="brand">
+  <!-- FAERS-Style Modular Floating Top Navigation -->
+  <header class="nav-shell">
+    <a href="#top" class="nav-pill brand-pill">
       <img src="assets/logos/wellco_logo.png" alt="Wellco BD" />
-      <div class="brand-text">
-        <span class="brand-name">WELLCO BD</span>
-        <span class="brand-sub">SOLAR EPC · BUILDING MEP</span>
-      </div>
+      <span>WELLCO BD</span>
+      <span class="brand-dot" aria-hidden="true"></span>
     </a>
-    <nav class="nav-links">
+
+    <nav class="nav-pill nav-center">
       <a href="#capabilities" data-i18n="nav_cap">Capabilities</a>
-      <a href="#after-sales" data-i18n="nav_after">After-Sales &amp; O&amp;M</a>
+      <a href="#workflow" data-i18n="nav_flow">EPC Process</a>
+      <a href="#after-sales" data-i18n="nav_after">After-Sales</a>
       <a href="#projects" data-i18n="nav_proj">Projects</a>
       <a href="#partners" data-i18n="nav_brands">Partners</a>
-      <a href="#contact" data-i18n="nav_contact">Location &amp; Contact</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
     </nav>
-    <div class="nav-actions">
-      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch Language">中文</button>
-      <a href="downloads/Wellco-BD_Company-Profile_EN-CN.pdf" download class="btn btn-glass btn-hide-sm" data-i18n="btn_pdf">Profile PDF</a>
-      <a href="https://wa.me/85263613177?text=Hello%20Dominic%2C%20I%20would%20like%20to%20discuss%20a%20Solar%20EPC%20%2F%20MEP%20project%20with%20Wellco%20BD." target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn_wa">WhatsApp</a>
+
+    <div class="nav-right">
+      <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch Language">中文</button>
+      <a href="https://wa.me/85263613177?text=Hello%20Dominic%2C%20I%20would%20like%20to%20discuss%20a%20Solar%20EPC%20%2F%20MEP%20project%20with%20Wellco%20BD." target="_blank" rel="noopener" class="btn-faers">
+        <span data-i18n="btn_wa">Contact Dominic</span>
+        <span class="disc">→</span>
+      </a>
     </div>
   </header>
 
   <main id="top">
-    <!-- SECTION 1: HERO -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-badge" data-i18n="hero_badge">LOCAL BANGLADESH REGISTERED EPC &amp; MEP PARTNER</div>
-        <h1>
-          <span data-i18n="hero_h1_a">Industrial Solar EPC &amp; Building MEP.</span><br />
-          <span class="accent" data-i18n="hero_h1_b">Engineered for 25-Year Reliability.</span>
-        </h1>
-        <p class="hero-lead" data-i18n="hero_lead">
-          Wellco BD Electromechanical Co. Ltd. delivers zero-disruption rooftop solar PV, energy storage, and full building MEP systems for Bangladesh factories — backed by our local Dhaka Baridhara DOHS engineering and 48-hour after-sales team.
-        </p>
-        <div class="hero-cta">
-          <a href="https://wa.me/85263613177?text=Hello%20Dominic%2C%20I%20would%20like%20to%20schedule%20a%20factory%20solar%20assessment%20with%20Wellco%20BD." target="_blank" rel="noopener" class="btn btn-primary" data-i18n="hero_cta_wa">WhatsApp Dominic Chow (+852 6361 3177)</a>
-          <a href="downloads/Wellco-BD_Company-Profile_EN-CN.pdf" download class="btn btn-glass" data-i18n="hero_cta_pdf">Download 24-Page Company Profile (PDF)</a>
-        </div>
+    <!-- ==================================================================
+         PINNED 3D SCROLL-SCRUBBED VIDEO HERO RUNWAY (140 Google Flow Frames)
+         ================================================================== -->
+    <section class="hero-runway" id="hero-runway">
+      <div class="hero-sticky">
+        <canvas id="scroll-canvas" aria-hidden="true"></canvas>
+        <div class="hero-scrim" aria-hidden="true"></div>
 
-        <div class="kpi-grid reveal">
-          <div class="glass-card">
-            <div class="kpi-val" data-i18n="kpi1_v">2 Core Lines</div>
-            <div class="kpi-label" data-i18n="kpi1_l">Building MEP + Solar PV &amp; BESS</div>
-            <div class="kpi-desc" data-i18n="kpi1_d">Deep HT/LT electrical engineering foundation</div>
+        <div></div>
+
+        <div class="hero-center">
+          <div class="hero-kicker">
+            <span class="brand-dot"></span>
+            <span data-i18n="hero_badge">DHAKA, BANGLADESH · RJSC NO. C-211045/2026</span>
           </div>
-          <div class="glass-card">
-            <div class="kpi-val" data-i18n="kpi2_v">End-to-End EPC</div>
-            <div class="kpi-label" data-i18n="kpi2_l">Design · Supply · Install · O&amp;M</div>
-            <div class="kpi-desc" data-i18n="kpi2_d">Single point of accountability from survey to grid</div>
-          </div>
-          <div class="glass-card">
-            <div class="kpi-val" data-i18n="kpi3_v">3 Countries</div>
-            <div class="kpi-label" data-i18n="kpi3_l">Bangladesh · China · Laos</div>
-            <div class="kpi-desc" data-i18n="kpi3_d">Cross-border delivery &amp; Tier-1 OEM supply</div>
-          </div>
-          <div class="glass-card">
-            <div class="kpi-val" data-i18n="kpi4_v">Dhaka HQ</div>
-            <div class="kpi-label" data-i18n="kpi4_l">Baridhara DOHS Local Office</div>
-            <div class="kpi-desc" data-i18n="kpi4_d">On-the-ground engineers &amp; warranty support</div>
+          <h1>
+            <span data-i18n="hero_h1_a">Industrial Power.</span><br />
+            <span data-i18n="hero_h1_b">Local Engineering Control.</span>
+          </h1>
+          <p data-i18n="hero_lead">
+            Turnkey rooftop solar PV, energy storage, and building MEP systems for Bangladesh factories — backed by our local Dhaka Baridhara DOHS engineering and 48-hour after-sales team.
+          </p>
+          <div class="hero-actions">
+            <a href="https://wa.me/85263613177?text=Hello%20Dominic%2C%20I%20would%20like%20to%20schedule%20a%20factory%20solar%20assessment%20with%20Wellco%20BD." target="_blank" rel="noopener" class="btn-faers accent">
+              <span data-i18n="hero_cta_wa">WhatsApp Dominic Chow</span>
+              <span class="disc">→</span>
+            </a>
+            <a href="downloads/Wellco-BD_Company-Profile_EN-CN.pdf" download class="btn-ghost" data-i18n="hero_cta_pdf">
+              Download 24-Page Profile (PDF) ↓
+            </a>
           </div>
         </div>
 
-        <div class="scroll-cue">
-          <span class="scroll-line"></span>
-          <span data-i18n="scroll_cue">SCROLL TO EXPLORE · 3D INTERACTIVE SHOWCASE</span>
+        <div class="hero-bottom">
+          <div class="hero-frame-readout" id="frame-readout">3D AERIAL SEQUENCE · 001 / 140</div>
+          <div data-i18n="scroll_cue">SCROLL DOWN TO FLY THROUGH ↓</div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: CAPABILITIES & BANGLADESH CREDENTIALS -->
-    <section id="capabilities">
-      <div class="container">
-        <div class="kicker" data-i18n="s1_kicker">01 / CAPABILITIES &amp; BANGLADESH CREDENTIALS</div>
-        <h2 class="sec-title" data-i18n="s1_title">Dual Engineering Engines. Locally Registered in Bangladesh.</h2>
-        <p class="sec-sub" data-i18n="s1_sub">
-          Unlike small solar-only installers, Wellco BD combines utility-scale Building MEP expertise with Tier-1 Solar PV &amp; BESS engineering — ensuring safe HT/LT grid synchronization and full buyer-audit compliance.
+    <!-- ==================================================================
+         01 / ARCHITECTURAL OVERVIEW & BANGLADESH CREDENTIALS (White Band)
+         ================================================================== -->
+    <section class="band band-white" id="capabilities">
+      <div class="inner">
+        <div class="sec-index">
+          <span data-i18n="s1_kicker">01 / CAPABILITIES &amp; LOCAL CREDENTIALS</span>
+          <span>WELLCO BD ELECTROMECHANICAL CO. LTD.</span>
+        </div>
+
+        <h2 class="editorial-h2 reveal">
+          <span data-i18n="s1_title">Dual engineering engines,</span>
+          <span class="tone-muted" data-i18n="s1_title_b">locally registered and accountable in Bangladesh.</span>
+        </h2>
+        <p class="editorial-lead reveal" data-i18n="s1_sub">
+          Unlike small solar-only installers, Wellco BD unites heavy-industrial Building MEP experience with Tier-1 Solar PV &amp; BESS engineering — guaranteeing safe HT/LT grid synchronization and export-garment buyer compliance.
         </p>
 
-        <div class="two-col reveal">
-          <div class="glass-card engine-card">
-            <div class="engine-img-wrap">
-              <img src="assets/img/hw_switchgear.webp" alt="Industrial HT/LT Switchgear &amp; MEP" loading="lazy" />
-            </div>
-            <div class="engine-body">
-              <span class="engine-tag">01 · BUILDING SYSTEMS</span>
-              <h3 data-i18n="eng1_t">Building MEP Installation</h3>
-              <ul class="check-list">
-                <li>HT/LT Electrical, ELV, Switchgear &amp; Distribution Panels</li>
-                <li>Industrial Fire Protection, Hydrants &amp; Plumbing Networks</li>
-                <li>HVAC Ductwork, Chillers &amp; Factory Ventilation Balancing</li>
-                <li>Clash-Free Pipe Coordination &amp; Inspection-Ready Handover</li>
-              </ul>
+        <!-- FAERS 4-Up Superellipse Bento -->
+        <div class="faers-bento reveal">
+          <div class="bento-card">
+            <div class="bento-icon"><span class="bento-dot"></span></div>
+            <div>
+              <div class="bento-val" data-i18n="kpi1_v">2 Core Lines</div>
+              <div class="bento-label" data-i18n="kpi1_l">Building MEP + Solar PV &amp; BESS</div>
+              <div class="bento-sub" data-i18n="kpi1_d">HT/LT electrical engineering depth</div>
             </div>
           </div>
+          <div class="bento-card">
+            <div class="bento-icon"><span class="bento-dot"></span></div>
+            <div>
+              <div class="bento-val" data-i18n="kpi2_v">End-to-End EPC</div>
+              <div class="bento-label" data-i18n="kpi2_l">Design · Supply · Install · O&amp;M</div>
+              <div class="bento-sub" data-i18n="kpi2_d">Single contract accountability</div>
+            </div>
+          </div>
+          <div class="bento-card">
+            <div class="bento-icon"><span class="bento-dot"></span></div>
+            <div>
+              <div class="bento-val" data-i18n="kpi3_v">3 Countries</div>
+              <div class="bento-label" data-i18n="kpi3_l">Bangladesh · China · Laos</div>
+              <div class="bento-sub" data-i18n="kpi3_d">Cross-border delivery &amp; OEM supply</div>
+            </div>
+          </div>
+          <div class="bento-card">
+            <div class="bento-icon"><span class="bento-dot"></span></div>
+            <div>
+              <div class="bento-val" data-i18n="kpi4_v">Dhaka HQ</div>
+              <div class="bento-label" data-i18n="kpi4_l">Baridhara DOHS Local Office</div>
+              <div class="bento-sub" data-i18n="kpi4_d">On-site engineers &amp; warranty team</div>
+            </div>
+          </div>
+        </div>
 
-          <div class="glass-card engine-card">
-            <div class="engine-img-wrap">
-              <img src="assets/img/hw_roof.webp" alt="Industrial Rooftop Solar PV EPC" loading="lazy" />
-            </div>
-            <div class="engine-body">
-              <span class="engine-tag">02 · ENERGY SYSTEMS</span>
-              <h3 data-i18n="eng2_t">Solar PV &amp; Energy Storage EPC</h3>
-              <ul class="check-list">
-                <li>MW-Scale Garment Factory &amp; Industrial Rooftop Solar PV</li>
-                <li>Non-Penetrating Color-Steel Clamps &amp; Cyclone-Rated Ballast</li>
-                <li>Smart String Inverters (Up to 98% Efficiency) &amp; BESS Ready</li>
-                <li>Zero-Disruption HT/LT &amp; Diesel Generator Synchronization</li>
+        <!-- Dual Engineering Engines -->
+        <div class="engines-grid reveal">
+          <article class="engine-panel">
+            <div class="engine-photo"><img src="assets/img/hw_switchgear.webp" alt="Industrial HT/LT Switchgear &amp; MEP" loading="lazy" /></div>
+            <div class="engine-copy">
+              <div class="engine-code">01 · BUILDING SYSTEMS</div>
+              <h3 data-i18n="eng1_t">Building MEP Installation</h3>
+              <ul class="spec-list">
+                <li><span>01</span><span>HT/LT Electrical, ELV, Switchgear &amp; Distribution Panels</span></li>
+                <li><span>02</span><span>Industrial Fire Protection, Hydrants &amp; Plumbing</span></li>
+                <li><span>03</span><span>HVAC Ductwork, Chillers &amp; Factory Ventilation</span></li>
+                <li><span>04</span><span>Clash-Free Coordination &amp; Inspection Handover</span></li>
               </ul>
             </div>
-          </div>
+          </article>
+
+          <article class="engine-panel">
+            <div class="engine-photo"><img src="assets/img/hw_roof.webp" alt="Industrial Rooftop Solar PV EPC" loading="lazy" /></div>
+            <div class="engine-copy">
+              <div class="engine-code">02 · ENERGY SYSTEMS</div>
+              <h3 data-i18n="eng2_t">Solar PV &amp; Energy Storage EPC</h3>
+              <ul class="spec-list">
+                <li><span>01</span><span>MW-Scale RMG &amp; Industrial Rooftop Solar PV</span></li>
+                <li><span>02</span><span>Non-Penetrating Color-Steel Clamps &amp; Cyclone Ballast</span></li>
+                <li><span>03</span><span>Smart String Inverters (Up to 98% Eff.) &amp; BESS</span></li>
+                <li><span>04</span><span>Zero-Disruption HT/LT &amp; Diesel Generator Sync</span></li>
+              </ul>
+            </div>
+          </article>
         </div>
 
         <!-- Verified Local Bangladesh Credentials -->
-        <div class="cred-strip reveal">
-          <div class="cred-item">
-            <strong>✓ RJSC Incorporated Ltd.</strong>
-            <span>No. C-211045/2026 under Companies Act (Act XVIII) of 1994</span>
+        <div class="cred-row reveal">
+          <div class="cred-cell">
+            <div class="mono-tag"><span class="bento-dot"></span> VERIFIED</div>
+            <strong>RJSC Incorporated Ltd.</strong>
+            <p>No. C-211045/2026 under Companies Act (Act XVIII) of 1994</p>
           </div>
-          <div class="cred-item">
-            <strong>✓ DNCC Engineering Firm</strong>
-            <span>Dhaka North City Corporation Registered Import, Export &amp; Engineering</span>
+          <div class="cred-cell">
+            <div class="mono-tag"><span class="bento-dot"></span> LICENSED</div>
+            <strong>DNCC Engineering Firm</strong>
+            <p>Dhaka North City Corporation Import, Export &amp; Engineering</p>
           </div>
-          <div class="cred-item">
-            <strong>✓ Tax &amp; Banking Ready</strong>
-            <span>Bangladesh TIN Registered · Commercial Bank of Ceylon (Gulshan, Dhaka)</span>
+          <div class="cred-cell">
+            <div class="mono-tag"><span class="bento-dot"></span> BANKING</div>
+            <strong>Local Tax &amp; Banking Ready</strong>
+            <p>TIN Registered · Commercial Bank of Ceylon (Gulshan, Dhaka)</p>
           </div>
-          <div class="cred-item">
-            <strong>✓ Direct Local Contracting</strong>
-            <span>BDT installation contracting, VAT/AIT compliance &amp; local O&amp;M</span>
-          </div>
-        </div>
-
-        <!-- Real Hardware & Site Execution Strip -->
-        <div class="hw-grid reveal">
-          <div class="glass-card hw-card">
-            <img src="assets/img/hw_clamps.webp" alt="Non-Penetrating Color-Steel Roof Clamps" loading="lazy" />
-            <div class="hw-card-body">
-              <h4>Non-Penetrating Roof Clamps</h4>
-              <p>Zero drilling on color-steel factory roofs — 24-month leak-free waterproofing warranty.</p>
-            </div>
-          </div>
-          <div class="glass-card hw-card">
-            <img src="assets/img/hw_install1.webp" alt="PPE Certified Rooftop Crew" loading="lazy" />
-            <div class="hw-card-body">
-              <h4>HSE &amp; RMG Buyer Compliance</h4>
-              <p>Full PPE, roof lifelines &amp; Bangladesh Labour Act compliance for export garment audits.</p>
-            </div>
-          </div>
-          <div class="glass-card hw-card">
-            <img src="assets/img/hw_ems.webp" alt="EMS Real-Time Energy Monitoring" loading="lazy" />
-            <div class="hw-card-body">
-              <h4>24/7 EMS &amp; BESS Telemetry</h4>
-              <p>Live kWh generation, string-level fault alerts, and grid/DG synchronization monitoring.</p>
-            </div>
+          <div class="cred-cell">
+            <div class="mono-tag"><span class="bento-dot"></span> ON-SITE</div>
+            <strong>Direct Local Contracting</strong>
+            <p>BDT installation contracting, VAT/AIT &amp; Dhaka O&amp;M</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: 6-STAGE EPC WORKFLOW -->
-    <section id="workflow">
-      <div class="container">
-        <div class="kicker" data-i18n="s2_kicker">02 / TURNKEY EPC DELIVERY</div>
-        <h2 class="sec-title" data-i18n="s2_title">Zero-Disruption Factory Integration in 6 Controlled Stages</h2>
-        <p class="sec-sub" data-i18n="s2_sub">
-          Scheduled off-peak electrical tie-in keeps your garment and industrial production lines running non-stop while we take your plant from structural survey to 7-day Performance Ratio (PR) handover.
+    <!-- ==================================================================
+         02 / TURNKEY EPC PROCESS & FIELD HARDWARE (Concrete Band)
+         ================================================================== -->
+    <section class="band band-concrete" id="workflow">
+      <div class="inner">
+        <div class="sec-index">
+          <span data-i18n="s2_kicker">02 / SYSTEM ENGINEERING &amp; EPC DELIVERY</span>
+          <span>ZERO-DISRUPTION FACTORY INTEGRATION</span>
+        </div>
+
+        <h2 class="editorial-h2 reveal">
+          <span data-i18n="s2_title">Six controlled stages,</span>
+          <span class="tone-muted" data-i18n="s2_title_b">engineered without halting garment production.</span>
+        </h2>
+        <p class="editorial-lead reveal" data-i18n="s2_sub">
+          Non-penetrating roof clamps protect waterproofing, off-peak electrical tie-in preserves manufacturing uptime, and witnessed 7-day Performance Ratio (PR) testing verifies output before handover.
         </p>
 
-        <div class="epc-grid reveal">
-          <div class="epc-step">
-            <div class="epc-num">PRE · 01</div>
+        <div class="epc-pipeline reveal">
+          <div class="epc-cell">
+            <div class="epc-idx">PRE / 01</div>
             <h4>Site Survey</h4>
             <p>Roof structural load check, shading study &amp; HT/LT access audit.</p>
           </div>
-          <div class="epc-step">
-            <div class="epc-num">E · 02</div>
+          <div class="epc-cell">
+            <div class="epc-idx">E / 02</div>
             <h4>Engineering</h4>
-            <p>Array optimization, single-line diagrams &amp; utility net-metering support.</p>
+            <p>Array optimization, single-line diagrams &amp; net-metering support.</p>
           </div>
-          <div class="epc-step">
-            <div class="epc-num">P · 03</div>
+          <div class="epc-cell">
+            <div class="epc-idx">P / 03</div>
             <h4>Procurement</h4>
-            <p>LC-bankable Tier-1 modules, inverters &amp; factory warranty dossiers.</p>
+            <p>LC-bankable Tier-1 modules, inverters &amp; warranty dossiers.</p>
           </div>
-          <div class="epc-step">
-            <div class="epc-num">C · 04</div>
+          <div class="epc-cell">
+            <div class="epc-idx">C / 04</div>
             <h4>Construction</h4>
-            <p>Leak-free mounting, UV-rated cabling, SPD &amp; tested earthing grids.</p>
+            <p>Leak-free clamps, UV-rated cabling, SPD &amp; earthing grids.</p>
           </div>
-          <div class="epc-step">
-            <div class="epc-num">C · 05</div>
+          <div class="epc-cell">
+            <div class="epc-idx">C / 05</div>
             <h4>Commissioning</h4>
-            <p>Insulation, string I-V curve, DG sync &amp; 7-day witnessed PR test.</p>
+            <p>Insulation, string I-V curve, DG sync &amp; 7-day PR test.</p>
           </div>
-          <div class="epc-step">
-            <div class="epc-num">H · 06</div>
-            <h4>Handover &amp; O&amp;M</h4>
-            <p>As-built CAD, factory staff training &amp; local Dhaka after-sales launch.</p>
+          <div class="epc-cell">
+            <div class="epc-idx">H / 06</div>
+            <h4>Handover</h4>
+            <p>As-built CAD, factory staff training &amp; Dhaka O&amp;M launch.</p>
+          </div>
+        </div>
+
+        <div class="hw-row reveal">
+          <div class="hw-tile">
+            <img src="assets/img/hw_clamps.webp" alt="Non-Penetrating Color-Steel Roof Clamps" loading="lazy" />
+            <div class="hw-tile-body">
+              <h4>Non-Penetrating Color-Steel Clamps</h4>
+              <p>Zero roof drilling on metal factories — backed by our 24-month leak-free waterproofing warranty.</p>
+            </div>
+          </div>
+          <div class="hw-tile">
+            <img src="assets/img/hw_install1.webp" alt="PPE Certified Rooftop Crew" loading="lazy" />
+            <div class="hw-tile-body">
+              <h4>HSE &amp; Export-Buyer Compliance</h4>
+              <p>Full PPE, roof lifelines &amp; Bangladesh Labour Act discipline built for RMG buyer audits.</p>
+            </div>
+          </div>
+          <div class="hw-tile">
+            <img src="assets/img/hw_ems.webp" alt="EMS Real-Time Energy Monitoring" loading="lazy" />
+            <div class="hw-tile-body">
+              <h4>24/7 EMS &amp; BESS Telemetry</h4>
+              <p>Real-time kWh yield, string fault alerts &amp; grid/diesel-generator sync visibility.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: AFTER-SALES, MULTI-TIER WARRANTY & LOCAL DHAKA O&M -->
-    <section id="after-sales">
-      <div class="container">
-        <div class="kicker" data-i18n="s3_kicker">03 / AFTER-SALES, WARRANTY &amp; LOCAL O&amp;M</div>
-        <h2 class="sec-title" data-i18n="s3_title">25-Year Peace of Mind, Backed by Our Local Dhaka Team</h2>
-        <p class="sec-sub" data-i18n="s3_sub">
-          Your factory never fights overseas suppliers alone. Wellco BD remains on the ground in Dhaka after handover — providing free local fault diagnostics, removal/refitting, and OEM warranty claim handling for the first 24 months.
+    <!-- ==================================================================
+         03 / AFTER-SALES, MULTI-TIER WARRANTY & DHAKA O&M (Obsidian Band)
+         ================================================================== -->
+    <section class="band band-obsidian" id="after-sales">
+      <div class="inner">
+        <div class="sec-index">
+          <span data-i18n="s3_kicker">03 / SOLAR ASSET CARE &amp; AFTER-SALES SLA</span>
+          <span>DHAKA LOCAL O&amp;M HUB</span>
+        </div>
+
+        <h2 class="editorial-h2 reveal">
+          <span data-i18n="s3_title">25-year asset protection,</span>
+          <span class="tone-muted" data-i18n="s3_title_b">backed by engineers on the ground in Dhaka.</span>
+        </h2>
+        <p class="editorial-lead reveal" data-i18n="s3_sub">
+          Your factory never fights overseas suppliers alone. For the first 24 months, Wellco BD provides free local fault diagnosis, part swap, and OEM warranty claim handling directly from Baridhara DOHS.
         </p>
 
-        <div class="warranty-wrap reveal">
-          <div class="gantt-row">
+        <div class="warranty-board reveal">
+          <div class="gantt-line">
             <div>
-              <div class="gantt-title">1. EPC Workmanship &amp; Defects Liability</div>
-              <div class="gantt-sub">7-day defect repair · 48-hour urgent safety response</div>
+              <div class="g-name">01 · EPC Workmanship &amp; Defects Liability</div>
+              <div class="g-sub">7-day defect rectification · 48-hour urgent safety response</div>
             </div>
-            <div class="gantt-dur">12 Months</div>
-            <div class="gantt-track"><div class="gantt-bar bar-amber" style="width: 18%;">Wellco BD Local</div></div>
+            <div class="g-dur">12 MONTHS</div>
+            <div class="g-track"><div class="g-bar b-orange" style="width: 18%;">WELLCO BD LOCAL</div></div>
           </div>
 
-          <div class="gantt-row">
+          <div class="gantt-line">
             <div>
-              <div class="gantt-title">2. Roof Penetration &amp; Waterproofing</div>
-              <div class="gantt-sub">Leak-free guarantee on all contractor roof interfaces</div>
+              <div class="g-name">02 · Roof Penetration &amp; Waterproofing</div>
+              <div class="g-sub">Leak-free guarantee on all contractor roof interfaces</div>
             </div>
-            <div class="gantt-dur">24 Months</div>
-            <div class="gantt-track"><div class="gantt-bar bar-amber" style="width: 26%;">Wellco BD Local</div></div>
+            <div class="g-dur">24 MONTHS</div>
+            <div class="g-track"><div class="g-bar b-orange" style="width: 26%;">WELLCO BD LOCAL</div></div>
           </div>
 
-          <div class="gantt-row">
+          <div class="gantt-line">
             <div>
-              <div class="gantt-title">3. Free Local Diagnostics &amp; OEM Claim Handling</div>
-              <div class="gantt-sub">On-site fault diagnosis, part swap &amp; RMA claims at zero extra charge</div>
+              <div class="g-name">03 · Free Local Diagnostics &amp; OEM Claim Handling</div>
+              <div class="g-sub">On-site troubleshooting, removal/refitting &amp; RMA claims at zero cost</div>
             </div>
-            <div class="gantt-dur">24 Months</div>
-            <div class="gantt-track"><div class="gantt-bar bar-green" style="width: 26%;">Wellco BD Local</div></div>
+            <div class="g-dur">24 MONTHS</div>
+            <div class="g-track"><div class="g-bar b-green" style="width: 26%;">WELLCO BD LOCAL</div></div>
           </div>
 
-          <div class="gantt-row">
+          <div class="gantt-line">
             <div>
-              <div class="gantt-title">4. Inverter &amp; BOS Equipment Warranty</div>
-              <div class="gantt-sub">Growatt / Huawei / Sungrow OEM backed with local coordination</div>
+              <div class="g-name">04 · Inverter &amp; BOS Equipment Warranty</div>
+              <div class="g-sub">Growatt / Huawei / Sungrow OEM backed with local coordination</div>
             </div>
-            <div class="gantt-dur">5–10 Years</div>
-            <div class="gantt-track"><div class="gantt-bar bar-cyan" style="width: 45%;">OEM + Wellco Support</div></div>
+            <div class="g-dur">5–10 YEARS</div>
+            <div class="g-track"><div class="g-bar b-teal" style="width: 46%;">OEM + WELLCO SUPPORT</div></div>
           </div>
 
-          <div class="gantt-row">
+          <div class="gantt-line">
             <div>
-              <div class="gantt-title">5. Tier-1 PV Module Product &amp; Linear Output</div>
-              <div class="gantt-sub">12–15 yr product warranty · 25–30 yr linear power generation guarantee</div>
+              <div class="g-name">05 · Tier-1 PV Module Product &amp; Linear Output</div>
+              <div class="g-sub">12–15 yr product warranty · 25–30 yr linear generation output</div>
             </div>
-            <div class="gantt-dur">25–30 Years</div>
-            <div class="gantt-track"><div class="gantt-bar bar-navy" style="width: 100%;">Tier-1 Global OEM Backed (LONGi / JinkoSolar)</div></div>
+            <div class="g-dur">25–30 YEARS</div>
+            <div class="g-track"><div class="g-bar b-white" style="width: 100%;">TIER-1 GLOBAL OEM BACKED (LONGI / JINKOSOLAR)</div></div>
           </div>
-
-          <div class="footnote">*Standard EPC framework; exact coverage periods and SLA commitments are governed by the signed project Supply &amp; Installation Contracts.</div>
         </div>
 
-        <div class="sla-grid reveal">
-          <div class="glass-card sla-card">
-            <div class="sla-badge">24/7</div>
-            <div class="kpi-label">Remote EMS Monitoring</div>
-            <div class="kpi-desc">Automated string &amp; inverter fault alerts triaged remotely within hours.</div>
+        <div class="sla-bento reveal">
+          <div class="sla-tile">
+            <div class="sla-num">24/7</div>
+            <h4>Remote EMS Triage</h4>
+            <p>Automated string &amp; inverter fault alerts diagnosed remotely within hours.</p>
           </div>
-          <div class="glass-card sla-card">
-            <div class="sla-badge">48 HRS</div>
-            <div class="kpi-label">Urgent Dhaka Dispatch</div>
-            <div class="kpi-desc">Priority local engineer mobilization from Baridhara DOHS for critical faults.</div>
+          <div class="sla-tile">
+            <div class="sla-num">48 HRS</div>
+            <h4>Urgent Dhaka Dispatch</h4>
+            <p>Priority engineer mobilization from Baridhara DOHS for critical faults.</p>
           </div>
-          <div class="glass-card sla-card">
-            <div class="sla-badge">2x / MO</div>
-            <div class="kpi-label">Optional Dry-Season Cleaning</div>
-            <div class="kpi-desc">Non-abrasive cleaning &amp; automatic cleaning robot options for Bangladesh dust.</div>
+          <div class="sla-tile">
+            <div class="sla-num">2x / MO</div>
+            <h4>Dry-Season Cleaning</h4>
+            <p>Optional non-abrasive cleaning &amp; robotic brushes built for Bangladesh dust.</p>
           </div>
-          <div class="glass-card sla-card">
-            <div class="sla-badge">ANNUAL</div>
-            <div class="kpi-label">Thermography &amp; Audits</div>
-            <div class="kpi-desc">Optional annual O&amp;M: monthly yield reports, quarterly checks &amp; IR scans.</div>
+          <div class="sla-tile">
+            <div class="sla-num">ANNUAL</div>
+            <h4>IR Thermography</h4>
+            <p>Optional annual O&amp;M: monthly yield reports, quarterly checks &amp; thermal scans.</p>
           </div>
         </div>
+        <div class="footnote">*Standard EPC framework; exact coverage periods and SLA commitments are governed by the signed project Supply &amp; Installation Contracts.</div>
       </div>
     </section>
 
-    <!-- SECTION 5: SELECTED PROJECTS (5 AUTHENTIC SITE PHOTOS) -->
-    <section id="projects">
-      <div class="container">
-        <div class="kicker" data-i18n="s4_kicker">04 / SELECTED PROJECT PORTFOLIO</div>
-        <h2 class="sec-title" data-i18n="s4_title">Proven Across Power Plants &amp; MW-Scale Industrial Roofs</h2>
-        <p class="sec-sub" data-i18n="s4_sub">
-          Click any project site photo to inspect full resolution. Real engineering track record across Bangladesh, China, and Laos.
+    <!-- ==================================================================
+         04 / SELECTED PROJECTS & TIER-1 PARTNERS (White Band)
+         ================================================================== -->
+    <section class="band band-white" id="projects">
+      <div class="inner">
+        <div class="sec-index">
+          <span data-i18n="s4_kicker">04 / SELECTED PROJECT PORTFOLIO</span>
+          <span>5 FLAGSHIP REFERENCES</span>
+        </div>
+
+        <h2 class="editorial-h2 reveal">
+          <span data-i18n="s4_title">Proven across power plants</span>
+          <span class="tone-muted" data-i18n="s4_title_b">and megawatt-scale industrial roofs.</span>
+        </h2>
+        <p class="editorial-lead reveal" data-i18n="s4_sub">
+          Click any reference photograph to inspect full resolution. Real engineering execution across Bangladesh, China, and Laos.
         </p>
 
         <div class="projects-grid reveal">
-          <article class="glass-card proj-card featured">
-            <div class="proj-img">
-              <span class="proj-pill">BANGLADESH · FULL MEP</span>
+          <article class="proj-item span-2">
+            <div class="proj-img-box">
+              <span class="proj-tag">BANGLADESH · FULL MEP</span>
               <img src="assets/img/proj_barisal.webp" alt="Barisal Coal-Fired Power Plant, Bangladesh" loading="lazy" />
             </div>
-            <div class="proj-body">
+            <div class="proj-copy">
               <h3>Barisal Coal-Fired Power Plant</h3>
-              <div class="proj-meta">Barisal, Bangladesh · Utility-Scale Energy Infrastructure</div>
-              <p>Comprehensive electrical, ELV, fire protection, plumbing &amp; drainage, and HVAC installation — demonstrating heavy-industrial Bangladesh execution.</p>
+              <div class="proj-loc">BARISAL, BANGLADESH · UTILITY ENERGY INFRASTRUCTURE</div>
+              <p>Comprehensive electrical, ELV, fire protection, plumbing &amp; drainage, and HVAC installation — proving heavy-industrial Bangladesh delivery.</p>
             </div>
           </article>
 
-          <article class="glass-card proj-card">
-            <div class="proj-img">
-              <span class="proj-pill">2,993.76 kWp · ROOFTOP PV</span>
+          <article class="proj-item">
+            <div class="proj-img-box">
+              <span class="proj-tag">2,993.76 kWp · ROOFTOP PV</span>
               <img src="assets/img/proj_guangdong.webp" alt="Guangdong Diesel Machinery Foundry 2.99 MWp Rooftop PV" loading="lazy" />
             </div>
-            <div class="proj-body">
-              <h3>Guangdong Diesel Machinery Foundry</h3>
-              <div class="proj-meta">Guangdong, China · 2.99 MWp Industrial Roof</div>
-              <p>Large-scale metal-roof industrial solar PV directly mirroring 2–5 MW Bangladesh garment factory installations.</p>
+            <div class="proj-copy">
+              <h3>Guangdong Diesel Foundry</h3>
+              <div class="proj-loc">GUANGDONG, CHINA · 2.99 MWp</div>
+              <p>Metal-roof industrial solar PV directly mirroring 2–5 MW Bangladesh garment factory installations.</p>
             </div>
           </article>
 
-          <article class="glass-card proj-card">
-            <div class="proj-img">
-              <span class="proj-pill">1,268.8 kWp · COASTAL PV</span>
+          <article class="proj-item">
+            <div class="proj-img-box">
+              <span class="proj-tag">1,268.8 kWp · COASTAL PV</span>
               <img src="assets/img/proj_xiamen.webp" alt="Xiamen Guanghe Green Energy 1.27 MWp Distributed PV" loading="lazy" />
             </div>
-            <div class="proj-body">
+            <div class="proj-copy">
               <h3>Xiamen Guanghe Green Energy</h3>
-              <div class="proj-meta">Xiamen, Fujian · Coastal High-Wind Zone</div>
-              <p>Distributed rooftop PV engineered for typhoon wind loads — directly applicable to Chattogram &amp; Dhaka cyclone standards.</p>
+              <div class="proj-loc">XIAMEN, FUJIAN · HIGH-WIND ZONE</div>
+              <p>Coastal typhoon-rated rooftop solar engineered for cyclone wind loads like Chattogram &amp; Dhaka.</p>
             </div>
           </article>
 
-          <article class="glass-card proj-card">
-            <div class="proj-img">
-              <span class="proj-pill">LAOS · FULL COMPLEX MEP</span>
+          <article class="proj-item">
+            <div class="proj-img-box">
+              <span class="proj-tag">LAOS · FULL COMPLEX MEP</span>
               <img src="assets/img/proj_laos.webp" alt="Pak Lay Hydropower Project Operation Village, Laos" loading="lazy" />
             </div>
-            <div class="proj-body">
-              <h3>Pak Lay Hydropower Operation Village</h3>
-              <div class="proj-meta">Pak Lay, Laos · Multi-Building Complex</div>
-              <p>Cross-border mobilization and complete multi-building MEP installation for a major regional hydropower complex.</p>
+            <div class="proj-copy">
+              <h3>Pak Lay Hydropower Village</h3>
+              <div class="proj-loc">PAK LAY, LAOS · MULTI-BUILDING MEP</div>
+              <p>Cross-border mobilization and complete multi-building MEP installation for a regional hydropower complex.</p>
             </div>
           </article>
 
-          <article class="glass-card proj-card">
-            <div class="proj-img">
-              <span class="proj-pill">GROUND-MOUNT PV</span>
+          <article class="proj-item">
+            <div class="proj-img-box">
+              <span class="proj-tag">GROUND-MOUNT PV</span>
               <img src="assets/img/proj_tongliao.webp" alt="Tongliao Distributed PV Power Plant" loading="lazy" />
             </div>
-            <div class="proj-body">
-              <h3>Tongliao Distributed PV Power Plant</h3>
-              <div class="proj-meta">Inner Mongolia, China · Utility Ground Array</div>
-              <p>Ground-mounted solar PV foundations, arrays, and electrical integration for factory idle land and industrial parks.</p>
+            <div class="proj-copy">
+              <h3>Tongliao Distributed PV Plant</h3>
+              <div class="proj-loc">INNER MONGOLIA · GROUND ARRAY</div>
+              <p>Ground-mounted solar foundations, arrays, and electrical integration for factory idle land.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6: GLOBAL TIER-1 PARTNER BRANDS -->
-    <section id="partners">
-      <div class="container">
-        <div class="kicker" data-i18n="s5_kicker">05 / GLOBAL TIER-1 PARTNER ECOSYSTEM</div>
-        <h2 class="sec-title" data-i18n="s5_title">100% Genuine OEM Hardware. LC-Bankable Supply Chain.</h2>
-        <p class="sec-sub" data-i18n="s5_sub">
-          Full factory serial verification, compliance certificates, and bankable Tier-1 warranties across electrical and solar PV equipment.
-        </p>
+    <!-- ==================================================================
+         05 / GLOBAL TIER-1 PARTNER ECOSYSTEM (Concrete Band)
+         ================================================================== -->
+    <section class="band band-concrete" id="partners">
+      <div class="inner">
+        <div class="sec-index">
+          <span data-i18n="s5_kicker">05 / TIER-1 PARTNER ECOSYSTEM</span>
+          <span>100% GENUINE OEM · LC-BANKABLE</span>
+        </div>
 
-        <div class="brands-grid reveal">
-          <div class="brand-tile"><img src="assets/logos/schneider.png" alt="Schneider Electric" loading="lazy" /><span>Schneider Electric</span></div>
-          <div class="brand-tile"><img src="assets/logos/abb.png" alt="ABB" loading="lazy" /><span>ABB Electrical</span></div>
-          <div class="brand-tile"><img src="assets/logos/chint.png" alt="CHINT" loading="lazy" /><span>CHINT</span></div>
-          <div class="brand-tile"><img src="assets/logos/sq.png" alt="SQ Group Bangladesh" loading="lazy" /><span>SQ Group · Bangladesh</span></div>
-          <div class="brand-tile"><img src="assets/logos/longi.png" alt="LONGi Solar" loading="lazy" /><span>LONGi Solar</span></div>
-          <div class="brand-tile"><img src="assets/logos/jinko.png" alt="JinkoSolar" loading="lazy" /><span>JinkoSolar</span></div>
-          <div class="brand-tile"><img src="assets/logos/huawei.png" alt="Huawei FusionSolar" loading="lazy" /><span>Huawei FusionSolar</span></div>
-          <div class="brand-tile"><img src="assets/logos/growatt.png" alt="Growatt" loading="lazy" /><span>Growatt</span></div>
+        <h2 class="editorial-h2 reveal">
+          <span data-i18n="s5_title">Bankable Tier-1 hardware,</span>
+          <span class="tone-muted" data-i18n="s5_title_b">verified from factory serial to handover.</span>
+        </h2>
+
+        <div class="brands-matrix reveal">
+          <div class="brand-cell"><img src="assets/logos/schneider.png" alt="Schneider Electric" loading="lazy" /><span>SCHNEIDER ELECTRIC</span></div>
+          <div class="brand-cell"><img src="assets/logos/abb.png" alt="ABB" loading="lazy" /><span>ABB ELECTRICAL</span></div>
+          <div class="brand-cell"><img src="assets/logos/chint.png" alt="CHINT" loading="lazy" /><span>CHINT</span></div>
+          <div class="brand-cell"><img src="assets/logos/sq.png" alt="SQ Group Bangladesh" loading="lazy" /><span>SQ GROUP · BD</span></div>
+          <div class="brand-cell"><img src="assets/logos/longi.png" alt="LONGi Solar" loading="lazy" /><span>LONGI SOLAR</span></div>
+          <div class="brand-cell"><img src="assets/logos/jinko.png" alt="JinkoSolar" loading="lazy" /><span>JINKOSOLAR</span></div>
+          <div class="brand-cell"><img src="assets/logos/huawei.png" alt="Huawei FusionSolar" loading="lazy" /><span>HUAWEI FUSIONSOLAR</span></div>
+          <div class="brand-cell"><img src="assets/logos/growatt.png" alt="Growatt" loading="lazy" /><span>GROWATT</span></div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 7: GOOGLE MAPS & DIRECT CONTACT (DOMINIC CHOW) -->
-    <section id="contact">
-      <div class="container">
-        <div class="kicker" data-i18n="s6_kicker">06 / DHAKA OFFICE &amp; DIRECT CONTACT</div>
-        <h2 class="sec-title" data-i18n="s6_title">Schedule a Rooftop Survey &amp; Custom ROI Proposal</h2>
-        <p class="sec-sub" data-i18n="s6_sub">
-          Reach out directly to Dominic Chow for factory rooftop assessments, custom kWh/ROI modeling, and turnkey Solar EPC or MEP quotations.
-        </p>
+    <!-- ==================================================================
+         06 / DHAKA OFFICE GOOGLE MAP & DIRECT CONTACT (Warm Stone Band)
+         ================================================================== -->
+    <section class="band band-stone" id="contact">
+      <div class="inner">
+        <div class="sec-index">
+          <span data-i18n="s6_kicker">06 / DHAKA OFFICE &amp; DIRECT CONTACT</span>
+          <span>BARIDHARA DOHS · BANGLADESH</span>
+        </div>
 
-        <div class="contact-grid reveal">
-          <div class="glass-card contact-card">
+        <h2 class="editorial-h2 reveal">
+          <span data-i18n="s6_title">Schedule a rooftop survey</span>
+          <span class="tone-muted" data-i18n="s6_title_b">and custom factory ROI proposal.</span>
+        </h2>
+
+        <div class="contact-layout reveal">
+          <div class="contact-panel">
             <div>
-              <div class="contact-person">
-                <div class="avatar-badge">DC</div>
+              <div class="person-head">
+                <div class="person-avatar">DC</div>
                 <div>
-                  <h3 style="margin:0; font-family:var(--font-display); font-size:22px;">Dominic Chow</h3>
-                  <div style="font-size:13px; color:var(--amber); font-weight:600;">Project Contact · Wellco BD Electromechanical Co. Ltd.</div>
+                  <h3>Dominic Chow</h3>
+                  <span>Project Contact · Wellco BD Electromechanical Co. Ltd.</span>
                 </div>
               </div>
 
-              <div class="contact-rows">
-                <div class="contact-row">
+              <div class="contact-meta">
+                <div class="meta-row">
                   <small>DIRECT PHONE &amp; WHATSAPP / 电话与 WHATSAPP</small>
                   <a href="tel:+85263613177">+852 6361 3177</a>
                 </div>
-                <div class="contact-row">
+                <div class="meta-row">
                   <small>DHAKA OFFICE ADDRESS / 达卡办公室地址</small>
                   <div>CASSIOPEIA Plot # 444, Lane # 7, Baridhara DOHS<br />ANZ Properties, Dhaka, Bangladesh</div>
                 </div>
-                <div class="contact-row">
+                <div class="meta-row">
                   <small>REGISTERED ENTITY / 孟加拉注册主体</small>
                   <div>Wellco BD Electromechanical Co. Ltd. (RJSC No. C-211045/2026)</div>
                 </div>
-                <div class="contact-row">
-                  <small>OFFICIAL WEBSITE / 官方网站</small>
-                  <div>wellcobd.com</div>
+                <div class="meta-row">
+                  <small>WEBSITE / 官方网站</small>
+                  <div>https://wellcobd.com</div>
                 </div>
               </div>
             </div>
 
-            <div style="display:flex; flex-wrap:wrap; gap:12px;">
-              <a href="https://wa.me/85263613177?text=Hello%20Dominic%2C%20I%20am%20interested%20in%20a%20Solar%20PV%20EPC%20%2F%20MEP%20proposal%20for%20our%20factory." target="_blank" rel="noopener" class="btn btn-wa" style="flex:1;">WhatsApp +852 6361 3177</a>
-              <a href="tel:+85263613177" class="btn btn-primary" style="flex:1;">Call Now</a>
-              <a href="downloads/Wellco-BD_Company-Profile_EN-CN.pdf" download class="btn btn-glass" style="width:100%;">Download Full 24-Page Company Profile (PDF)</a>
+            <div class="contact-btns">
+              <a href="https://wa.me/85263613177?text=Hello%20Dominic%2C%20I%20am%20interested%20in%20a%20Solar%20PV%20EPC%20%2F%20MEP%20proposal%20for%20our%20factory." target="_blank" rel="noopener" class="btn-faers accent">
+                <span>WhatsApp +852 6361 3177</span>
+                <span class="disc">→</span>
+              </a>
+              <a href="tel:+85263613177" class="btn-faers dark">
+                <span>Call Direct</span>
+                <span class="disc">→</span>
+              </a>
+              <a href="downloads/Wellco-BD_Company-Profile_EN-CN.pdf" download class="btn-faers">
+                <span data-i18n="btn_pdf">Download 24-Page Profile (PDF)</span>
+                <span class="disc">↓</span>
+              </a>
             </div>
           </div>
 
-          <div class="glass-card map-card">
+          <div class="map-panel">
             <iframe
               class="map-frame"
               title="Wellco BD Office — Baridhara DOHS, Dhaka, Bangladesh"
@@ -500,9 +578,9 @@
               referrerpolicy="no-referrer-when-downgrade"
               src="https://maps.google.com/maps?q=Lane%207%2C%20Baridhara%20DOHS%2C%20Dhaka%2C%20Bangladesh&t=m&z=16&ie=UTF8&iwloc=B&output=embed">
             </iframe>
-            <div class="map-bar">
-              <span>📍 CASSIOPEIA Plot # 444, Lane # 7, Baridhara DOHS, Dhaka</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=CASSIOPEIA+Plot+444+Lane+7+Baridhara+DOHS+Dhaka+Bangladesh" target="_blank" rel="noopener" class="btn btn-glass" style="padding:7px 14px; font-size:12px;" data-i18n="map_btn">Open in Google Maps ↗</a>
+            <div class="map-footer">
+              <span>CASSIOPEIA Plot # 444, Lane # 7, Baridhara DOHS, Dhaka</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=CASSIOPEIA+Plot+444+Lane+7+Baridhara+DOHS+Dhaka+Bangladesh" target="_blank" rel="noopener" class="map-link" data-i18n="map_btn">OPEN IN GOOGLE MAPS ↗</a>
             </div>
           </div>
         </div>
@@ -511,26 +589,51 @@
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <div>© 2026 Wellco BD Electromechanical Co. Ltd. (威尔科机电（孟加拉）有限公司) · All Rights Reserved.</div>
+    <div class="footer-row">
+      <div>© 2026 Wellco BD Electromechanical Co. Ltd. (威尔科机电（孟加拉）有限公司)</div>
       <div>Dhaka, Bangladesh · Contact: Dominic Chow (+852 6361 3177) · wellcobd.com</div>
     </div>
   </footer>
+
+  <!-- Árstraumur-Style Onboard Ambient Audio Dock -->
+  <aside class="pdock" id="pdock" aria-label="Ambient Audio Player">
+    <div class="pdock-panel" id="pd-panel">
+      <div class="pd-head">ONBOARD AUDIO · AMBIENT</div>
+      <div class="pd-tracks">
+        <button type="button" class="pd-track active">01 · SOLAR HORIZON</button>
+        <button type="button" class="pd-track">02 · DHAKA TWILIGHT</button>
+        <button type="button" class="pd-track">03 · CLEAN GRID PULSE</button>
+      </div>
+      <div class="pd-vol-row">
+        <span>VOL</span>
+        <input type="range" id="pd-vol" min="0" max="1" step="0.02" value="0.55" aria-label="Ambient audio volume" />
+      </div>
+    </div>
+    <div class="pdock-bar">
+      <button type="button" class="pdock-play" id="pd-play" aria-label="Play ambient audio">▶</button>
+      <div class="pdock-pill">
+        <canvas id="pd-vu" width="22" height="16" aria-hidden="true"></canvas>
+        <span class="pd-title" id="pd-title">SOLAR HORIZON · AMBIENT</span>
+      </div>
+      <button type="button" class="pdock-expand" id="pd-expand" aria-label="Toggle audio tracks">▴</button>
+    </div>
+  </aside>
 
   <!-- Project Lightbox -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Project Photo Preview">
     <button type="button" class="lb-close" id="lb-close" aria-label="Close">×</button>
     <div class="lb-box">
-      <img id="lb-img" src="" alt="Project Site Preview" />
+      <img id="lb-img" src="assets/img/proj_barisal.webp" alt="Project Site Preview" />
       <div class="lb-cap" id="lb-cap"></div>
     </div>
   </div>
 
-  <!-- GSAP + ScrollTrigger + Lenis (Unified 60 FPS Ticker) -->
+  <!-- GSAP + ScrollTrigger + Lenis -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="scroll-video.js"></script>
+  <script src="ambient-audio.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
