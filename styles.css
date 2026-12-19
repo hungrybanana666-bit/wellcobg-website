@@ -545,10 +545,25 @@ body {
 }
 .v-person h3 { margin: 0; font-size: 24px; font-weight: 600; }
 .v-person span { font-size: 13.5px; color: var(--taupe-deep); }
-.v-meta { display: grid; gap: 16px; margin-bottom: 28px; }
+.v-meta { display: grid; gap: 16px; margin-bottom: 24px; }
+.v-meta-office { margin-bottom: 28px; }
 .v-meta small { display: block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--green); text-transform: uppercase; margin-bottom: 3px; }
-.v-meta a, .v-meta div { font-size: 16.5px; font-weight: 600; color: var(--dark); text-decoration: none; }
+.v-meta a, .v-meta div { font-size: 16.5px; font-weight: 600; color: var(--dark); text-decoration: none; line-height: 1.4; }
 .v-meta a:hover { color: var(--orange); }
+.v-contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.v-partners-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+.v-partner-card {
+  padding: 30px 36px;
+}
+.v-avatar-partner {
+  background: var(--green);
+  color: var(--beige);
+}
 
 .v-map-card {
   background: #ffffff;
@@ -568,98 +583,6 @@ body {
 }
 .v-map-foot a { font-family: var(--font-mono); font-size: 11.5px; color: var(--green-dark); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--green-dark); }
 .v-map-foot a:hover { color: var(--orange); border-color: var(--orange); }
-
-/* Proprietors & Contact Information Band */
-.v-proprietors-band {
-  background: var(--green-dark);
-  color: var(--light);
-  padding: clamp(56px, 7vw, 92px) var(--gutter) clamp(40px, 5vw, 64px);
-  border-bottom: 1px solid rgba(238, 232, 226, 0.14);
-}
-.v-prop-bar {
-  width: 56px;
-  height: 4px;
-  background: var(--orange);
-  margin-bottom: 22px;
-}
-.v-prop-kicker {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #f59e0b;
-  margin-bottom: 14px;
-}
-.v-prop-title {
-  margin: 0 0 clamp(28px, 4vw, 44px);
-  font-size: clamp(32px, 4.2vw, 48px);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  color: #ffffff;
-}
-.v-prop-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  margin-bottom: 32px;
-}
-.v-prop-card {
-  background: #ffffff;
-  color: var(--dark);
-  border-top: 5px solid #f59e0b;
-  border-radius: 4px;
-  padding: 32px 34px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 240px;
-}
-.v-prop-card h3 {
-  margin: 0 0 36px;
-  font-size: clamp(24px, 2.4vw, 30px);
-  font-weight: 600;
-  color: var(--green-dark);
-  letter-spacing: -0.02em;
-}
-.v-prop-meta {
-  display: grid;
-  gap: 14px;
-}
-.v-prop-meta small {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--green);
-  margin-bottom: 3px;
-}
-.v-prop-meta a {
-  font-size: clamp(20px, 2vw, 24px);
-  font-weight: 500;
-  color: var(--dark);
-  text-decoration: none;
-  letter-spacing: -0.01em;
-}
-.v-prop-meta a:hover {
-  color: var(--orange);
-}
-.v-prop-partner {
-  font-size: 14.5px;
-  color: rgba(238, 232, 226, 0.88);
-}
-.v-prop-partner a {
-  color: #ffffff;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-}
-.v-prop-partner a:hover {
-  color: var(--orange);
-  border-color: var(--orange);
-}
 
 /* Virya Structured Multi-Column Directory Footer */
 .virya-footer {
@@ -725,7 +648,7 @@ body {
   .v-nav { display: none; }
 }
 @media (max-width: 640px) {
-  .v-kpi-strip, .v-sla-grid, .v-epc-grid, .v-proj-grid, .v-brands, .vf-grid, .v-prop-grid { grid-template-columns: 1fr; }
+  .v-kpi-strip, .v-sla-grid, .v-epc-grid, .v-proj-grid, .v-brands, .vf-grid, .v-partners-grid { grid-template-columns: 1fr; }
   .v-proj.span-2 { grid-column: span 1; }
   .v-gantt-row { grid-template-columns: 1fr; gap: 8px; }
   .v-kpi { padding-left: 0; border-right: none; border-bottom: 1px solid var(--beige-line); }
