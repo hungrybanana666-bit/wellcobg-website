@@ -51,6 +51,8 @@
       s6_title: '携手共建清洁能源',
       s6_title_b: '——预约免费屋顶勘查与 ROI 测算。',
       map_btn: '在 GOOGLE 地图中打开导航 ↗',
+      lbl_call: '电话',
+      lbl_wa: 'WHATSAPP',
     },
   };
 
