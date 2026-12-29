@@ -1,6 +1,5 @@
-// Virya Edition UI: Scrolled Header + Language Toggle (EN / 中文) + Project Filter + Lightbox
+// Virya Edition UI: Scrolled Header + 3-Way Language Toggle (EN / বাংলা / 中文) + Project Filter + Lightbox
 (function () {
-  // Sticky header transition on scroll
   const header = document.getElementById('virya-header');
   if (header) {
     const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 60);
@@ -8,27 +7,54 @@
     onScroll();
   }
 
-  // Bilingual EN / 中文 Toggle
+  // Multilingual EN / বাংলা (Bangla) / 中文 Dictionary
   const dict = {
+    bn: {
+      nav_cap: 'সমাধানসমূহ',
+      nav_roi: 'ROI ক্যালকুলেটর',
+      nav_after: 'ওয়ারেন্টি ও O&M',
+      nav_proj: 'প্রকল্পসমূহ',
+      nav_faq: 'প্রশ্নোত্তর',
+      nav_contact: 'যোগাযোগ',
+      btn_wa: 'হোয়াটসঅ্যাপ →',
+      btn_pdf: '২৪-পৃষ্ঠার কোম্পানি প্রোফাইল (PDF) ↓',
+      hero_badge: 'ওয়েলকো বিডি ইলেক্ট্রোমেকানিক্যাল কোং লিঃ · ঢাকা, বাংলাদেশ',
+      hero_h1_a: 'বাংলাদেশের শিল্প ও বাসার জন্য',
+      hero_h1_b: 'নির্ভরযোগ্য সোলার ও MEP সমাধান।',
+      hero_lead: 'গার্মেন্টস ফ্যাক্টরি সোলার EPC, বিল্ডিং MEP, সোলার স্ট্রিট লাইট এবং হোম/ফার্মহাউস সোলার — ঢাকায় নিবন্ধিত অফিস ও ৪৮-ঘণ্টা অন-সাইট সার্ভিস সাপোর্ট।',
+      hero_cta_wa: 'হোয়াটসঅ্যাপে কথা বলুন →',
+      hero_cta_roi: 'সোলার ROI হিসাব করুন →',
+      hero_cta_pdf: 'কোম্পানি প্রোফাইল (PDF) ↓',
+      s1_kicker: '০১ / আমাদের পরিচিতি · বাংলাদেশে নিবন্ধিত',
+      s1_title: 'শক্তিশালী ইঞ্জিনিয়ারিং,',
+      s1_title_b: 'ঢাকা থেকেই সম্পূর্ণ দায়বদ্ধতা।',
+      s1_sub: 'Wellco BD শিল্প কারখানার সোলার PV, এনার্জি স্টোরেজ (BESS), বিল্ডিং MEP, সোলার স্ট্রিট ল্যাম্প এবং হোম সোলার — সব এক ছাদের নিচে সরবরাহ করে।',
+      s6_kicker: '০৬ / ঢাকা অফিস ও সরাসরি যোগাযোগ',
+      s6_title: 'আমাদের সাথে যুক্ত হোন',
+      s6_title_b: '— ফ্রি সাইট সার্ভে ও ROI রিপোর্ট নিন।',
+      map_btn: 'গুগল ম্যাপে দেখুন ↗',
+    },
     zh: {
-      nav_cap: '核心专长',
+      nav_cap: '核心方案',
+      nav_roi: 'ROI 测算',
       nav_after: '售后与质保',
       nav_proj: '代表业绩',
-      nav_brands: '合作品牌',
-      nav_contact: '达卡办公室',
+      nav_faq: '常见问题',
+      nav_contact: '联系我们',
       btn_pdf: '下载 24 页公司简介 (PDF) ↓',
       btn_wa: '联系我们 →',
       hero_badge: '威尔科机电（孟加拉）有限公司 · 孟加拉达卡',
       hero_h1_a: '因地制宜的清洁能源，',
-      hero_h1_b: '赋能孟加拉工业制造。',
-      hero_lead: '为孟加拉大型制衣厂与工业园区提供不停产屋顶光伏并网、储能系统及全专业建筑机电工程——达卡本地注册，48 小时售后团队驻守。',
-      hero_cta_wa: '联系我们 →',
+      hero_h1_b: '赋能孟加拉工业与商业。',
+      hero_lead: '提供工业厂房屋顶光伏 EPC、建筑机电 MEP、太阳能路灯/广告灯及别墅农庄储能光伏——达卡本地注册，48 小时售后团队驻守。',
+      hero_cta_wa: 'WhatsApp 联系 →',
+      hero_cta_roi: '测算光伏回本周期 →',
       hero_cta_pdf: '下载 24 页公司简介 (PDF) ↓',
       s1_kicker: '01 / 我们是谁 · 孟加拉本地合法注册',
       s1_title: '双工程引擎，',
       s1_title_b: '扎根达卡、全周期负责。',
       s1_sub: 'Wellco BD 将大型电厂建筑机电底蕴与一线光伏储能 EPC 深度融合，保障制衣厂不停产安全并网、免打孔防漏与国际买家验厂合规。',
-      kpi1_v: '双核心主业', kpi1_l: '建筑机电 + 光伏储能 EPC', kpi1_d: '强弱电工业工程底蕴',
+      kpi1_v: '4 大产品线', kpi1_l: '工业光伏 · MEP · 路灯 · 户用储能', kpi1_d: '强弱电工业工程底蕴',
       kpi2_v: '一站式 EPC', kpi2_l: '设计 · 采购 · 施工 · 本地运维', kpi2_d: '单一主体全程负责',
       kpi3_v: '3 个国家', kpi3_l: '孟加拉 · 中国 · 老挝交付', kpi3_d: '跨国工程与一线供应链',
       kpi4_v: 'RJSC 正规注册', kpi4_l: '达卡 Baridhara DOHS 总部', kpi4_d: 'C-211045/2026 · DNCC 与 TIN',
@@ -51,12 +77,14 @@
       s6_title: '携手共建清洁能源',
       s6_title_b: '——预约免费屋顶勘查与 ROI 测算。',
       map_btn: '在 GOOGLE 地图中打开导航 ↗',
-      lbl_call: '电话',
-      lbl_wa: 'WHATSAPP',
     },
   };
 
-  let currentLang = 'en';
+  const LANG_ORDER = ['en', 'bn', 'zh'];
+  const LANG_NEXT_LABEL = { en: 'বাংলা', bn: '中文', zh: 'EN' };
+  const LANG_HTML = { en: 'en', bn: 'bn', zh: 'zh-CN' };
+
+  let langIdx = 0;
   const enCache = {};
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     enCache[el.dataset.i18n] = el.textContent;
@@ -65,12 +93,14 @@
   const langBtn = document.getElementById('lang-toggle');
   if (langBtn) {
     langBtn.addEventListener('click', () => {
-      currentLang = currentLang === 'en' ? 'zh' : 'en';
-      langBtn.textContent = currentLang === 'en' ? '中文' : 'EN';
-      document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
+      langIdx = (langIdx + 1) % LANG_ORDER.length;
+      const code = LANG_ORDER[langIdx];
+      langBtn.textContent = LANG_NEXT_LABEL[code];
+      document.documentElement.lang = LANG_HTML[code];
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.dataset.i18n;
-        el.textContent = (currentLang === 'zh' && dict.zh[key]) ? dict.zh[key] : (enCache[key] || el.textContent);
+        if (code === 'en') el.textContent = enCache[key] || el.textContent;
+        else el.textContent = (dict[code] && dict[code][key]) ? dict[code][key] : (enCache[key] || el.textContent);
       });
     });
   }
