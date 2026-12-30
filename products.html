@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261229c" />
+  <link rel="stylesheet" href="styles.css?v=20261230a" />
   <script src="tracking.js?v=20261229a"></script>
 
   <script type="application/ld+json">
@@ -51,7 +51,7 @@
   </script>
 </head>
 <body>
-  <header class="virya-header scrolled" data-static-header="1" id="virya-header">
+    <header class="virya-header" id="virya-header">
     <a href="index.html" class="v-brand">
       <img src="assets/logos/wellco_logo.png" alt="Wellco BD" />
       <div>
@@ -60,18 +60,17 @@
       </div>
     </a>
     <nav class="v-nav">
-      <a href="products.html" style="color: var(--orange);">Products</a>
-      <a href="industrial-solar-epc.html">Industrial Solar</a>
-      <a href="building-mep-bess.html">MEP &amp; BESS</a>
-      <a href="solar-street-lamps.html">Solar Lamps</a>
-      <a href="home-farmhouse-solar.html">Home Solar</a>
+      <a href="industrial-solar-epc.html">Solutions</a>
+      <a href="products.html">Products</a>
+      <a href="index.html#projects">Projects</a>
       <a href="blog.html">Blog</a>
       <a href="roi-calculator.html">ROI Calculator</a>
+      <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="v-header-right">
-      <a href="bn/index.html" class="v-lang" style="display:inline-flex;align-items:center;text-decoration:none;">বাংলা</a>
-      <a href="https://wa.me/8801352424213?text=Hello%20Wellco%20BD%2C%20I%20would%20like%20a%20product%20datasheet%20and%20price%20quote." target="_blank" rel="noopener" class="v-btn v-btn-sm v-btn-orange">WhatsApp →</a>
+      <a href="bn/index.html" class="v-lang">বাংলা</a>
+      <a href="https://wa.me/8801352424213?text=Hello%20Wellco%20BD%2C%20I%20would%20like%20a%20solar%20quote%20in%20Bangladesh." target="_blank" rel="noopener" class="v-btn v-btn-sm v-btn-orange">WhatsApp</a>
     </div>
   </header>
 
@@ -85,8 +84,8 @@
         <h1>Tier-1 Solar Equipment <span class="soft">&amp; Commercial Road Lamps.</span></h1>
         <p class="sub-lead">100% genuine OEM-certified solar modules, Huawei/Growatt inverters, cyclone-rated mounting canopies, HT/LT switchgear, BESS, and IP66 LiFePO4 solar road &amp; advertising lamps — supplied and installed across Bangladesh.</p>
         <div class="hero-cta">
-          <a href="https://wa.me/8801352424213?text=Hello%20Wellco%20BD%2C%20please%20share%20your%20product%20catalog%20and%20B2B%20pricing." target="_blank" rel="noopener" class="v-btn v-btn-orange">WhatsApp +880 1352-424213 →</a>
-          <a href="roi-calculator.html" class="v-btn v-btn-outline-light">Calculate Solar ROI →</a>
+          <a href="https://wa.me/8801352424213?text=Hello%20Wellco%20BD%2C%20please%20share%20your%20product%20catalog%20and%20B2B%20pricing." target="_blank" rel="noopener" class="v-btn v-btn-orange">WhatsApp +880 1352-424213</a>
+          <a href="roi-calculator.html" class="v-btn v-btn-outline-light">Calculate Solar ROI</a>
         </div>
       </div>
     </section>
@@ -211,38 +210,16 @@
 
     <section class="band band-beige">
       <div class="inner">
-        <div class="v-quote-card" id="quick-quote-form">
-          <h3>Request Product Datasheet or Bulk B2B Quotation</h3>
-          <p class="v-roi-sub">Sent directly to <strong>solarwellbd@gmail.com</strong> + instant WhatsApp continuation to <strong>+880 1352-424213</strong>.</p>
-          <form data-wellco-quote>
-            <input type="hidden" name="utm_source" />
-            <input type="hidden" name="utm_medium" />
-            <input type="hidden" name="utm_campaign" />
-            <input type="hidden" name="utm_content" />
-            <input type="hidden" name="landing_page" />
-            <div class="qf-grid">
-              <div class="qf-field"><label>Your Name *</label><input type="text" name="name" required placeholder="e.g. Mr. Rahman" /></div>
-              <div class="qf-field"><label>WhatsApp / Phone *</label><input type="tel" name="phone" required placeholder="+880 1XXX-XXXXXX" /></div>
-              <div class="qf-field"><label>City / Industrial Zone</label><input type="text" name="city" placeholder="Dhaka, Gazipur, Chattogram..." /></div>
-              <div class="qf-field">
-                <label>Product / Solution</label>
-                <select name="project_type">
-                  <option value="Solar Street & Advertising Lamps">Solar Road / Advertising Lamps</option>
-                  <option value="Industrial Factory Solar EPC">Industrial Solar EPC (Panels + Inverters)</option>
-                  <option value="Building MEP & BESS">Switchgear / MEP / BESS Storage</option>
-                  <option value="Home / Farmhouse Solar">Home / Farmhouse Hybrid Kit</option>
-                </select>
-              </div>
-              <div class="qf-field full"><label>Quantity or Required Capacity</label><input type="text" name="capacity" placeholder="e.g. 300 solar road lamps / 500 kWp factory / 10 kWp home kit" /></div>
-              <div class="qf-field full"><label>Technical Requirements / Notes</label><textarea name="notes" rows="3" placeholder="Share wattage, brand preference, or delivery timeline..."></textarea></div>
-            </div>
-            <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
-              <button type="submit" class="v-btn v-btn-orange">Request Product Quote →</button>
-              <a href="https://wa.me/8801352424213?text=Hello%20Wellco%20BD%2C%20I%20would%20like%20a%20product%20quote." target="_blank" rel="noopener" class="v-btn v-btn-green">Direct WhatsApp →</a>
-            </div>
-            <div class="qf-status" data-form-status></div>
-          </form>
-        </div>
+        <div class="v-cta-band">
+  <div>
+    <h3>Ready for a site survey or formal BOQ?</h3>
+    <p>Speak directly with our Dhaka Baridhara DOHS engineering team on WhatsApp or send your project specs via our Contact page.</p>
+  </div>
+  <div class="hero-cta">
+    <a href="contact.html" class="v-btn v-btn-orange">Book Site Survey</a>
+    <a href="https://wa.me/8801352424213?text=Hello%20Wellco%20BD%2C%20I%20would%20like%20to%20request%20a%20solar%20quotation." target="_blank" rel="noopener" class="v-btn v-btn-outline-light">WhatsApp +880 1352-424213</a>
+  </div>
+</div>
       </div>
     </section>
   </main>
@@ -293,11 +270,10 @@
   </footer>
 
   <a class="wa-float" href="https://wa.me/8801352424213?text=Hello%20Wellco%20BD%2C%20I%20would%20like%20a%20solar%20product%20quote." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    <span>💬 WhatsApp +880 1352-424213</span>
+    <span>WhatsApp +880 1352-424213</span>
   </a>
 
-  <script src="app.js?v=20261229a"></script>
-  <script src="quote-form.js?v=20261229a"></script>
+  <script src="app.js?v=20261230a"></script>
   <script src="subpage-3d.js?v=20261229c"></script>
 </body>
 </html>
