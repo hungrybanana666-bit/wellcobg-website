@@ -1,0 +1,2 @@
+# Keep raw unoptimized source photos local only (optimized WebPs live in assets/img/)
+images/

@@ -13,6 +13,7 @@
 
 ## Core Solutions & Pages
 - [Homepage](https://wellcobd.com/): Overview of capabilities, 6-stage turnkey EPC delivery, 25-year asset care, project portfolio, and Tier-1 OEM partners.
+- [Products & Commercial Solar Road Lamps Catalog](https://wellcobd.com/products.html): Bankable Tier-1 solar PV modules (LONGi, JinkoSolar), smart string inverters (Huawei, Growatt, Sungrow), elevated concrete-roof H-beam canopies, non-penetrating clamps, HT/LT switchgear, LiFePO4 BESS, and 20W–100W IP66 Commercial Solar Road & Advertising Lamps.
 - [Industrial & Commercial Solar EPC](https://wellcobd.com/industrial-solar-epc.html): 50 kWp to 10+ MWp rooftop and ground-mount solar PV for RMG garment factories, textiles, jute mills, cold storage, and industrial parks. Supports Bangladesh Net Metering Guidelines, non-penetrating color-steel roof clamps, cyclone wind-load engineering, and HT/LT & diesel generator synchronization.
 - [Building MEP & Energy Storage (BESS)](https://wellcobd.com/building-mep-bess.html): Turnkey HT/LT electrical switchgear, ELV, fire protection, industrial plumbing, HVAC, and commercial Battery Energy Storage Systems (BESS).
 - [Solar Street & Advertising Lamps](https://wellcobd.com/solar-street-lamps.html): Commercial & municipal 20W–100W All-in-One / All-in-Two LiFePO4 solar street and advertising lamps (IP66, high-efficiency mono panels, bulk B2B & SKD supply).
