@@ -1,33 +1,28 @@
 # Wellco BD Electromechanical Co. Ltd. (wellcobd.com)
 
-> Fit-for-purpose Industrial Solar PV & Energy Storage (BESS) EPC, Building MEP Installation, Commercial Solar Street/Advertising Lamps, and Residential/Farmhouse Solar across Bangladesh — locally registered in Dhaka with 48-hour on-site O&M response.
+> Turnkey Industrial Solar PV & Energy Storage (BESS) EPC, Building MEP Installation, Commercial Solar Street/Advertising Lamps, and Home/Farmhouse Hybrid Solar across Bangladesh — locally registered in Dhaka with 48-hour on-site O&M response.
 
 ## Company Credentials
-- **Legal Entity:** Wellco BD Electromechanical Co. Ltd. (威尔科机电（孟加拉）有限公司)
+- **Legal Entity:** Wellco BD Electromechanical Co. Ltd.
 - **Bangladesh Registration:** RJSC No. C-211045/2026
 - **Dhaka Office:** CASSIOPEIA Plot # 444, Lane # 7, Baridhara DOHS, ANZ Properties, Dhaka, Bangladesh
-- **Official Website:** https://wellcobd.com
+- **Official Website:** https://wellcobd.com (Bangla: https://wellcobd.com/bn/)
 - **WhatsApp Inquiry (Primary):** +880 1352-424213 (https://wa.me/8801352424213)
 - **Email:** solarwellbd@gmail.com
-- **Service Area:** All major industrial & commercial zones across Bangladesh — Dhaka, Gazipur, Savar, Ashulia, Narayanganj, Chattogram (Chittagong), Tongi, Cumilla, Sylhet, Khulna, and Bagerhat.
+- **YouTube Channel:** https://www.youtube.com/channel/UCi44YO7HN-TLy3rCurGN7Uw
+- **Service Area:** Dhaka, Gazipur, Savar, Ashulia, Narayanganj, Chattogram, Tongi, Cumilla, Sylhet, Khulna, Barisal, and Bagerhat, Bangladesh.
 
-## Core Solutions & Pages
-- [Homepage](https://wellcobd.com/): Overview of capabilities, 6-stage turnkey EPC delivery, 25-year asset care, project portfolio, and Tier-1 OEM partners.
-- [Products & Commercial Solar Road Lamps Catalog](https://wellcobd.com/products.html): Bankable Tier-1 solar PV modules (LONGi, JinkoSolar), smart string inverters (Huawei, Growatt, Sungrow), elevated concrete-roof H-beam canopies, non-penetrating clamps, HT/LT switchgear, LiFePO4 BESS, and 20W–100W IP66 Commercial Solar Road & Advertising Lamps.
-- [Industrial & Commercial Solar EPC](https://wellcobd.com/industrial-solar-epc.html): 50 kWp to 10+ MWp rooftop and ground-mount solar PV for RMG garment factories, textiles, jute mills, cold storage, and industrial parks. Supports Bangladesh Net Metering Guidelines, non-penetrating color-steel roof clamps, cyclone wind-load engineering, and HT/LT & diesel generator synchronization.
-- [Building MEP & Energy Storage (BESS)](https://wellcobd.com/building-mep-bess.html): Turnkey HT/LT electrical switchgear, ELV, fire protection, industrial plumbing, HVAC, and commercial Battery Energy Storage Systems (BESS).
-- [Solar Street & Advertising Lamps](https://wellcobd.com/solar-street-lamps.html): Commercial & municipal 20W–100W All-in-One / All-in-Two LiFePO4 solar street and advertising lamps (IP66, high-efficiency mono panels, bulk B2B & SKD supply).
-- [Home & Farmhouse Solar](https://wellcobd.com/home-farmhouse-solar.html): 5 kWp to 50 kWp hybrid and on-grid rooftop solar systems for residences, farmhouses, resorts, and commercial rooftops to eliminate load-shedding and cut BDT power bills.
-- [Bangladesh Solar ROI & Payback Calculator](https://wellcobd.com/roi-calculator.html): Interactive BDT/USD payback estimator based on monthly electricity bill or available roof area.
-- [FAQ (English & Bangla)](https://wellcobd.com/faq.html): Answers on Bangladesh net metering, SREDA standards, roof waterproofing, cyclone safety, LC & payment terms, and local Dhaka after-sales support.
-- [Contact & Site Survey](https://wellcobd.com/contact.html): Direct WhatsApp (+880 1352-424213), email (solarwellbd@gmail.com), Quick Quote Form, and Baridhara DOHS Dhaka office map.
+## Core Solutions, Catalog & Tools
+- [Homepage (English)](https://wellcobd.com/): Overview of capabilities, 6-stage turnkey EPC delivery, 25-year asset care, project portfolio, and Tier-1 OEM partners.
+- [Bangla Homepage (বাংলা)](https://wellcobd.com/bn/): Complete Bengali landing page for Bangladesh industrial, commercial, and residential solar buyers.
+- [Products & Commercial Solar Road Lamps Catalog](https://wellcobd.com/products.html): Tier-1 PV modules (LONGi, JinkoSolar), smart string inverters (Huawei, Growatt, Sungrow), elevated concrete-roof H-beam canopies, non-penetrating clamps, HT/LT switchgear, LiFePO4 BESS, Home Kits, and 20W–100W IP66 Commercial Solar Road & Advertising Lamps.
+- [Industrial & RMG Solar EPC](https://wellcobd.com/industrial-solar-epc.html): 50 kWp to 10+ MWp factory rooftop and ground-mount solar PV, Net Metering, and DG synchronization.
+- [Building MEP & BESS](https://wellcobd.com/building-mep-bess.html): Turnkey HT/LT electrical switchgear, fire protection, HVAC, plumbing, and commercial lithium BESS.
+- [Solar Street & Advertising Lamps](https://wellcobd.com/solar-street-lamps.html): 20W–100W All-in-One / All-in-Two IP66 LiFePO4 solar road and advertising lamps for B2B & municipal supply.
+- [Home & Farmhouse Solar](https://wellcobd.com/home-farmhouse-solar.html): 5–50 kWp hybrid and on-grid solar systems eliminating load-shedding.
+- [Interactive Bangladesh Solar ROI Calculator](https://wellcobd.com/roi-calculator.html): Instant BDT/USD savings & payback estimator.
+- [Solar & MEP Insights Blog (EN + বাংলা)](https://wellcobd.com/blog.html): Deep engineering & pricing guides in English and Bengali.
+- [FAQ (EN + বাংলা)](https://wellcobd.com/faq.html) · [Contact](https://wellcobd.com/contact.html)
 
-## Verified Tier-1 Partner Ecosystem
-- **Solar PV Modules:** LONGi Solar, JinkoSolar
-- **Inverters:** Huawei FusionSolar, Growatt, Sungrow
-- **Electrical & Switchgear:** Schneider Electric, ABB, CHINT, SQ Group (Bangladesh)
-
-## After-Sales & Local Dhaka O&M
-- 24/7 remote EMS monitoring & fault triage
-- 48-hour urgent engineer dispatch from Baridhara DOHS, Dhaka
-- 12-month EPC workmanship warranty, 24-month roof waterproofing guarantee, 24-month free local fault diagnosis & OEM warranty claim handling, 5–10 yr inverter warranty, 25–30 yr Tier-1 PV module linear power output warranty (governed by signed project contracts).
+## Extended Knowledge File
+- Full structured engineering benchmarks & FAQ reference: https://wellcobd.com/llms-full.txt

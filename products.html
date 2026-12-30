@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261229b" />
+  <link rel="stylesheet" href="styles.css?v=20261229c" />
   <script src="tracking.js?v=20261229a"></script>
 
   <script type="application/ld+json">
@@ -51,7 +51,7 @@
   </script>
 </head>
 <body>
-  <header class="virya-header scrolled" id="virya-header">
+  <header class="virya-header scrolled" data-static-header="1" id="virya-header">
     <a href="index.html" class="v-brand">
       <img src="assets/logos/wellco_logo.png" alt="Wellco BD" />
       <div>
@@ -65,16 +65,20 @@
       <a href="building-mep-bess.html">MEP &amp; BESS</a>
       <a href="solar-street-lamps.html">Solar Lamps</a>
       <a href="home-farmhouse-solar.html">Home Solar</a>
+      <a href="blog.html">Blog</a>
       <a href="roi-calculator.html">ROI Calculator</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="v-header-right">
+      <a href="bn/index.html" class="v-lang" style="display:inline-flex;align-items:center;text-decoration:none;">বাংলা</a>
       <a href="https://wa.me/8801352424213?text=Hello%20Wellco%20BD%2C%20I%20would%20like%20a%20product%20datasheet%20and%20price%20quote." target="_blank" rel="noopener" class="v-btn v-btn-sm v-btn-orange">WhatsApp →</a>
     </div>
   </header>
 
   <main>
     <section class="sub-hero">
+      <canvas class="sub-hero-canvas" data-frames-base="assets/frames/" data-poster="assets/img/hero_poster.webp" aria-hidden="true"></canvas>
+      <div class="sub-hero-scrim" aria-hidden="true"></div>
       <div class="inner">
         <div class="v-breadcrumb"><a href="index.html">Home</a> / Products &amp; Equipment Catalog</div>
         <div class="v-kicker">BANKABLE OEM HARDWARE &amp; SOLAR ROAD LAMPS · প্রোডাক্ট ক্যাটালগ</div>
@@ -264,6 +268,7 @@
       <div class="vf-col">
         <h4>Tools &amp; Info</h4>
         <ul>
+          <li><a href="blog.html">Solar &amp; MEP Blog (EN + বাংলা)</a></li>
           <li><a href="roi-calculator.html">Solar ROI Calculator</a></li>
           <li><a href="faq.html">FAQ (EN + বাংলা)</a></li>
           <li><a href="contact.html">Contact &amp; Site Survey</a></li>
@@ -282,7 +287,7 @@
       </div>
     </div>
     <div class="vf-bottom">
-      <div>© 2026 Wellco BD Electromechanical Co. Ltd. (威尔科机电（孟加拉）有限公司) · RJSC No. C-211045/2026</div>
+      <div>© 2026 Wellco BD Electromechanical Co. Ltd. · RJSC No. C-211045/2026</div>
       <div>https://wellcobd.com</div>
     </div>
   </footer>
@@ -293,5 +298,6 @@
 
   <script src="app.js?v=20261229a"></script>
   <script src="quote-form.js?v=20261229a"></script>
+  <script src="subpage-3d.js?v=20261229c"></script>
 </body>
 </html>

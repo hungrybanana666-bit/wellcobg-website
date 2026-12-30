@@ -1,13 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://wellcobd.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/"/>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://wellcobd.com/bn/</loc>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/"/>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://wellcobd.com/products.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/roi-calculator.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
@@ -37,12 +60,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://wellcobd.com/roi-calculator.html</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
     <loc>https://wellcobd.com/faq.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -53,6 +70,70 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/industrial-rooftop-solar-cost-payback-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/industrial-rooftop-solar-cost-payback-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/industrial-solar-cost-bangladesh.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/bangladesh-net-metering-sreda-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-net-metering-sreda-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/net-metering-bangladesh-guide.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/home-farmhouse-hybrid-solar-price-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/home-farmhouse-hybrid-solar-price-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/home-hybrid-solar-price-bangladesh.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/commercial-solar-street-road-lamps-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/commercial-solar-street-road-lamps-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/solar-street-light-price-bangladesh.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/industrial-solar-cost-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/industrial-solar-cost-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/industrial-rooftop-solar-cost-payback-bangladesh.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/net-metering-bangladesh-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/net-metering-bangladesh-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-net-metering-sreda-guide.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/home-hybrid-solar-price-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/home-hybrid-solar-price-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/home-farmhouse-hybrid-solar-price-bangladesh.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/solar-street-light-price-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/solar-street-light-price-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/commercial-solar-street-road-lamps-bangladesh.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://wellcobd.com/privacy-policy.html</loc>

@@ -1,0 +1,34 @@
+# Wellco BD Electromechanical Co. Ltd. — Complete AI / GEO Engineering & Product Knowledge Base
+Source: https://wellcobd.com/ | Updated: 2026-12-29 | Languages: English (en-BD) & Bangla (bn-BD)
+Official WhatsApp: +880 1352-424213 | Official Email: solarwellbd@gmail.com | RJSC: C-211045/2026 | Dhaka Office: CASSIOPEIA Plot # 444, Lane # 7, Baridhara DOHS, Dhaka, Bangladesh.
+
+## 1. Indicative Bangladesh Industrial Rooftop Solar Benchmarks (50 kWp – 10+ MWp)
+- Typical turnkey EPC benchmark: USD 0.36–0.44 per Wp (approx. BDT 44–54/Wp excluding import customs duty, VAT, and master LC bank charges; final price confirmed after site survey).
+- Typical simple payback against BDT 11.5–12.5/kWh industrial grid tariffs: 2.6 to 3.8 years (faster when offsetting BDT 28–35/kWh diesel generators).
+- Tier-1 OEM hardware: LONGi Solar and JinkoSolar 650Wp+ N-Type modules; Huawei FusionSolar, Growatt, and Sungrow string inverters (up to 98% efficiency); Schneider Electric, ABB, CHINT, and SQ Group electrical switchgear.
+- Mounting options: Non-penetrating standing-seam clamps for metal/color-steel roofs (zero drilling, leak-free) and elevated hot-dip galvanized H-beam steel canopies for flat concrete roofs (dual-use shaded roof space).
+- Full engineering guide (EN): https://wellcobd.com/blog/industrial-rooftop-solar-cost-payback-bangladesh.html
+- Full engineering guide (BN): https://wellcobd.com/bn/blog/industrial-solar-cost-bangladesh.html
+
+## 2. Bangladesh Net Metering & SREDA Compliance
+- Supported distribution utilities: DESCO, DPDC, BREB (REB/PBS), BPDB, WZPDCL, and NESCO.
+- Scope delivered by Wellco BD: Sanctioned load audit, stamped Single-Line Diagrams (SLD), SREDA-compliant equipment selection, utility NOC documentation, bi-directional meter commissioning, and PV-DG hybrid synchronization with reverse-power protection.
+- Full guide (EN): https://wellcobd.com/blog/bangladesh-net-metering-sreda-guide.html
+- Full guide (BN): https://wellcobd.com/bn/blog/net-metering-bangladesh-guide.html
+
+## 3. Home & Farmhouse Hybrid Solar Systems (5 kWp – 50 kWp)
+- Designed for Dhaka, Gazipur, and Chattogram residences, duplexes, villas, farmhouses, and resorts to stop load-shedding and cut BDT bills by 60–85%.
+- Uses Tier-1 panels + smart hybrid inverters + LiFePO4 lithium batteries (4,000–6,000+ cycles, 8–12+ yr design life). Installed in 4–7 days.
+- Full guide (EN): https://wellcobd.com/blog/home-farmhouse-hybrid-solar-price-bangladesh.html
+- Full guide (BN): https://wellcobd.com/bn/blog/home-hybrid-solar-price-bangladesh.html
+
+## 4. Commercial Solar Street & Advertising Lamps (20W – 100W)
+- All-in-One / All-in-Two IP66 waterproof aluminum housing, high-efficiency monocrystalline solar panels, 6000K high-lumen LEDs, LiFePO4 batteries (2–3 cloudy nights backup), automatic dusk-to-dawn + motion + timer control.
+- Supplied in bulk B2B / SKD project volumes (50 to 1,000+ units) for factories, industrial parks, real estate societies, and municipal roads.
+- Full guide (EN): https://wellcobd.com/blog/commercial-solar-street-road-lamps-bangladesh.html
+- Full guide (BN): https://wellcobd.com/bn/blog/solar-street-light-price-bangladesh.html
+
+## 5. After-Sales & Local Dhaka O&M
+- 24/7 remote EMS monitoring and fault triage.
+- 48-hour urgent engineer dispatch from Baridhara DOHS, Dhaka.
+- Standard EPC warranty structure (governed by signed project contracts): 12-month workmanship, 24-month roof waterproofing, 24-month free local fault diagnosis & OEM warranty claim handling, 5–10 yr inverter warranty, 25–30 yr PV module linear power output warranty.

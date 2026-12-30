@@ -1,5 +1,5 @@
 // Wellco BD — Interactive Bangladesh Solar ROI & Payback Estimator
-// Supports EN / বাংলা / 中文 labels + fires unified tracking events
+// Supports EN / বাংলা labels + fires unified tracking events
 (function () {
   const FX_BDT_PER_USD = 123;
 

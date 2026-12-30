@@ -16,7 +16,7 @@
   --taupe-deep: #6f6360;
   --taupe-light: #b5a8a3;
 
-  --font-main: 'Source Sans 3', 'Noto Sans SC', Helvetica, Arial, sans-serif;
+  --font-main: 'Instrument Sans', 'Source Sans 3', 'Noto Sans Bengali', Helvetica, Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
 
   --gutter: clamp(20px, 5vw, 84px);
@@ -180,7 +180,7 @@ body {
    ========================================================================== */
 .hero-runway {
   position: relative;
-  height: 165vh;
+  height: 240vh;
   background: var(--green-dark);
 }
 .hero-sticky {
@@ -852,4 +852,162 @@ body {
   .v-solutions-grid, .qf-grid, .v-roi-results { grid-template-columns: 1fr; }
   .qf-field.full { grid-column: span 1; }
   .wa-float { right: 14px; bottom: 14px; padding: 11px 16px; font-size: 13px; }
+}
+
+/* ==========================================================================
+   V3 EXPANSION: 3D SUBPAGE HERO CANVAS · BLOG HUB · SEO/GEO ARTICLE LAYOUT
+   ========================================================================== */
+.sub-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 430px;
+  display: flex;
+  align-items: flex-end;
+}
+.sub-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.72;
+}
+.sub-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(15, 67, 56, 0.72) 0%, rgba(15, 42, 35, 0.78) 65%, rgba(15, 67, 56, 0.94) 100%);
+  pointer-events: none;
+}
+.sub-hero > .inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* Editorial Blog Hub & Cards (Virya / Tryba Solar Aesthetic) */
+.v-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.v-blog-card {
+  background: #ffffff;
+  border: 1px solid var(--beige-line);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--dark);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.v-blog-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--green-dark);
+  box-shadow: 0 20px 44px rgba(15, 67, 56, 0.09);
+}
+.v-blog-card.is-hidden { display: none; }
+.v-blog-thumb { height: 230px; position: relative; overflow: hidden; }
+.v-blog-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s ease; }
+.v-blog-card:hover .v-blog-thumb img { transform: scale(1.04); }
+.v-blog-body { padding: 26px 28px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 12px; }
+.v-blog-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--green); text-transform: uppercase; }
+.v-blog-body h3 { margin: 6px 0 8px; font-size: 23px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+.v-blog-body p { margin: 0; font-size: 14.5px; color: var(--taupe-deep); line-height: 1.55; }
+
+/* Long-Form SEO / GEO Article Layout */
+.v-article-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 36px;
+  align-items: start;
+}
+.v-article-body {
+  background: #ffffff;
+  border: 1px solid var(--beige-line);
+  border-radius: 16px;
+  padding: clamp(24px, 3.5vw, 44px);
+  font-size: 16.5px;
+  line-height: 1.72;
+}
+.v-article-body h2 {
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 600;
+  color: var(--green-dark);
+  margin: 34px 0 12px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.v-article-body h3 { font-size: 20px; font-weight: 600; margin: 22px 0 8px; color: var(--dark); }
+.v-article-body p { margin: 0 0 16px; color: #2b2a29; }
+.v-article-body ul, .v-article-body ol { margin: 0 0 18px; padding-left: 22px; }
+.v-article-body li { margin-bottom: 8px; }
+.v-article-img {
+  width: 100%;
+  border-radius: 12px;
+  margin: 22px 0;
+  border: 1px solid var(--beige-line);
+  display: block;
+}
+.v-geo-answer-box {
+  background: var(--beige-soft);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin: 0 0 28px;
+}
+.v-geo-answer-box strong.geo-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+.v-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0 24px;
+  font-size: 14.5px;
+}
+.v-data-table th, .v-data-table td {
+  padding: 12px 14px;
+  border: 1px solid var(--beige-line);
+  text-align: left;
+}
+.v-data-table th {
+  background: var(--green-dark);
+  color: var(--beige);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.v-data-table tr:nth-child(even) td { background: var(--beige-soft); }
+.v-sidebar { position: sticky; top: 96px; display: grid; gap: 18px; }
+.v-side-card {
+  background: var(--green-dark);
+  color: var(--beige);
+  border-radius: 14px;
+  padding: 24px;
+}
+.v-side-card h4 { margin: 0 0 8px; font-size: 20px; color: #ffffff; }
+.v-side-card p { margin: 0 0 16px; font-size: 14px; color: rgba(238, 232, 226, 0.84); line-height: 1.55; }
+.v-side-light {
+  background: #ffffff;
+  border: 1px solid var(--beige-line);
+  border-radius: 14px;
+  padding: 22px;
+}
+.v-side-light h4 { margin: 0 0 12px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-dark); }
+.v-side-light ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.v-side-light a { color: var(--dark); text-decoration: none; font-size: 14.5px; font-weight: 500; }
+.v-side-light a:hover { color: var(--orange); }
+
+@media (max-width: 1080px) {
+  .v-blog-grid, .v-article-grid { grid-template-columns: 1fr; }
+  .v-sidebar { position: static; }
 }

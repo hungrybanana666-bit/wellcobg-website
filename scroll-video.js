@@ -12,8 +12,9 @@
   const progressBar = document.getElementById('scroll-progress-bar');
   const frameReadout = document.getElementById('frame-readout');
 
+  const rootPrefix = canvas.dataset.rootPrefix || '';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const manifestUrl = 'assets/frames/manifest.json';
+  const manifestUrl = rootPrefix + 'assets/frames/manifest.json';
 
   let frames = [];
   let frameCount = 0;
@@ -110,7 +111,7 @@
   }
 
   posterImg = new Image();
-  posterImg.src = 'assets/img/hero_poster.webp';
+  posterImg.src = rootPrefix + 'assets/img/hero_poster.webp';
   posterImg.onload = resizeCanvas;
 
   window.addEventListener('resize', resizeCanvas);
@@ -139,7 +140,7 @@
       data.frames.forEach((src, i) => {
         const img = new Image();
         img.decoding = 'async';
-        img.src = src;
+        img.src = rootPrefix + src;
         img.onload = img.onerror = () => {
           loaded++;
           const pct = Math.min(100, Math.round((loaded / unlockThreshold) * 100));
