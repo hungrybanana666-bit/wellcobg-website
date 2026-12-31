@@ -668,3 +668,79 @@ body {
   .v-kpi { padding-left: 0; border-right: none; border-bottom: 1px solid var(--hairline); }
   .collage-photos img:last-child { transform: none; height: 220px; }
 }
+
+/* ==========================================================================
+   V4 ADDITIONS: BERC KWP RANGE SLIDER · SOCIAL ICON ROW (FB / IG / YT / WA)
+   ========================================================================== */
+.roi-range {
+  width: 100%;
+  accent-color: var(--obsidian);
+  cursor: pointer;
+  margin-top: 4px;
+}
+.roi-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+.roi-rate-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--light);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 6px 12px;
+  margin-top: 8px;
+}
+.roi-rate-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dot-green);
+}
+.v-social-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.v-social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.v-social-btn:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--obsidian);
+}
+.v-social-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+.v-social-row.light .v-social-btn {
+  border-color: var(--hairline);
+  background: var(--concrete);
+  color: var(--obsidian);
+}
+.v-social-row.light .v-social-btn:hover {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: #ffffff;
+}

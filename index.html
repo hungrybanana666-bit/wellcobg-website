@@ -9,7 +9,12 @@
   <link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/" />
   <link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/" />
   <link rel="alternate" hreflang="x-default" href="https://wellcobd.com/" />
-  <link rel="icon" type="image/png" href="assets/logos/wellco_logo.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Open Graph & Social Sharing -->
   <meta property="og:type" content="website" />
@@ -24,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261230a" />
+  <link rel="stylesheet" href="styles.css?v=20261231a" />
   <script src="tracking.js?v=20261229a"></script>
 
   <script type="application/ld+json">
@@ -376,11 +381,11 @@
 
           <article class="v-proj" data-cat="solar">
             <div class="v-proj-img">
-              <span class="v-proj-tag">GROUND-MOUNT PV</span>
+              <span class="v-proj-tag">GROUND-MOUNTED DISTRIBUTED PV</span>
               <img src="assets/img/proj_tongliao.webp" alt="Tongliao Distributed PV Power Plant" loading="lazy" />
             </div>
             <div class="v-proj-body">
-              <h3>Tongliao Distributed PV Plant</h3>
+              <h3>Ground-Mounted Distributed Solar PV</h3>
               <div class="v-proj-loc">INNER MONGOLIA · GROUND ARRAY</div>
               <p>Ground-mounted solar foundations, arrays, and electrical integration for factory idle land.</p>
             </div>
@@ -459,58 +464,45 @@
         <div class="v-funnel-grid reveal">
           <!-- Interactive ROI Estimator -->
           <div class="v-roi-card" data-roi-widget>
-            <h3>Bangladesh Solar ROI Estimator</h3>
-            <p class="v-roi-sub">Enter your monthly electricity bill (BDT) or available roof area to preview system size and payback.</p>
+  <h3>Bangladesh Solar Savings Calculator</h3>
+  <p class="v-roi-sub">No tariff math needed — pick your connection type and system size (kWp) to see how much you save every month in BDT (টাকা).</p>
+  <div class="qf-grid">
+    <div class="qf-field full">
+      <label>1. Connection / Meter Category · সংযোগের ধরন</label>
+      <select data-roi="category">
+        <option value="large_industrial">Large Industrial Factory (up to 5 MW)</option>
+        <option value="small_factory">Small Factory (LT-C1)</option>
+        <option value="commercial">Office, Shop &amp; Commercial (LT-E)</option>
+        <option value="residential">Home / Farmhouse (Residential LT-A Slabs)</option>
+        <option value="irrigation">Irrigation &amp; Farming</option>
+        <option value="institution">School, Hospital &amp; Charity</option>
+        <option value="construction">Construction &amp; Temporary Site</option>
+      </select>
+    </div>
+    <div class="qf-field full">
+      <label>2. Choose Solar System Size (kWp) · সোলার সিস্টেম সাইজ</label>
+      <div class="roi-presets" data-roi="presets"></div>
+      <input type="number" min="3" max="10000" step="1" value="500" data-roi="kwp" />
+      <input type="range" class="roi-range" min="5" max="5000" step="5" value="500" data-roi="kwp-range" />
+    </div>
+  </div>
+  <div class="roi-rate-pill" data-roi="rate-note">BERC June 2026 Industrial (৳11.56 off-peak – ৳16.06 peak + 5% VAT)</div>
 
-            <div class="qf-grid">
-              <div class="qf-field full">
-                <label>Project Segment / প্রজেক্টের ধরন</label>
-                <select data-roi="segment">
-                  <option value="industrial">Industrial Factory (50 kWp – 10 MWp)</option>
-                  <option value="commercial">Commercial / Warehouse (20 – 500 kWp)</option>
-                  <option value="home">Home / Farmhouse Hybrid (5 – 50 kWp)</option>
-                </select>
-              </div>
-              <div class="qf-field">
-                <label>Estimate By</label>
-                <select data-roi="mode">
-                  <option value="bill">Monthly Power Bill (BDT)</option>
-                  <option value="roof">Available Roof Area (sq ft)</option>
-                </select>
-              </div>
-              <div class="qf-field">
-                <label>Electricity Tariff (BDT/kWh)</label>
-                <input type="number" step="0.1" value="12.14" data-roi="tariff" />
-              </div>
-              <div class="qf-field full" data-roi="bill-wrap">
-                <label>Average Monthly Electricity Bill (BDT / টাকা)</label>
-                <input type="number" step="10000" value="1500000" data-roi="bill" />
-              </div>
-              <div class="qf-field full" data-roi="roof-wrap" style="display:none;">
-                <label>Available Roof Area (sq ft)</label>
-                <input type="number" step="500" value="25000" data-roi="roof" />
-              </div>
-            </div>
+  <div class="v-roi-results">
+    <div class="v-roi-metric"><small>Est. Monthly Savings</small><strong class="accent" data-roi="out-monthly">—</strong></div>
+    <div class="v-roi-metric"><small>Est. Annual Savings (BDT)</small><strong data-roi="out-annual-bdt">—</strong></div>
+    <div class="v-roi-metric"><small>25-Year Total Savings</small><strong class="accent" data-roi="out-25yr">—</strong></div>
+    <div class="v-roi-metric"><small>Indicative Payback</small><strong data-roi="out-payback">—</strong></div>
+    <div class="v-roi-metric"><small>Annual Savings (USD)</small><strong data-roi="out-annual-usd">—</strong></div>
+    <div class="v-roi-metric"><small>Annual Solar Generation</small><strong data-roi="out-kwh">—</strong></div>
+  </div>
 
-            <div style="margin-top: 14px;">
-              <button type="button" class="v-btn v-btn-green v-btn-sm" data-roi="calc-btn">Recalculate Savings</button>
-            </div>
-
-            <div class="v-roi-results">
-              <div class="v-roi-metric"><small>Est. System Size</small><strong data-roi="out-kwp">—</strong></div>
-              <div class="v-roi-metric"><small>Indicative Payback</small><strong class="accent" data-roi="out-payback">—</strong></div>
-              <div class="v-roi-metric"><small>Annual Savings (BDT)</small><strong data-roi="out-save-bdt">—</strong></div>
-              <div class="v-roi-metric"><small>Annual Savings (USD)</small><strong data-roi="out-save-usd">—</strong></div>
-              <div class="v-roi-metric"><small>Annual Generation</small><strong data-roi="out-kwh">—</strong></div>
-              <div class="v-roi-metric"><small>Indicative Budget</small><strong data-roi="out-capex">—</strong></div>
-            </div>
-
-            <div class="v-contact-actions">
-              <a href="https://wa.me/8801352424213" target="_blank" rel="noopener" class="v-btn v-btn-orange v-btn-sm" data-roi="wa-btn">Send Estimate via WhatsApp</a>
-              <a href="contact.html" class="v-btn v-btn-outline-dark v-btn-sm" data-roi="quote-btn">Request Formal BOQ</a>
-            </div>
-            <p class="v-roi-note">*Indicative engineering benchmark only; final BOQ &amp; ROI are confirmed after free Dhaka/Bangladesh site survey and utility tariff review.</p>
-          </div>
+  <div class="v-contact-actions">
+    <a href="https://wa.me/8801352424213" target="_blank" rel="noopener" class="v-btn v-btn-orange v-btn-sm" data-roi="wa-btn">Get Exact Quote on WhatsApp</a>
+    <a href="contact.html" class="v-btn v-btn-outline-dark v-btn-sm">Request Formal BOQ</a>
+  </div>
+  <p class="v-roi-note">*Automatically calculated using Bangladesh Energy Regulatory Commission (BERC) June 2026 retail electricity tariffs (+5% VAT). Final savings and quotation confirmed after free site survey.</p>
+</div>
 
           <!-- Quick Quote Form -->
           <div class="v-quote-card" style="display:flex;flex-direction:column;justify-content:space-between;background:var(--obsidian);color:#ffffff;border-color:rgba(255,255,255,0.14);">
@@ -596,6 +588,17 @@
         <p style="margin:0; font-size:14px; color:rgba(238,232,226,0.78); line-height:1.6;">
           Fit-for-purpose Industrial Solar PV EPC, Building MEP &amp; BESS, Solar Street Lamps, and Home/Farmhouse Solar registered and operating in Dhaka, Bangladesh.
         </p>
+        <div class="v-social-row" aria-label="Wellco BD Social Media">
+          <a class="v-social-btn" href="https://www.facebook.com/profile.php?id=61597932463797" target="_blank" rel="noopener" aria-label="Facebook — Solar Well">
+            <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+          <a class="v-social-btn" href="https://www.instagram.com/solarwellbd/" target="_blank" rel="noopener" aria-label="Instagram — Solar Well">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.418.61.236 1.045.52 1.503.978.458.458.742.893.978 1.503.178.46.364 1.26.418 2.43.058 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.418 2.43a4.06 4.06 0 0 1-.978 1.503 4.06 4.06 0 0 1-1.503.978c-.46.178-1.26.364-2.43.418-1.266.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.418a4.06 4.06 0 0 1-1.503-.978 4.06 4.06 0 0 1-.978-1.503c-.178-.46-.364-1.26-.418-2.43C2.212 15.584 2.2 15.2 2.2 12s.012-3.584.07-4.85c.054-1.17.24-1.97.418-2.43a4.06 4.06 0 0 1 .978-1.503 4.06 4.06 0 0 1 1.503-.978c.46-.178 1.26-.364 2.43-.418C8.416 2.212 8.8 2.2 12 2.2zm0 3.638a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+          </a>
+          <a class="v-social-btn" href="https://www.youtube.com/channel/UCi44YO7HN-TLy3rCurGN7Uw" target="_blank" rel="noopener" aria-label="YouTube — Solar Well">
+            <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          </a>
+        </div>
       </div>
       <div class="vf-col">
         <h4>Solutions &amp; Catalog</h4>
@@ -654,6 +657,6 @@
   <script src="scroll-video.js?v=20261217a"></script>
   <script src="ambient-audio.js?v=20261217a"></script>
   <script src="app.js?v=20261230a"></script>
-  <script src="roi-engine.js?v=20261229a"></script>
+  <script src="roi-engine.js?v=20261231a"></script>
 </body>
 </html>

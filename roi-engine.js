@@ -1,138 +1,231 @@
-// Wellco BD — Interactive Bangladesh Solar ROI & Payback Estimator
-// Supports EN / বাংলা labels + fires unified tracking events
+// Wellco BD — Simplified Bangladesh Solar Savings Calculator (BERC June 2026 Tariff Edition)
+// Zero tariff jargon: users pick Meter Category + System Size (kWp) -> instant Monthly / Annual / 25-Yr BDT Savings & Payback
+// Indicative budget is intentionally hidden to encourage direct WhatsApp (+880 1352-424213) BOQ inquiries.
 (function () {
   const FX_BDT_PER_USD = 123;
+  const VAT_MULT = 1.05; // Standard 5% VAT on Bangladesh electricity bills
+  const AVG_25YR_RETENTION = 0.935; // Standard Tier-1 N-Type 25-yr average output factor
 
-  const SEGMENTS = {
-    industrial: {
-      label: 'Industrial Factory (50 kWp – 10 MWp)',
-      defaultTariff: 12.14,     // BDT/kWh industrial grid benchmark
-      costPerWpUsd: 0.39,       // Indicative EPC range benchmark
-      yieldPerKwp: 1320,        // kWh/kWp/yr Bangladesh rooftop average
-      sqFtPerKwp: 75,           // approx roof area per kWp
+  // Official BERC June 2026 retail base rates (BDT/kWh before 5% VAT)
+  const CATEGORIES = {
+    large_industrial: {
+      label: 'Large Industrial Factory (up to 5 MW)',
+      baseRate: 13.81, // Daytime blended between 11.56 off-peak & 16.06 peak
+      rateNote: 'BERC June 2026 Industrial (৳11.56 off-peak – ৳16.06 peak + 5% VAT)',
+      defaultKwp: 500,
+      costPerWpUsd: 0.37,
+      yieldPerKwp: 1320,
+      presets: [100, 250, 500, 1000, 2000, 5000],
+    },
+    small_factory: {
+      label: 'Small Factory (LT-C1)',
+      baseRate: 12.73, // Flat 12.73 (11.45 off-peak – 15.27 peak)
+      rateNote: 'BERC June 2026 Small Industry LT-C1 (৳12.73 flat + 5% VAT)',
+      defaultKwp: 100,
+      costPerWpUsd: 0.41,
+      yieldPerKwp: 1310,
+      presets: [20, 50, 100, 200, 350, 500],
     },
     commercial: {
-      label: 'Commercial / Warehouse (20 – 500 kWp)',
-      defaultTariff: 13.50,
+      label: 'Office, Shop & Commercial (LT-E)',
+      baseRate: 15.36, // Flat 15.36 (13.82 off-peak – 18.43 peak)
+      rateNote: 'BERC June 2026 Commercial LT-E (৳15.36 flat + 5% VAT)',
+      defaultKwp: 50,
       costPerWpUsd: 0.44,
       yieldPerKwp: 1300,
-      sqFtPerKwp: 80,
+      presets: [10, 25, 50, 100, 250, 500],
     },
-    home: {
-      label: 'Home / Farmhouse Hybrid (5 – 50 kWp)',
-      defaultTariff: 11.50,
-      costPerWpUsd: 0.65,       // Includes hybrid inverter + LiFePO4 backup allowance
+    residential: {
+      label: 'Home / Farmhouse (Residential LT-A)',
+      isSlab: true,
+      rateNote: 'BERC June 2026 Residential LT-A Slabs (৳4.63–৳17.35 + ৳42/kW + 5% VAT)',
+      defaultKwp: 10,
+      costPerWpUsd: 0.65,
       yieldPerKwp: 1280,
-      sqFtPerKwp: 85,
+      presets: [5, 8, 10, 15, 25, 50],
+    },
+    irrigation: {
+      label: 'Irrigation & Farming',
+      baseRate: 6.04,
+      rateNote: 'BERC June 2026 Irrigation & Farming (৳6.04 + 5% VAT)',
+      defaultKwp: 30,
+      costPerWpUsd: 0.46,
+      yieldPerKwp: 1320,
+      presets: [10, 20, 30, 50, 100, 200],
+    },
+    institution: {
+      label: 'School, Hospital & Charity',
+      baseRate: 9.05,
+      rateNote: 'BERC June 2026 Education / Hospital / Charity (৳9.05 + 5% VAT)',
+      defaultKwp: 50,
+      costPerWpUsd: 0.44,
+      yieldPerKwp: 1300,
+      presets: [10, 25, 50, 100, 200, 300],
+    },
+    construction: {
+      label: 'Construction & Temporary Site',
+      baseRate: 18.09, // 18.09 to 23.81
+      rateNote: 'BERC June 2026 Construction / Temporary (৳18.09+ + 5% VAT)',
+      defaultKwp: 50,
+      costPerWpUsd: 0.45,
+      yieldPerKwp: 1300,
+      presets: [15, 30, 50, 100, 200, 300],
     },
   };
 
+  // Exact BERC June 2026 Residential LT-A progressive slab calculation (monthly kWh -> monthly BDT incl. 5% VAT)
+  function calcResidentialMonthlyBdt(monthlyKwh, kwp) {
+    if (monthlyKwh <= 0) return 0;
+    let energy = 0;
+    if (monthlyKwh <= 50) {
+      energy = monthlyKwh * 4.63;
+    } else {
+      const slabs = [
+        [75, 5.26],
+        [125, 8.50],  // 76–200
+        [100, 9.10],  // 201–300
+        [100, 9.62],  // 301–400
+        [200, 15.01], // 401–600
+        [Infinity, 17.35], // 601+
+      ];
+      let rem = monthlyKwh;
+      for (const [cap, rate] of slabs) {
+        const take = Math.min(rem, cap);
+        energy += take * rate;
+        rem -= take;
+        if (rem <= 0) break;
+      }
+    }
+    const demandCharge = Math.max(2, Math.round(kwp * 0.8)) * 42;
+    return (energy + demandCharge) * VAT_MULT;
+  }
+
   function fmtNum(n) {
     return Math.round(n).toLocaleString('en-US');
+  }
+
+  function fmtBdtSmart(bdt) {
+    if (bdt >= 10000000) return `৳${(bdt / 10000000).toFixed(2)} Crore`;
+    if (bdt >= 100000) return `৳${(bdt / 100000).toFixed(2)} Lakh`;
+    return `৳${fmtNum(bdt)}`;
   }
 
   function initWidget(root) {
     if (!root || root.dataset.roiInit) return;
     root.dataset.roiInit = '1';
 
-    const segSel = root.querySelector('[data-roi="segment"]');
-    const modeSel = root.querySelector('[data-roi="mode"]');
-    const billWrap = root.querySelector('[data-roi="bill-wrap"]');
-    const roofWrap = root.querySelector('[data-roi="roof-wrap"]');
-    const billInput = root.querySelector('[data-roi="bill"]');
-    const roofInput = root.querySelector('[data-roi="roof"]');
-    const tariffInput = root.querySelector('[data-roi="tariff"]');
+    const catSel = root.querySelector('[data-roi="category"]');
+    const kwpInput = root.querySelector('[data-roi="kwp"]');
+    const kwpRange = root.querySelector('[data-roi="kwp-range"]');
+    const presetsWrap = root.querySelector('[data-roi="presets"]');
+    const rateBadge = root.querySelector('[data-roi="rate-note"]');
     const calcBtn = root.querySelector('[data-roi="calc-btn"]');
 
-    const outKwp = root.querySelector('[data-roi="out-kwp"]');
-    const outKwh = root.querySelector('[data-roi="out-kwh"]');
-    const outSaveBdt = root.querySelector('[data-roi="out-save-bdt"]');
-    const outSaveUsd = root.querySelector('[data-roi="out-save-usd"]');
+    const outMonthly = root.querySelector('[data-roi="out-monthly"]');
+    const outAnnualBdt = root.querySelector('[data-roi="out-annual-bdt"]');
+    const outAnnualUsd = root.querySelector('[data-roi="out-annual-usd"]');
+    const out25Yr = root.querySelector('[data-roi="out-25yr"]');
     const outPayback = root.querySelector('[data-roi="out-payback"]');
-    const outCapex = root.querySelector('[data-roi="out-capex"]');
+    const outKwh = root.querySelector('[data-roi="out-kwh"]');
     const waBtn = root.querySelector('[data-roi="wa-btn"]');
-    const quoteBtn = root.querySelector('[data-roi="quote-btn"]');
 
-    let lastResult = null;
-
-    function syncMode() {
-      const isRoof = modeSel && modeSel.value === 'roof';
-      if (billWrap) billWrap.style.display = isRoof ? 'none' : '';
-      if (roofWrap) roofWrap.style.display = isRoof ? '' : 'none';
+    function renderPresets(cat) {
+      if (!presetsWrap) return;
+      presetsWrap.innerHTML = '';
+      cat.presets.forEach((val) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'v-filter-btn';
+        b.style.padding = '6px 14px';
+        b.style.fontSize = '12.5px';
+        b.textContent = val >= 1000 ? `${val / 1000} MWp` : `${val} kWp`;
+        b.dataset.presetVal = String(val);
+        b.addEventListener('click', () => {
+          if (kwpInput) kwpInput.value = String(val);
+          if (kwpRange) kwpRange.value = String(Math.min(parseFloat(kwpRange.max || 5000), val));
+          compute(true);
+        });
+        presetsWrap.appendChild(b);
+      });
     }
 
-    function syncSegmentDefault() {
-      const seg = SEGMENTS[segSel.value] || SEGMENTS.industrial;
-      if (tariffInput) tariffInput.value = seg.defaultTariff.toFixed(2);
+    function syncPresetActive(kwp) {
+      if (!presetsWrap) return;
+      presetsWrap.querySelectorAll('button[data-preset-val]').forEach((b) => {
+        b.classList.toggle('active', parseFloat(b.dataset.presetVal) === kwp);
+      });
     }
 
     function compute(isUserAction) {
-      const segKey = segSel ? segSel.value : 'industrial';
-      const seg = SEGMENTS[segKey] || SEGMENTS.industrial;
-      const tariff = Math.max(5, parseFloat(tariffInput ? tariffInput.value : seg.defaultTariff) || seg.defaultTariff);
-      const isRoof = modeSel && modeSel.value === 'roof';
+      const catKey = (catSel && catSel.value) || 'large_industrial';
+      const cat = CATEGORIES[catKey] || CATEGORIES.large_industrial;
+      const kwp = Math.max(3, parseFloat(kwpInput ? kwpInput.value : cat.defaultKwp) || cat.defaultKwp);
 
-      let kwp = 0;
-      if (isRoof) {
-        const sqFt = Math.max(400, parseFloat(roofInput ? roofInput.value : 15000) || 15000);
-        kwp = sqFt / seg.sqFtPerKwp;
+      const annualKwh = kwp * cat.yieldPerKwp;
+      const monthlyKwh = annualKwh / 12;
+
+      let monthlySaveBdt = 0;
+      if (cat.isSlab) {
+        monthlySaveBdt = calcResidentialMonthlyBdt(monthlyKwh, kwp);
       } else {
-        const monthlyBillBdt = Math.max(10000, parseFloat(billInput ? billInput.value : 1500000) || 1500000);
-        const monthlyKwh = monthlyBillBdt / tariff;
-        // Target ~80% daytime/net-metering offset
-        kwp = (monthlyKwh * 12 * 0.8) / seg.yieldPerKwp;
+        monthlySaveBdt = monthlyKwh * cat.baseRate * VAT_MULT;
       }
 
-      kwp = Math.max(5, Math.round(kwp * 10) / 10);
-      const annualKwh = kwp * seg.yieldPerKwp;
-      const annualSaveBdt = annualKwh * tariff;
+      const annualSaveBdt = monthlySaveBdt * 12;
       const annualSaveUsd = annualSaveBdt / FX_BDT_PER_USD;
-      const capexUsd = kwp * 1000 * seg.costPerWpUsd;
-      const paybackYrs = Math.max(1.8, capexUsd / Math.max(1, annualSaveUsd));
+      const total25YrBdt = annualSaveBdt * 25 * AVG_25YR_RETENTION;
 
-      if (outKwp) outKwp.textContent = `${kwp >= 1000 ? (kwp / 1000).toFixed(2) + ' MWp' : fmtNum(kwp) + ' kWp'}`;
-      if (outKwh) outKwh.textContent = `${fmtNum(annualKwh)} kWh/yr`;
-      if (outSaveBdt) outSaveBdt.textContent = `BDT ${(annualSaveBdt / 100000).toFixed(1)} Lakh / yr`;
-      if (outSaveUsd) outSaveUsd.textContent = `≈ USD ${fmtNum(annualSaveUsd)} / yr`;
-      if (outPayback) outPayback.textContent = `${paybackYrs.toFixed(1)} Years`;
-      if (outCapex) outCapex.textContent = `≈ USD ${fmtNum(capexUsd)}`;
+      // Internal payback calculation (budget stays private — drives WhatsApp inquiry)
+      const internalCapexUsd = kwp * 1000 * cat.costPerWpUsd;
+      const paybackYrs = Math.max(1.8, Math.min(8.5, internalCapexUsd / Math.max(1, annualSaveUsd)));
 
-      lastResult = {
-        segment: seg.label,
-        kwp: kwp,
-        annualKwh: Math.round(annualKwh),
-        annualSaveBdtLakh: (annualSaveBdt / 100000).toFixed(1),
-        annualSaveUsd: Math.round(annualSaveUsd),
-        paybackYrs: paybackYrs.toFixed(1),
-        tariff: tariff.toFixed(2),
-      };
+      if (rateBadge) rateBadge.textContent = cat.rateNote;
+      if (outMonthly) outMonthly.textContent = `${fmtBdtSmart(monthlySaveBdt)} / mo`;
+      if (outAnnualBdt) outAnnualBdt.textContent = `${fmtBdtSmart(annualSaveBdt)} / yr`;
+      if (outAnnualUsd) outAnnualUsd.textContent = `≈ USD ${fmtNum(annualSaveUsd)} / yr`;
+      if (out25Yr) out25Yr.textContent = `${fmtBdtSmart(total25YrBdt)}`;
+      if (outPayback) outPayback.textContent = `~${paybackYrs.toFixed(1)} Years`;
+      if (outKwh) outKwh.textContent = `${fmtNum(annualKwh)} kWh / yr`;
+
+      syncPresetActive(kwp);
 
       const waNum = (window.WELLCO_TRACKING && window.WELLCO_TRACKING.whatsappNumber) || '8801352424213';
       const utmTag = (window.wellcoGetUtmTag ? window.wellcoGetUtmTag() : '');
-      const msg = `Hello Wellco BD, I used your Solar ROI Calculator:\n• Segment: ${lastResult.segment}\n• Est. System: ${lastResult.kwp} kWp\n• Tariff: BDT ${lastResult.tariff}/kWh\n• Est. Savings: BDT ${lastResult.annualSaveBdtLakh} Lakh/yr (${lastResult.paybackYrs} yrs payback)\nPlease share a formal BOQ & site survey schedule.${utmTag ? '\n' + utmTag : ''}`;
+      const sizeLabel = kwp >= 1000 ? `${(kwp / 1000).toFixed(2)} MWp (${fmtNum(kwp)} kWp)` : `${fmtNum(kwp)} kWp`;
+      const msg = `Hello Wellco BD, I checked my Bangladesh Solar Savings:\n• Category: ${cat.label}\n• Selected Size: ${sizeLabel}\n• Est. Monthly Savings: ${fmtBdtSmart(monthlySaveBdt)}/mo\n• Est. Annual Savings: ${fmtBdtSmart(annualSaveBdt)}/yr (~${paybackYrs.toFixed(1)} yrs payback)\nPlease share a formal BOQ & free site survey schedule.${utmTag ? '\n' + utmTag : ''}`;
 
-      if (waBtn) {
-        waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
-      }
+      if (waBtn) waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
 
       if (isUserAction && typeof window.wellcoTrack === 'function') {
         window.wellcoTrack('roi_calculator_complete', {
-          segment: segKey,
-          estimated_kwp: Math.round(kwp),
-          estimated_payback_yrs: parseFloat(paybackYrs.toFixed(1)),
+          category: catKey,
+          selected_kwp: Math.round(kwp),
+          est_monthly_bdt: Math.round(monthlySaveBdt),
         });
       }
     }
 
-    if (segSel) {
-      segSel.addEventListener('change', () => {
-        syncSegmentDefault();
+    if (catSel) {
+      catSel.addEventListener('change', () => {
+        const cat = CATEGORIES[catSel.value] || CATEGORIES.large_industrial;
+        if (kwpInput) kwpInput.value = String(cat.defaultKwp);
+        if (kwpRange) {
+          kwpRange.max = String(cat.presets[cat.presets.length - 1]);
+          kwpRange.value = String(cat.defaultKwp);
+        }
+        renderPresets(cat);
         compute(true);
       });
     }
-    if (modeSel) {
-      modeSel.addEventListener('change', () => {
-        syncMode();
+    if (kwpInput) {
+      kwpInput.addEventListener('input', () => {
+        if (kwpRange) kwpRange.value = String(Math.min(parseFloat(kwpRange.max || 5000), parseFloat(kwpInput.value || 10)));
+        compute(false);
+      });
+    }
+    if (kwpRange) {
+      kwpRange.addEventListener('input', () => {
+        if (kwpInput) kwpInput.value = kwpRange.value;
         compute(false);
       });
     }
@@ -142,22 +235,9 @@
         compute(true);
       });
     }
-    if (quoteBtn) {
-      quoteBtn.addEventListener('click', () => {
-        const notesField = document.querySelector('#quick-quote-form [name="notes"]');
-        const typeField = document.querySelector('#quick-quote-form [name="project_type"]');
-        if (notesField && lastResult) {
-          notesField.value = `ROI Calculator Estimate: ${lastResult.kwp} kWp (${lastResult.segment}), Tariff BDT ${lastResult.tariff}/kWh, Est. Payback ${lastResult.paybackYrs} yrs.`;
-        }
-        if (typeField && segSel) {
-          if (segSel.value === 'industrial') typeField.value = 'Industrial Factory Solar EPC';
-          else if (segSel.value === 'commercial') typeField.value = 'Commercial / Warehouse Solar';
-          else typeField.value = 'Home / Farmhouse Solar';
-        }
-      });
-    }
 
-    syncMode();
+    const initCat = CATEGORIES[(catSel && catSel.value) || 'large_industrial'];
+    renderPresets(initCat);
     compute(false);
   }
 
