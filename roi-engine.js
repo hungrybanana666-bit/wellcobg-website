@@ -100,6 +100,25 @@
     return (energy + demandCharge) * VAT_MULT;
   }
 
+  // Realistic Bangladesh EPC economy-of-scale unit cost curve (USD/Wp)
+  // Smaller sites carry higher fixed mobilization/BOS overhead per Wp; MW-scale unlocks bulk Tier-1 pricing
+  function getEffectiveCostPerWp(cat, kwp) {
+    const base = cat.costPerWpUsd;
+    if (cat.isSlab) {
+      // Residential / Farmhouse Hybrid (5–50 kWp)
+      if (kwp <= 5) return base * 1.15;
+      if (kwp <= 10) return base * 1.05;
+      if (kwp <= 25) return base * 0.96;
+      return base * 0.88;
+    }
+    if (kwp <= 20) return base * 1.18;
+    if (kwp <= 50) return base * 1.10;
+    if (kwp <= 150) return base * 1.02;
+    if (kwp <= 500) return base * 0.95;
+    if (kwp <= 1500) return base * 0.90;
+    return base * 0.86;
+  }
+
   function fmtNum(n) {
     return Math.round(n).toLocaleString('en-US');
   }
@@ -175,8 +194,9 @@
       const annualSaveUsd = annualSaveBdt / FX_BDT_PER_USD;
       const total25YrBdt = annualSaveBdt * 25 * AVG_25YR_RETENTION;
 
-      // Internal payback calculation (budget stays private — drives WhatsApp inquiry)
-      const internalCapexUsd = kwp * 1000 * cat.costPerWpUsd;
+      // Internal payback calculation with realistic kWp economy-of-scale curve (budget stays private)
+      const effectiveCostPerWp = getEffectiveCostPerWp(cat, kwp);
+      const internalCapexUsd = kwp * 1000 * effectiveCostPerWp;
       const paybackYrs = Math.max(1.8, Math.min(8.5, internalCapexUsd / Math.max(1, annualSaveUsd)));
 
       if (rateBadge) rateBadge.textContent = cat.rateNote;
