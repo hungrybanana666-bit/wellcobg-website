@@ -319,15 +319,13 @@ body {
 }
 .band-green .v-lead { color: rgba(255, 255, 255, 0.74); }
 
-/* Overlapping Photo Collage */
+/* Architectural 2-Up Uniform Photo Grid */
 .collage-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; margin-bottom: 48px; }
-.collage-photos { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: end; }
+.collage-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: stretch; }
 .collage-photos img {
-  width: 100%; border-radius: var(--radius-card); object-fit: cover; display: block;
+  width: 100%; aspect-ratio: 16 / 10; height: auto; border-radius: var(--radius-card); object-fit: cover; object-position: center; display: block;
   border: 1px solid var(--hairline);
 }
-.collage-photos img:first-child { height: 340px; }
-.collage-photos img:last-child  { height: 260px; transform: translateY(-24px); }
 
 /* FAERS.TECH 4-UP SUPERELLIPSE BENTO CARDS (34px radius + top-left green status dot circle) */
 .v-solutions-grid {
@@ -666,7 +664,6 @@ body {
   .v-proj.span-2, .qf-field.full { grid-column: span 1; }
   .v-gantt-row { grid-template-columns: 1fr; gap: 8px; }
   .v-kpi { padding-left: 0; border-right: none; border-bottom: 1px solid var(--hairline); }
-  .collage-photos img:last-child { transform: none; height: 220px; }
 }
 
 /* ==========================================================================
