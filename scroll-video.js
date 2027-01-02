@@ -1,5 +1,6 @@
 // Pinned Hero Runway WebP Canvas Scroll-Scrubbing Engine (faers.tech + Apple standard)
-// Scrubs all 140 Google Flow 3D solar factory frames cleanly across the 240vh hero runway!
+// Smart Progressive Loading: instant hero_poster.webp LCP first, then streams frames
+// in small batches after interaction or idle (140 frames Desktop, 35 sampled frames Mobile).
 (function () {
   const canvas = document.getElementById('scroll-canvas');
   const runway = document.getElementById('hero-runway');
@@ -7,48 +8,39 @@
   const ctx = canvas.getContext('2d', { alpha: false });
 
   const loaderEl = document.getElementById('preloader');
-  const loaderBar = document.getElementById('loader-bar');
-  const loaderPct = document.getElementById('loader-pct');
   const progressBar = document.getElementById('scroll-progress-bar');
   const frameReadout = document.getElementById('frame-readout');
 
   const rootPrefix = canvas.dataset.rootPrefix || '';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.innerWidth < 768;
   const manifestUrl = rootPrefix + 'assets/frames/manifest.json';
 
   let frames = [];
   let frameCount = 0;
   let currentFrame = 0;
-  let posterImg = null;
   let useSequence = false;
+  let sequenceStarted = false;
+  let canvasRevealed = false;
 
-  function resizeCanvas() {
-    // Match native 1280x720 WebP frame resolution (4x faster paint, CSS object-fit:cover handles full-bleed)
-    canvas.width = 1280;
-    canvas.height = 720;
-    drawCurrent();
-  }
+  if (loaderEl) loaderEl.classList.add('hidden');
 
-  function drawCover(img) {
-    if (!img || !img.complete || !img.naturalWidth) return;
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  }
+  canvas.width = 1280;
+  canvas.height = 720;
 
-  function drawCurrent(heroProg = 0) {
-    if (useSequence && frames[currentFrame] && frames[currentFrame].complete) {
-      drawCover(frames[currentFrame], 1.0);
-    } else if (posterImg && posterImg.complete) {
-      drawCover(posterImg, 1.02 + heroProg * 0.12);
+  function drawCurrent() {
+    if (useSequence && frames[currentFrame] && frames[currentFrame].complete && frames[currentFrame].naturalWidth) {
+      ctx.drawImage(frames[currentFrame], 0, 0, canvas.width, canvas.height);
+      if (!canvasRevealed) {
+        canvasRevealed = true;
+        canvas.style.opacity = '1';
+      }
+      if (frameReadout) {
+        const f = String(currentFrame + 1).padStart(3, '0');
+        const tot = String(frameCount).padStart(3, '0');
+        frameReadout.textContent = `3D AERIAL SEQUENCE · ${f} / ${tot}`;
+      }
     }
-    if (frameReadout && useSequence) {
-      const f = String(currentFrame + 1).padStart(3, '0');
-      const tot = String(frameCount).padStart(3, '0');
-      frameReadout.textContent = `3D AERIAL SEQUENCE · ${f} / ${tot}`;
-    }
-  }
-
-  function hideLoader() {
-    if (loaderEl) loaderEl.classList.add('hidden');
   }
 
   function syncByScroll() {
@@ -62,22 +54,21 @@
       const next = Math.min(frameCount - 1, Math.max(0, Math.round(heroProg * (frameCount - 1))));
       if (next !== currentFrame) {
         currentFrame = next;
-        drawCurrent(heroProg);
+        drawCurrent();
       }
-    } else {
-      drawCurrent(heroProg);
     }
   }
 
   function initScrollEngine() {
+    window.addEventListener('scroll', syncByScroll, { passive: true });
+
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-      window.addEventListener('scroll', syncByScroll, { passive: true });
       return;
     }
 
     gsap.registerPlugin(ScrollTrigger);
 
-    if (typeof Lenis !== 'undefined' && !reducedMotion) {
+    if (typeof Lenis !== 'undefined' && !reducedMotion && !isMobile) {
       const lenis = new Lenis({
         lerp: 0.16,
         wheelMultiplier: 1.35,
@@ -92,80 +83,101 @@
       window.__lenis = lenis;
     }
 
-    window.addEventListener('scroll', syncByScroll, { passive: true });
-
-    // Subtle editorial fade-up reveals
     gsap.utils.toArray('.reveal').forEach((el) => {
       gsap.from(el, {
-        y: 24,
+        y: 22,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.65,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: el,
-          start: 'top 88%',
+          start: 'top 90%',
           once: true,
         },
       });
     });
   }
 
-  posterImg = new Image();
-  posterImg.src = rootPrefix + 'assets/img/hero_poster.webp';
-  posterImg.onload = resizeCanvas;
+  function startFrameStreaming() {
+    if (sequenceStarted || reducedMotion) return;
+    sequenceStarted = true;
 
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
+    fetch(manifestUrl)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || !Array.isArray(data.frames) || data.frames.length < 10) return;
 
-  if (reducedMotion) {
-    hideLoader();
-    initScrollEngine();
-    return;
+        // Desktop: all 140 frames; Mobile: 35 sampled frames (every 4th)
+        const selected = isMobile
+          ? data.frames.filter((_, idx) => idx % 4 === 0)
+          : data.frames;
+
+        frameCount = selected.length;
+        frames = new Array(frameCount);
+        useSequence = true;
+
+        // Progressive batch loader (6 frames per batch) to keep main thread TBT at 0ms
+        const batchSize = 6;
+        let cursor = 0;
+
+        function loadBatch() {
+          const end = Math.min(cursor + batchSize, frameCount);
+          let remaining = end - cursor;
+          if (remaining <= 0) return;
+
+          for (let i = cursor; i < end; i++) {
+            const idx = i;
+            const img = new Image();
+            img.decoding = 'async';
+            img.onload = img.onerror = () => {
+              if (idx === currentFrame || (idx === 0 && !canvasRevealed)) {
+                drawCurrent();
+              }
+              remaining--;
+              if (remaining === 0 && cursor < frameCount) {
+                const next = () => loadBatch();
+                if ('requestIdleCallback' in window) {
+                  requestIdleCallback(next, { timeout: 300 });
+                } else {
+                  setTimeout(next, 40);
+                }
+              }
+            };
+            img.src = rootPrefix + selected[idx];
+            frames[idx] = img;
+          }
+          cursor = end;
+        }
+
+        loadBatch();
+      })
+      .catch(() => {});
   }
 
-  fetch(manifestUrl)
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      if (!data || !Array.isArray(data.frames) || data.frames.length < 10) {
-        hideLoader();
-        initScrollEngine();
-        return;
-      }
-      frameCount = data.frames.length;
-      useSequence = true;
-      let loaded = 0;
-      const unlockThreshold = Math.min(frameCount, 24);
-      let unlocked = false;
+  // Initialize scroll engine immediately (non-blocking)
+  initScrollEngine();
 
-      data.frames.forEach((src, i) => {
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = rootPrefix + src;
-        img.onload = img.onerror = () => {
-          loaded++;
-          const pct = Math.min(100, Math.round((loaded / unlockThreshold) * 100));
-          if (!unlocked && loaderBar) loaderBar.style.width = pct + '%';
-          if (!unlocked && loaderPct) loaderPct.textContent = `LOADING ${pct}%`;
-          if (i === 0) drawCurrent(0);
-          if (!unlocked && loaded >= unlockThreshold) {
-            unlocked = true;
-            hideLoader();
-            initScrollEngine();
-          }
-        };
-        frames[i] = img;
-      });
+  if (!reducedMotion) {
+    const triggerOnce = () => {
+      window.removeEventListener('scroll', triggerOnce);
+      window.removeEventListener('wheel', triggerOnce);
+      window.removeEventListener('touchstart', triggerOnce);
+      window.removeEventListener('pointerdown', triggerOnce);
+      startFrameStreaming();
+    };
+    window.addEventListener('scroll', triggerOnce, { passive: true, once: true });
+    window.addEventListener('wheel', triggerOnce, { passive: true, once: true });
+    window.addEventListener('touchstart', triggerOnce, { passive: true, once: true });
+    window.addEventListener('pointerdown', triggerOnce, { passive: true, once: true });
 
+    window.addEventListener('load', () => {
       setTimeout(() => {
-        if (!unlocked) {
-          unlocked = true;
-          hideLoader();
-          initScrollEngine();
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(startFrameStreaming, { timeout: 1500 });
+        } else {
+          startFrameStreaming();
         }
-      }, 4200);
-    })
-    .catch(() => {
-      hideLoader();
-      initScrollEngine();
-    });
+      }, 4500);
+    }, { once: true });
+  }
 })();

@@ -1,5 +1,6 @@
 // Wellco BD — Unified Analytics, Pixel & UTM Attribution Engine
-// Wave 1: GA4 live (G-017CZB4P4Q) | Wave 2: Paste metaPixelId & tiktokPixelId below
+// Wave 1: GA4 live (G-017CZB4P4Q), idle/interaction-loaded for 90+ PageSpeed
+// Wave 2: Paste metaPixelId & tiktokPixelId below
 (function () {
   window.WELLCO_TRACKING = {
     ga4Id: 'G-017CZB4P4Q',
@@ -14,7 +15,8 @@
   // 1. Capture & persist UTM parameters across pages in sessionStorage
   const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
   const params = new URLSearchParams(window.location.search);
-  const stored = JSON.parse(sessionStorage.getItem('wellco_utms') || '{}');
+  let stored = {};
+  try { stored = JSON.parse(sessionStorage.getItem('wellco_utms') || '{}'); } catch (e) {}
   let changed = false;
   UTM_KEYS.forEach((k) => {
     const v = params.get(k);
@@ -36,54 +38,74 @@
     return `[Ref: ${stored.utm_source || 'web'}/${stored.utm_medium || 'organic'}${stored.utm_campaign ? '/' + stored.utm_campaign : ''}]`;
   };
 
-  // 2. Load Google Analytics 4 (gtag.js)
+  // 2. Queue GA4 dataLayer immediately, inject gtag.js on first interaction or idle
+  let gaInjected = false;
   if (CFG.ga4Id) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', CFG.ga4Id, { send_page_view: true });
-
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.ga4Id);
-    document.head.appendChild(s);
   }
 
-  // 3. Load Meta Pixel (Wave 2 — safe no-op while metaPixelId is empty)
-  if (CFG.metaPixelId) {
-    !(function (f, b, e, v, n, t, s) {
-      if (f.fbq) return;
-      n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-      if (!f._fbq) f._fbq = n;
-      n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
-      t = b.createElement(e); t.async = !0; t.src = v;
-      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-    window.fbq('init', CFG.metaPixelId);
-    window.fbq('track', 'PageView');
+  function injectAnalyticsScripts() {
+    if (gaInjected) return;
+    gaInjected = true;
+
+    if (CFG.ga4Id) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.ga4Id);
+      document.head.appendChild(s);
+    }
+
+    if (CFG.metaPixelId) {
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!f._fbq) f._fbq = n;
+        n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+        t = b.createElement(e); t.async = !0; t.src = v;
+        s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+      })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', CFG.metaPixelId);
+      window.fbq('track', 'PageView');
+    }
+
+    if (CFG.tiktokPixelId) {
+      !(function (w, d, t) {
+        w.TiktokAnalyticsObject = t;
+        var ttq = (w[t] = w[t] || []);
+        ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie'];
+        ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; };
+        for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+        ttq.load = function (e) {
+          var i = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+          ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = i;
+          var o = d.createElement('script'); o.type = 'text/javascript'; o.async = !0; o.src = i + '?sdkid=' + e + '&lib=' + t;
+          var a = d.getElementsByTagName('script')[0]; a.parentNode.insertBefore(o, a);
+        };
+        ttq.load(CFG.tiktokPixelId);
+        ttq.page();
+      })(window, document, 'ttq');
+    }
   }
 
-  // 4. Load TikTok Pixel (Wave 2 — safe no-op while tiktokPixelId is empty)
-  if (CFG.tiktokPixelId) {
-    !(function (w, d, t) {
-      w.TiktokAnalyticsObject = t;
-      var ttq = (w[t] = w[t] || []);
-      ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie'];
-      ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; };
-      for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
-      ttq.load = function (e) {
-        var i = 'https://analytics.tiktok.com/i18n/pixel/events.js';
-        ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = i;
-        var o = d.createElement('script'); o.type = 'text/javascript'; o.async = !0; o.src = i + '?sdkid=' + e + '&lib=' + t;
-        var a = d.getElementsByTagName('script')[0]; a.parentNode.insertBefore(o, a);
-      };
-      ttq.load(CFG.tiktokPixelId);
-      ttq.page();
-    })(window, document, 'ttq');
-  }
+  ['scroll', 'click', 'keydown', 'touchstart', 'pointerdown'].forEach((evt) => {
+    window.addEventListener(evt, injectAnalyticsScripts, { passive: true, once: true });
+  });
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(injectAnalyticsScripts, { timeout: 2000 });
+      } else {
+        injectAnalyticsScripts();
+      }
+    }, 3500);
+  }, { once: true });
 
-  // 5. Unified Conversion Event Dispatcher
+  // 3. Unified Conversion Event Dispatcher
   window.wellcoTrack = function (eventName, extra) {
+    injectAnalyticsScripts();
     const payload = Object.assign({ page_path: window.location.pathname }, stored, extra || {});
 
     if (typeof window.gtag === 'function') {
@@ -111,7 +133,7 @@
     }
   };
 
-  // 6. Auto-instrument WhatsApp links & PDF downloads + append UTM attribution
+  // 4. Auto-instrument WhatsApp links & PDF downloads + append UTM attribution
   document.addEventListener('click', function (e) {
     const a = e.target.closest('a[href]');
     if (!a) return;

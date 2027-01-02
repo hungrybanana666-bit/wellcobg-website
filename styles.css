@@ -7,8 +7,8 @@
 :root {
   --dark: #111214;
   --ink: #10171b;
-  --muted: #6c727a;
-  --muted-soft: #8f96a0;
+  --muted: #545a63;
+  --muted-soft: #c4cad2;
   --light: #ffffff;
   --concrete: #f4f5f7;
   --concrete-2: #eceef2;
@@ -49,12 +49,9 @@ body {
   overflow-x: clip;
 }
 
-/* Preloader */
+/* Preloader disabled for instant LCP */
 #preloader {
-  position: fixed; inset: 0; z-index: 9999;
-  background: var(--obsidian);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-  transition: opacity 0.55s ease, visibility 0.55s ease;
+  display: none !important;
 }
 #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 .loader-wordmark { font-family: var(--font-mono); font-size: 14px; font-weight: 500; letter-spacing: 0.24em; color: #ffffff; text-transform: uppercase; }
@@ -204,9 +201,16 @@ body {
   padding: 120px var(--gutter) 54px;
   will-change: transform;
 }
-#scroll-canvas {
+.hero-poster-img,
+.sub-hero-poster {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block; z-index: 0; pointer-events: none;
+}
+#scroll-canvas,
+.sub-hero-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; display: block; z-index: 0;
+  opacity: 0; transition: opacity 0.35s ease;
 }
 .hero-scrim {
   position: absolute; inset: 0; z-index: 1;
@@ -930,3 +934,56 @@ h1, h2, h3, h4, .v-h2, .v-kpi-num, .v-sla-num, .v-brand strong {
     display: none;
   }
 }
+
+/* ==========================================================================
+   V8 BLOG FIGURES & WCAG AA ACCESSIBILITY POLISH
+   ========================================================================== */
+.v-figure {
+  margin: 26px 0 30px;
+  background: var(--light);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(17, 18, 20, 0.04);
+}
+.v-figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+.v-figure figcaption {
+  padding: 12px 18px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  background: var(--concrete);
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.v-figure-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--obsidian);
+  color: #ffffff;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.v-roi-note,
+.v-blog-meta,
+.v-proj-loc {
+  color: var(--muted);
+}
+.band-green .v-footnote,
+.band-green .vg-sub,
+.band-green .v-lead {
+  color: rgba(255, 255, 255, 0.86);
+}
+
