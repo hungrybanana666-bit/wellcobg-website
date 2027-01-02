@@ -3,6 +3,19 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
+    <loc>https://wellcobd.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/about.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>About Wellco BD (WELLCOBD) — Corporate Identity, Leadership &amp; Dhaka Offices</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://wellcobd.com/blog.html</loc>
     <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog.html"/>
     <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog.html"/>
@@ -208,6 +221,19 @@
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/team_canopy_array_wide.webp</image:loc>
       <image:title>Real Engineering Reference — Elevated Dual-Use Concrete-Roof Industrial Solar PV Canopy by Wellco BD Core Installation Team</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/about.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>ওয়েলকো বিডি (Wellco BD) সম্পর্কে — কোম্পানি পরিচিতি, নেতৃত্ব ও ঢাকা অফিস</image:title>
     </image:image>
   </url>
   <url>
@@ -449,6 +475,19 @@
     </image:image>
   </url>
   <url>
+    <loc>https://wellcobd.com/bn/credentials.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/credentials.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/credentials.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/credentials.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>নিবন্ধন ও ভেরিফিকেশন — ওয়েলকো বিডি (RJSC C-211045/2026 · BCCCI G1317)</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://wellcobd.com/bn/delivery-return-policy.html</loc>
     <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/delivery-return-policy.html"/>
     <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/delivery-return-policy.html"/>
@@ -480,7 +519,7 @@
     <priority>0.95</priority>
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
-      <image:title>বাংলাদেশের সেরা সোলার কোম্পানি ও সোলার EPC — ওয়েলকো বিডি (Wellco BD × Solar Well)</image:title>
+      <image:title>ওয়েলকো বিডি (Wellco BD) | বাংলাদেশে সোলার EPC ও MEP ইঞ্জিনিয়ারিং কোম্পানি</image:title>
     </image:image>
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/team_elevated_hbeam_canopy.webp</image:loc>
@@ -604,6 +643,27 @@
     </image:image>
   </url>
   <url>
+    <loc>https://wellcobd.com/bn/projects.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/projects.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>প্রজেক্ট ও ইঞ্জিনিয়ারিং রেকর্ড — ওয়েলকো বিডি (Wellco BD)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/mep_barisal_substation.webp</image:loc>
+      <image:title>বরিশাল কয়লা বিদ্যুৎ কেন্দ্র, বাংলাদেশ — আউটডোর সাবস্টেশন ও ইলেকট্রিক্যাল কাজ</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/proj_guangdong.webp</image:loc>
+      <image:title>ইঞ্জিনিয়ারিং টিমের আন্তর্জাতিক রেকর্ড — ২.৯৯ মেগাওয়াট ফ্যাক্টরি রুফটপ সোলার</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://wellcobd.com/bn/roi-calculator.html</loc>
     <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/roi-calculator.html"/>
     <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/roi-calculator.html"/>
@@ -723,6 +783,19 @@
     </image:image>
   </url>
   <url>
+    <loc>https://wellcobd.com/credentials.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/credentials.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/credentials.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/credentials.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>Credentials &amp; Corporate Verification — Wellco BD (RJSC C-211045/2026 · BCCCI G1317)</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://wellcobd.com/delivery-return-policy.html</loc>
     <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/delivery-return-policy.html"/>
     <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/delivery-return-policy.html"/>
@@ -755,11 +828,11 @@
     </image:image>
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/render_home_villa_solar.webp</image:loc>
-      <image:title>Concrete Roof Solar Mounting Bangladesh</image:title>
+      <image:title>3D Architectural Concept Visualization — Concrete Roof Solar Mounting in Bangladesh</image:title>
     </image:image>
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/render_mep_switchgear_bess.webp</image:loc>
-      <image:title>3D Architectural Visualization — Industrial HT/LT Building MEP Switchgear and Commercial BESS Room in Bangladesh</image:title>
+      <image:title>3D Architectural Concept Visualization — Hybrid Inverter &amp; LiFePO4 Battery Room in Bangladesh</image:title>
     </image:image>
   </url>
   <url>
@@ -772,7 +845,7 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
-      <image:title>Solar EPC &amp; Solar Company in Bangladesh — Wellco BD × Solar Well | Dhaka</image:title>
+      <image:title>Wellco BD (WELLCOBD) | Solar EPC &amp; Electromechanical Company, Bangladesh</image:title>
     </image:image>
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/render_rmg_factory_solar.webp</image:loc>
@@ -911,6 +984,27 @@
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/team_rooftop_walkway_rows.webp</image:loc>
       <image:title>Tier-1 N-Type 620W–650W Bifacial Solar PV Module</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/projects.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/projects.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>Projects &amp; Engineering Track Record — Wellco BD (Bangladesh MEP &amp; International Solar Team)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/mep_barisal_substation.webp</image:loc>
+      <image:title>Barisal Coal-Fired Power Plant, Bangladesh — Outdoor Package Substation and Heavy Electrical Execution</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/proj_barisal.webp</image:loc>
+      <image:title>Barisal Coal-Fired Power Plant, Bangladesh — Industrial MEP &amp; Auxiliary Systems Execution</image:title>
     </image:image>
   </url>
   <url>

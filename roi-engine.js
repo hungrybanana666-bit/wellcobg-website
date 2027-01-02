@@ -5,6 +5,9 @@
   const FX_BDT_PER_USD = 123;
   const VAT_MULT = 1.05; // Standard 5% VAT on Bangladesh electricity bills
   const AVG_25YR_RETENTION = 0.935; // Standard Tier-1 N-Type 25-yr average output factor
+  const SELF_CONSUMPTION = 0.85; // 85% daytime self-use, 15% net-metered surplus export
+  const EXPORT_RATE_BDT = 10.50; // SREDA Feb 2027 surplus rooftop export tariff (BDT/kWh)
+  const ANNUAL_OM_PCT = 0.01; // 1.0% annual O&M reserve deducted from gross savings
 
   // Official BERC June 2026 retail base rates (BDT/kWh before 5% VAT)
   const CATEGORIES = {
@@ -200,23 +203,30 @@
       const annualKwh = kwp * cat.yieldPerKwp;
       const monthlyKwh = annualKwh / 12;
 
-      let monthlySaveBdt = 0;
+      let grossAnnualSaveBdt = 0;
       if (cat.isSlab) {
-        monthlySaveBdt = calcResidentialMonthlyBdt(monthlyKwh, kwp);
+        grossAnnualSaveBdt = calcResidentialMonthlyBdt(monthlyKwh, kwp) * 12;
       } else {
-        monthlySaveBdt = monthlyKwh * cat.baseRate * VAT_MULT;
+        const selfKwh = annualKwh * SELF_CONSUMPTION;
+        const exportKwh = annualKwh * (1 - SELF_CONSUMPTION);
+        grossAnnualSaveBdt = (selfKwh * cat.baseRate * VAT_MULT) + (exportKwh * EXPORT_RATE_BDT);
       }
 
-      const annualSaveBdt = monthlySaveBdt * 12;
-      const annualSaveUsd = annualSaveBdt / FX_BDT_PER_USD;
-      const total25YrBdt = annualSaveBdt * 25 * AVG_25YR_RETENTION;
-
-      // Internal payback calculation with realistic kWp economy-of-scale curve (budget stays private)
+      // Internal payback calculation with realistic kWp economy-of-scale curve & 1% annual O&M reserve
       const effectiveCostPerWp = getEffectiveCostPerWp(cat, kwp);
       const internalCapexUsd = kwp * 1000 * effectiveCostPerWp;
-      const paybackYrs = Math.max(1.8, Math.min(8.5, internalCapexUsd / Math.max(1, annualSaveUsd)));
+      const annualOmBdt = internalCapexUsd * FX_BDT_PER_USD * ANNUAL_OM_PCT;
+      const annualSaveBdt = Math.max(1, grossAnnualSaveBdt - annualOmBdt);
+      const monthlySaveBdt = annualSaveBdt / 12;
+      const annualSaveUsd = annualSaveBdt / FX_BDT_PER_USD;
+      const total25YrBdt = annualSaveBdt * 25 * AVG_25YR_RETENTION;
+      const paybackYrs = Math.max(2.2, Math.min(8.5, internalCapexUsd / Math.max(1, annualSaveUsd)));
 
-      if (rateBadge) rateBadge.textContent = (IS_BN && RATE_NOTES_BN[catKey]) ? RATE_NOTES_BN[catKey] : cat.rateNote;
+      const baseNote = (IS_BN && RATE_NOTES_BN[catKey]) ? RATE_NOTES_BN[catKey] : cat.rateNote;
+      const assumptionSuffix = cat.isSlab
+        ? (IS_BN ? ' · ১% বার্ষিক O&M বাদে আনুমানিক হিসাব' : ' · Net of 1% annual O&M (indicative)')
+        : (IS_BN ? ' · ৮৫% নিজস্ব ব্যবহার + ১৫% এক্সপোর্ট (৳১০.৫০) · ১% O&M বাদে' : ' · 85% self-use + 15% export @ ৳10.50 · Net of 1% O&M');
+      if (rateBadge) rateBadge.textContent = baseNote + assumptionSuffix;
       if (outMonthly) outMonthly.textContent = IS_BN ? `${fmtBdtSmart(monthlySaveBdt)} / মাস` : `${fmtBdtSmart(monthlySaveBdt)} / mo`;
       if (outAnnualBdt) outAnnualBdt.textContent = IS_BN ? `${fmtBdtSmart(annualSaveBdt)} / বছর` : `${fmtBdtSmart(annualSaveBdt)} / yr`;
       if (outAnnualUsd) outAnnualUsd.textContent = IS_BN ? `≈ USD ${fmtNum(annualSaveUsd)} / বছর` : `≈ USD ${fmtNum(annualSaveUsd)} / yr`;

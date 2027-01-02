@@ -34,7 +34,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" /></noscript>
 
   <link rel="preload" as="image" href="assets/img/hero_poster.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css?v=20270102h" />
+  <link rel="stylesheet" href="styles.css?v=20270102i" />
   <script defer src="tracking.js?v=20270102c"></script>
   <script type="application/ld+json">
 {
@@ -68,7 +68,7 @@
     <nav class="v-nav">
       <a href="industrial-solar-epc.html">Solutions</a>
       <a href="products.html">Products</a>
-      <a href="index.html#projects">Projects</a>
+      <a href="/projects.html">Projects</a>
       <a href="blog.html">Blog</a>
       <a href="roi-calculator.html">ROI Calculator</a>
       <a href="faq.html">FAQ</a>
@@ -103,33 +103,38 @@
         <div class="v-funnel-grid">
           
 <div class="v-quote-card" id="quick-quote-form">
-  <h3>Request Free Site Survey &amp; BOQ / ফ্রি সাইট সার্ভে</h3>
-  <p class="v-roi-sub">Sent directly to <strong>solarwellbd@gmail.com</strong> + instant WhatsApp continuation to <strong>+880 1352-424213</strong>.</p>
-  <form data-wellco-quote toolname="request_solar_quote" tooldescription="Request a free solar EPC, Building MEP, solar street lamp, or home solar quotation and site survey from Wellco BD in Bangladesh.">
+  <h3>Formal Industrial RFQ &amp; Free Site Survey</h3>
+  <p class="v-roi-sub">Receive a unique <strong>RFQ Reference ID</strong>, itemized Tier-1 BOQ &amp; 25-year ROI model from our Dhaka engineering desk (<strong>+880 1352-424213</strong>).</p>
+  <form data-wellco-quote toolname="request_solar_quote" tooldescription="Request a formal industrial solar EPC, Building MEP, solar street lamp, or home solar RFQ and site survey from Wellco BD in Bangladesh.">
     <input type="hidden" name="utm_source" />
     <input type="hidden" name="utm_medium" />
     <input type="hidden" name="utm_campaign" />
     <input type="hidden" name="utm_content" />
     <input type="hidden" name="landing_page" />
     <div class="qf-grid">
-      <div class="qf-field"><label>Your Name *</label><input type="text" name="name" required placeholder="e.g. Mr. Rahman" toolparamdescription="Full name of the requester or company contact person" /></div>
+      <div class="qf-field"><label>Your Full Name *</label><input type="text" name="name" required placeholder="e.g. Mr. Rahman" toolparamdescription="Full name of the requester or company contact person" /></div>
+      <div class="qf-field"><label>Company / Factory Name</label><input type="text" name="company" placeholder="e.g. ABC Knitwear Ltd. (optional for homes)" toolparamdescription="Company or factory legal name" /></div>
+      <div class="qf-field"><label>Position / Role</label><input type="text" name="role" placeholder="e.g. Director, CFO, Chief Engineer, Homeowner" toolparamdescription="Role or designation of the requester" /></div>
+      <div class="qf-field"><label>Corporate / Contact Email</label><input type="email" name="email" placeholder="name@company.com" toolparamdescription="Email address for formal BOQ delivery" /></div>
       <div class="qf-field"><label>WhatsApp / Phone *</label><input type="tel" name="phone" required placeholder="+880 1XXX-XXXXXX" toolparamdescription="Bangladesh phone or WhatsApp number for quote follow-up" /></div>
-      <div class="qf-field"><label>City / Industrial Zone</label><input type="text" name="city" placeholder="Dhaka, Gazipur, Chattogram..." toolparamdescription="City or industrial zone in Bangladesh where the project is located" /></div>
+      <div class="qf-field"><label>City / Industrial Zone</label><input type="text" name="city" placeholder="Dhaka, Gazipur, Savar, Chattogram..." toolparamdescription="City or industrial zone in Bangladesh where the project is located" /></div>
       <div class="qf-field">
         <label>Solution Needed</label>
         <select name="project_type" toolparamdescription="Type of solar or electromechanical solution required">
-          <option value="Industrial Factory Solar EPC">Industrial Factory Solar EPC</option>
-          <option value="Building MEP & BESS">Building MEP &amp; BESS</option>
-          <option value="Solar Street & Advertising Lamps">Solar Street / Ad Lamps</option>
-          <option value="Home / Farmhouse Solar">Home / Farmhouse Solar</option>
+          <option value="Industrial Factory Solar EPC">Industrial Factory Solar EPC (50 kWp – 10+ MWp)</option>
+          <option value="Building MEP & BESS">Building MEP &amp; Commercial BESS</option>
+          <option value="Solar Street & Advertising Lamps">Solar Street / Ad Lamps (B2B)</option>
+          <option value="Home / Farmhouse Solar">Home / Farmhouse Solar (5–50 kWp)</option>
         </select>
       </div>
-      <div class="qf-field full"><label>Monthly Bill (BDT) or Capacity / Qty</label><input type="text" name="capacity" placeholder="e.g. 500 kWp roof / 15 Lakh BDT bill / 300 lamps" toolparamdescription="Monthly electricity bill in BDT, target solar capacity in kWp/MWp, or lamp quantity" /></div>
-      <div class="qf-field full"><label>Project Notes</label><textarea name="notes" rows="3" placeholder="Share roof type, location, or target timeline..." toolparamdescription="Additional project details such as roof type, location, or target installation timeline"></textarea></div>
+      <div class="qf-field"><label>Target Timeline</label><input type="text" name="timeline" placeholder="e.g. Q1 2027 / Within 60 days" toolparamdescription="Desired project implementation timeline" /></div>
+      <div class="qf-field full"><label>Sanctioned Load (kW), Monthly Bill (BDT) or Target Capacity</label><input type="text" name="capacity" placeholder="e.g. 1,200 kW load / 25 Lakh BDT bill / 500 kWp roof" toolparamdescription="Sanctioned load, monthly electricity bill in BDT, target solar capacity in kWp/MWp, or lamp quantity" /></div>
+      <div class="qf-field full"><label>Roof Type &amp; Approximate Area (sq ft / m²)</label><input type="text" name="roof_info" placeholder="e.g. Standing-seam metal tin roof, ~45,000 sq ft / Flat RCC concrete" toolparamdescription="Roof material and available area" /></div>
+      <div class="qf-field full"><label>Engineering Notes (or mention if you have 12-month bills / roof CAD ready)</label><textarea name="notes" rows="3" placeholder="Share utility provider (DESCO/DPDC/BREB/BPDB), DG sync needs, or ask for our Vendor Prequalification Pack..." toolparamdescription="Additional project details"></textarea></div>
     </div>
     <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
-      <button type="submit" class="v-btn v-btn-orange">Request Free Quote</button>
-      <a href="https://wa.me/8801352424213?text=Hello%20Wellco%20BD%2C%20please%20share%20a%20quotation." target="_blank" rel="noopener" class="v-btn v-btn-green">Direct WhatsApp</a>
+      <button type="submit" class="v-btn v-btn-orange">Submit Formal RFQ →</button>
+      <a href="https://wa.me/8801352424213?text=Hello%20Wellco%20BD%2C%20please%20share%20a%20formal%20BOQ%20and%20Vendor%20Prequalification%20Pack." target="_blank" rel="noopener" class="v-btn v-btn-green">Direct WhatsApp</a>
     </div>
     <div class="qf-status" data-form-status></div>
   </form>
@@ -144,8 +149,8 @@
               src="https://maps.google.com/maps?q=Lane%207%2C%20Baridhara%20DOHS%2C%20Dhaka%2C%20Bangladesh&t=m&z=16&ie=UTF8&iwloc=B&output=embed">
             </iframe>
             <div class="v-map-foot">
-              <span>CASSIOPEIA Plot # 444, Lane # 7, Baridhara DOHS, Dhaka · RJSC C-211045/2026</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=CASSIOPEIA+Plot+444+Lane+7+Baridhara+DOHS+Dhaka+Bangladesh" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS ↗</a>
+              <span><strong>Registered Office (RJSC/BCCCI G1317):</strong> 888/1 Shewrapara, Mirpur, Dhaka-1216 · <strong>Meeting Office:</strong> Plot #444, Lane #7, Baridhara DOHS, Dhaka-1206</span>
+              <a href="/credentials.html">VERIFY CREDENTIALS →</a>
             </div>
           </div>
         </div>
@@ -220,7 +225,7 @@
     <span>WhatsApp +880 1352-424213</span>
   </a>
 
-  <script defer src="quote-form.js?v=20261229a"></script>
+  <script defer src="quote-form.js?v=20270102f"></script>
   <script defer src="subpage-3d.js?v=20270102a"></script>
   <script defer src="app.js?v=20270102h"></script>
 </body>

@@ -1180,4 +1180,220 @@ h1, h2, h3, h4, .v-h2, .v-kpi-num, .v-sla-num, .v-brand strong {
   }
 }
 
+/* ==========================================================================
+   V8 CORPORATE TRUST, VERIFICATION STRIP, LEADERSHIP & APPLIANCE SELECTOR
+   ========================================================================== */
+.v-trust-strip {
+  background: var(--obsidian);
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 16px 0;
+}
+.v-trust-strip .inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 22px;
+}
+.v-trust-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  font-size: 13px;
+  color: rgba(238, 232, 226, 0.88);
+}
+.v-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.v-trust-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25d366;
+  flex-shrink: 0;
+}
+.v-trust-strip a.v-trust-link {
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.v-leader-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+.v-leader-card {
+  background: var(--beige);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  padding: 24px;
+}
+.v-leader-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--forest);
+  margin-bottom: 10px;
+}
+.v-leader-card h3 {
+  margin: 0 0 10px;
+  font-size: 21px;
+  font-weight: 600;
+}
+.v-leader-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.v-tier-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.v-tier-badge.verified {
+  background: rgba(15, 67, 56, 0.12);
+  color: var(--forest);
+}
+.v-tier-badge.on-request {
+  background: rgba(20, 20, 20, 0.07);
+  color: var(--muted);
+}
+
+.v-price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 22px 0 28px;
+}
+.v-price-card {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.v-price-card .vp-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--forest);
+  letter-spacing: 0.05em;
+}
+.v-price-card h4 {
+  margin: 0;
+  font-size: 18px;
+}
+.v-price-card .vp-val {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--obsidian);
+}
+.v-price-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.v-appliance-card {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  padding: 26px;
+  margin: 28px 0;
+}
+.v-app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.v-app-item {
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--beige);
+}
+.v-app-item strong {
+  display: block;
+  font-size: 14px;
+}
+.v-app-item small {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.v-app-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.v-app-ctrl button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v-app-ctrl span {
+  min-width: 18px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+.v-app-hours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+.v-app-hours button {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.v-app-hours button.active {
+  background: var(--forest);
+  color: #ffffff;
+  border-color: var(--forest);
+}
+.v-rfq-ref {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(15, 67, 56, 0.10);
+  color: var(--forest);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
 

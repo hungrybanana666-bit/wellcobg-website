@@ -8,6 +8,7 @@ import html
 import json
 import pathlib
 import re
+import subprocess
 from urllib.parse import urljoin
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -22,6 +23,9 @@ EXCLUDE_FILES = {
 
 HREFLANG_PAIRS = {
     "": "bn/",
+    "about.html": "bn/about.html",
+    "credentials.html": "bn/credentials.html",
+    "projects.html": "bn/projects.html",
     "industrial-solar-epc.html": "bn/industrial-solar-epc.html",
     "building-mep-bess.html": "bn/building-mep-bess.html",
     "home-farmhouse-solar.html": "bn/home-farmhouse-solar.html",
@@ -59,6 +63,12 @@ def priority_for(url_path: str) -> tuple[str, str]:
     if url_path in ("", "bn/"):
         return ("weekly", "1.0" if url_path == "" else "0.95")
     if url_path in (
+        "about.html",
+        "bn/about.html",
+        "credentials.html",
+        "bn/credentials.html",
+        "projects.html",
+        "bn/projects.html",
         "industrial-solar-epc.html",
         "bn/industrial-solar-epc.html",
         "roi-calculator.html",
@@ -104,6 +114,21 @@ def extract_primary_images(rel_file: str, text: str) -> list[tuple[str, str]]:
     return imgs
 
 
+def git_lastmod(rel: str) -> str:
+    try:
+        out = subprocess.check_output(
+            ["git", "log", "-1", "--format=%cs", "--", rel],
+            cwd=str(ROOT),
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", out):
+            return out
+    except Exception:
+        pass
+    return "2027-01-02"
+
+
 def build_sitemap() -> int:
     html_files = sorted(
         p.relative_to(ROOT).as_posix()
@@ -129,7 +154,7 @@ def build_sitemap() -> int:
             lines.append(f'    <xhtml:link rel="alternate" hreflang="bn-BD" href="{SITE}/{url_path}"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{en_p}"/>')
 
-        lines.append("    <lastmod>2027-01-02</lastmod>")
+        lines.append(f"    <lastmod>{git_lastmod(rel)}</lastmod>")
         lines.append(f"    <changefreq>{freq}</changefreq>")
         lines.append(f"    <priority>{prio}</priority>")
         for img_url, img_title in extract_primary_images(rel, text):
