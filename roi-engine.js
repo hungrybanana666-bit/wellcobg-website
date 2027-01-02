@@ -264,4 +264,53 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-roi-widget]').forEach(initWidget);
   });
+
+  // Progressive-enhancement WebMCP tool registration (zero overhead in standard browsers)
+  if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+    try {
+      navigator.modelContext.registerTool({
+        name: 'calculate_bangladesh_solar_roi',
+        description: 'Estimate monthly, annual, and 25-year BDT electricity savings and payback period for a rooftop solar PV system in Bangladesh using BERC June 2026 tariffs.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            category: {
+              type: 'string',
+              enum: ['large_industrial', 'small_factory', 'commercial', 'residential', 'irrigation', 'institution', 'construction'],
+              description: 'Bangladesh BERC electricity meter category',
+            },
+            kwp: {
+              type: 'number',
+              minimum: 1,
+              maximum: 10000,
+              description: 'Proposed solar PV system capacity in kWp',
+            },
+          },
+          required: ['category', 'kwp'],
+        },
+        execute: async ({ category, kwp }) => {
+          const cat = CATEGORIES[category] || CATEGORIES.large_industrial;
+          const size = Math.max(1, Math.min(10000, Number(kwp) || cat.defaultKwp));
+          const annualKwh = size * cat.yieldPerKwp;
+          const effRate = (cat.isSlab ? 13.5 : cat.baseRate) * VAT_MULT;
+          const annualBdt = Math.round(annualKwh * effRate);
+          const monthlyBdt = Math.round(annualBdt / 12);
+          const lifetime25YrBdt = Math.round(annualBdt * 25 * AVG_25YR_RETENTION);
+          const estCapexBdt = size * 1000 * cat.costPerWpUsd * FX_BDT_PER_USD;
+          const paybackYears = Number((estCapexBdt / Math.max(1, annualBdt)).toFixed(1));
+          return {
+            category: cat.label,
+            tariffBasis: cat.rateNote,
+            systemSizeKwp: size,
+            annualGenerationKwh: Math.round(annualKwh),
+            monthlySavingsBdt: monthlyBdt,
+            annualSavingsBdt: annualBdt,
+            lifetime25YrSavingsBdt: lifetime25YrBdt,
+            indicativePaybackYears: paybackYears,
+            whatsappContact: 'https://wa.me/8801352424213',
+          };
+        },
+      });
+    } catch (_) {}
+  }
 })();

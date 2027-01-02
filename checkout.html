@@ -45,14 +45,14 @@
         <div class="v-funnel-grid">
           <div class="v-quote-card">
             <h3>1. Delivery &amp; Contact Details</h3>
-            <form id="wellco-checkout-form">
+            <form id="wellco-checkout-form" toolname="submit_wellco_order" tooldescription="Submit a solar equipment order or booking inquiry to Wellco BD in Bangladesh with delivery address and preferred payment method.">
               <div class="qf-grid">
-                <div class="qf-field"><label>Full Name *</label><input type="text" name="name" required placeholder="e.g. Mr. Tariq Rahman" /></div>
-                <div class="qf-field"><label>BD Phone / WhatsApp *</label><input type="tel" name="phone" required placeholder="+880 1XXX-XXXXXX" /></div>
-                <div class="qf-field"><label>Email (Optional)</label><input type="email" name="email" placeholder="you@company.com" /></div>
+                <div class="qf-field"><label>Full Name *</label><input type="text" name="name" required placeholder="e.g. Mr. Tariq Rahman" toolparamdescription="Full name of the customer placing the order" /></div>
+                <div class="qf-field"><label>BD Phone / WhatsApp *</label><input type="tel" name="phone" required placeholder="+880 1XXX-XXXXXX" toolparamdescription="Bangladesh phone or WhatsApp number for order confirmation" /></div>
+                <div class="qf-field"><label>Email (Optional)</label><input type="email" name="email" placeholder="you@company.com" toolparamdescription="Optional email address for invoice and order receipt" /></div>
                 <div class="qf-field">
                   <label>District / City *</label>
-                  <select name="district" required>
+                  <select name="district" required toolparamdescription="Delivery district or city in Bangladesh">
                     <option value="Dhaka">Dhaka Metro</option>
                     <option value="Chattogram">Chattogram</option>
                     <option value="Gazipur">Gazipur / Savar / Ashulia</option>
@@ -60,14 +60,14 @@
                     <option value="Other Bangladesh District">Other District (64 Districts)</option>
                   </select>
                 </div>
-                <div class="qf-field full"><label>Full Delivery / Site Address *</label><textarea name="address" rows="2" required placeholder="House, Road, Area, Thana, District"></textarea></div>
+                <div class="qf-field full"><label>Full Delivery / Site Address *</label><textarea name="address" rows="2" required placeholder="House, Road, Area, Thana, District" toolparamdescription="Full delivery or project site address in Bangladesh"></textarea></div>
               </div>
 
               <h3 style="margin-top:24px;">2. Payment Method (Bangladesh)</h3>
               <div class="qf-grid">
                 <div class="qf-field full">
                   <label>Select Payment Option *</label>
-                  <select name="payment_method" id="payment-method-select" required>
+                  <select name="payment_method" id="payment-method-select" required toolparamdescription="Preferred Bangladesh payment method: bKash/Nagad, BEFTN/NPSB bank transfer, or cash on delivery">
                     <option value="bkash_nagad">bKash / Nagad (Instant TrxID Verification — $0 Extra Fee)</option>
                     <option value="bank_transfer">Bangladesh Bank Transfer (BEFTN / NPSB)</option>
                     <option value="cod">Cash on Delivery (Dhaka / Chattogram — Lamps &amp; Components)</option>

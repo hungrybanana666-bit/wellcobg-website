@@ -102,27 +102,27 @@
 <div class="v-quote-card" id="quick-quote-form">
   <h3>Request Free Site Survey &amp; BOQ / ফ্রি সাইট সার্ভে</h3>
   <p class="v-roi-sub">Sent directly to <strong>solarwellbd@gmail.com</strong> + instant WhatsApp continuation to <strong>+880 1352-424213</strong>.</p>
-  <form data-wellco-quote>
+  <form data-wellco-quote toolname="request_solar_quote" tooldescription="Request a free solar EPC, Building MEP, solar street lamp, or home solar quotation and site survey from Wellco BD in Bangladesh.">
     <input type="hidden" name="utm_source" />
     <input type="hidden" name="utm_medium" />
     <input type="hidden" name="utm_campaign" />
     <input type="hidden" name="utm_content" />
     <input type="hidden" name="landing_page" />
     <div class="qf-grid">
-      <div class="qf-field"><label>Your Name *</label><input type="text" name="name" required placeholder="e.g. Mr. Rahman" /></div>
-      <div class="qf-field"><label>WhatsApp / Phone *</label><input type="tel" name="phone" required placeholder="+880 1XXX-XXXXXX" /></div>
-      <div class="qf-field"><label>City / Industrial Zone</label><input type="text" name="city" placeholder="Dhaka, Gazipur, Chattogram..." /></div>
+      <div class="qf-field"><label>Your Name *</label><input type="text" name="name" required placeholder="e.g. Mr. Rahman" toolparamdescription="Full name of the requester or company contact person" /></div>
+      <div class="qf-field"><label>WhatsApp / Phone *</label><input type="tel" name="phone" required placeholder="+880 1XXX-XXXXXX" toolparamdescription="Bangladesh phone or WhatsApp number for quote follow-up" /></div>
+      <div class="qf-field"><label>City / Industrial Zone</label><input type="text" name="city" placeholder="Dhaka, Gazipur, Chattogram..." toolparamdescription="City or industrial zone in Bangladesh where the project is located" /></div>
       <div class="qf-field">
         <label>Solution Needed</label>
-        <select name="project_type">
+        <select name="project_type" toolparamdescription="Type of solar or electromechanical solution required">
           <option value="Industrial Factory Solar EPC">Industrial Factory Solar EPC</option>
           <option value="Building MEP & BESS">Building MEP &amp; BESS</option>
           <option value="Solar Street & Advertising Lamps">Solar Street / Ad Lamps</option>
           <option value="Home / Farmhouse Solar">Home / Farmhouse Solar</option>
         </select>
       </div>
-      <div class="qf-field full"><label>Monthly Bill (BDT) or Capacity / Qty</label><input type="text" name="capacity" placeholder="e.g. 500 kWp roof / 15 Lakh BDT bill / 300 lamps" /></div>
-      <div class="qf-field full"><label>Project Notes</label><textarea name="notes" rows="3" placeholder="Share roof type, location, or target timeline..."></textarea></div>
+      <div class="qf-field full"><label>Monthly Bill (BDT) or Capacity / Qty</label><input type="text" name="capacity" placeholder="e.g. 500 kWp roof / 15 Lakh BDT bill / 300 lamps" toolparamdescription="Monthly electricity bill in BDT, target solar capacity in kWp/MWp, or lamp quantity" /></div>
+      <div class="qf-field full"><label>Project Notes</label><textarea name="notes" rows="3" placeholder="Share roof type, location, or target timeline..." toolparamdescription="Additional project details such as roof type, location, or target installation timeline"></textarea></div>
     </div>
     <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
       <button type="submit" class="v-btn v-btn-orange">Request Free Quote</button>
