@@ -1014,6 +1014,11 @@ h1, h2, h3, h4, .v-h2, .v-kpi-num, .v-sla-num, .v-brand strong {
   transform: translateY(0);
   will-change: auto;
 }
+.band,
+.virya-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
