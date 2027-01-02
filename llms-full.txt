@@ -1,6 +1,7 @@
 # Wellco BD Electromechanical Co. Ltd. — Complete AI / GEO Engineering & Product Knowledge Base
-Source: https://wellcobd.com/ | Updated: 2026-12-29 | Languages: English (en-BD) & Bangla (bn-BD)
+Source: https://wellcobd.com/ | Updated: 2027-01-02 | Languages: English (en-BD) & Bangla (bn-BD)
 Official WhatsApp: +880 1352-424213 | Official Email: solarwellbd@gmail.com | RJSC: C-211045/2026 | Dhaka Office: CASSIOPEIA Plot # 444, Lane # 7, Baridhara DOHS, Dhaka, Bangladesh.
+Official Social Profiles: YouTube https://www.youtube.com/channel/UCi44YO7HN-TLy3rCurGN7Uw | Facebook https://www.facebook.com/profile.php?id=61597932463797 | Instagram https://www.instagram.com/solarwellbd/
 
 ## 1. Indicative Bangladesh Industrial Rooftop Solar Benchmarks (50 kWp – 10+ MWp)
 - Typical turnkey EPC benchmark: USD 0.36–0.44 per Wp (approx. BDT 44–54/Wp excluding import customs duty, VAT, and master LC bank charges; final price confirmed after site survey).
@@ -32,3 +33,8 @@ Official WhatsApp: +880 1352-424213 | Official Email: solarwellbd@gmail.com | RJ
 - 24/7 remote EMS monitoring and fault triage.
 - 48-hour urgent engineer dispatch from Baridhara DOHS, Dhaka.
 - Standard EPC warranty structure (governed by signed project contracts): 12-month workmanship, 24-month roof waterproofing, 24-month free local fault diagnosis & OEM warranty claim handling, 5–10 yr inverter warranty, 25–30 yr PV module linear power output warranty.
+
+## 6. 2027 Bangladesh Buyer's Guide & 5 kW / 10 kW Pricing Benchmarks
+- Best Solar EPC Company Buyer's Guide (EN): https://wellcobd.com/blog/best-solar-epc-company-bangladesh-buyers-guide-2027.html | (BN): https://wellcobd.com/bn/blog/best-solar-company-bangladesh-guide-2027.html
+- 5 kW & 10 kW Solar System Price in Bangladesh (EN): https://wellcobd.com/blog/5kw-10kw-solar-system-price-bangladesh-2027.html | (BN): https://wellcobd.com/bn/blog/5kw-10kw-solar-system-price-bangladesh-2027.html
+- Indicative 2027 Home Ranges: 5 kW On-Grid ~BDT 2.9–3.6 Lakh; 5 kW Hybrid LiFePO4 ~BDT 5.5–7.5 Lakh; 10 kW 3-Phase On-Grid ~BDT 5.5–6.8 Lakh; 10 kW Hybrid LiFePO4 ~BDT 10.5–14.5 Lakh (confirmed after free Dhaka/Chattogram site survey).

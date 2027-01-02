@@ -22,27 +22,44 @@ def build_schema(store: dict, p: dict, lang: str) -> str:
     desc = p["geo_answer_bn"] if is_bn else p["geo_answer_en"]
     img = f"{store['site_url']}/{p['image']}"
 
-    product_ld: dict = {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "name": name,
-        "sku": p["id"],
-        "mpn": p["id"],
-        "brand": {"@type": "Brand", "name": p["brand"]},
-        "image": [img],
-        "description": desc,
-        "url": url,
-    }
     if p.get("price_bdt"):
-        product_ld["offers"] = {
-            "@type": "Offer",
+        product_ld: dict = {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": name,
+            "sku": p["id"],
+            "mpn": p["id"],
+            "brand": {"@type": "Brand", "name": p["brand"]},
+            "image": [img],
+            "description": desc,
             "url": url,
-            "priceCurrency": "BDT",
-            "price": f"{float(p['price_bdt']):.2f}",
-            "priceValidUntil": "2027-12-31",
-            "itemCondition": "https://schema.org/NewCondition",
-            "availability": "https://schema.org/InStock" if p.get("availability") == "in_stock" else "https://schema.org/PreOrder",
-            "seller": {"@type": "Organization", "name": store["brand_en"]},
+            "offers": {
+                "@type": "Offer",
+                "url": url,
+                "priceCurrency": "BDT",
+                "price": f"{float(p['price_bdt']):.2f}",
+                "priceValidUntil": "2027-12-31",
+                "itemCondition": "https://schema.org/NewCondition",
+                "availability": "https://schema.org/InStock" if p.get("availability") == "in_stock" else "https://schema.org/PreOrder",
+                "seller": {"@type": "Organization", "name": store["brand_en"]},
+            },
+        }
+    else:
+        product_ld = {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": name,
+            "serviceType": "Solar PV Equipment Supply & Turnkey Installation",
+            "provider": {
+                "@type": "LocalBusiness",
+                "name": store["brand_en"],
+                "url": f"{store['site_url']}/",
+                "telephone": "+8801352424213",
+            },
+            "areaServed": "Bangladesh",
+            "image": [img],
+            "description": desc,
+            "url": url,
         }
 
     faqs = p["faqs_bn"] if is_bn else p["faqs_en"]
@@ -59,7 +76,7 @@ def build_schema(store: dict, p: dict, lang: str) -> str:
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "হোম" if is_bn else "Home", "item": f"{store['site_url']}/{'bn/' if is_bn else ''}"},
-            {"@type": "ListItem", "position": 2, "name": "প্রোডাক্টস" if is_bn else "Products", "item": f"{store['site_url']}/products.html"},
+            {"@type": "ListItem", "position": 2, "name": "প্রোডাক্টস" if is_bn else "Products", "item": f"{store['site_url']}/{'bn/' if is_bn else ''}products.html"},
             {"@type": "ListItem", "position": 3, "name": name, "item": url},
         ],
     }
@@ -151,10 +168,11 @@ def render_page(store: dict, p: dict, lang: str) -> str:
       <div><strong>{store['partner_label']}</strong></div>
     </a>
     <nav class="v-nav">
-      <a href="{prefix}products.html">{'প্রোডাক্টস' if is_bn else 'Products'}</a>
-      <a href="{prefix}roi-calculator.html">{'ROI ক্যালকুলেটর' if is_bn else 'ROI Calculator'}</a>
+      <a href="{prefix}{'bn/industrial-solar-epc.html' if is_bn else 'industrial-solar-epc.html'}">{'সমাধানসমূহ' if is_bn else 'Solutions'}</a>
+      <a href="{prefix}{'bn/products.html' if is_bn else 'products.html'}">{'প্রোডাক্টস' if is_bn else 'Products'}</a>
+      <a href="{prefix}{'bn/roi-calculator.html' if is_bn else 'roi-calculator.html'}">{'ROI ক্যালকুলেটর' if is_bn else 'ROI Calculator'}</a>
       <a href="{prefix}{'bn/delivery-return-policy.html' if is_bn else 'delivery-return-policy.html'}">{'ডেলিভারি ও রিফান্ড' if is_bn else 'Delivery & Refund'}</a>
-      <a href="{prefix}contact.html">{'যোগাযোগ' if is_bn else 'Contact'}</a>
+      <a href="{prefix}{'bn/contact.html' if is_bn else 'contact.html'}">{'যোগাযোগ' if is_bn else 'Contact'}</a>
     </nav>
     <div class="v-header-right">
       <a href="{alt_href}" class="v-lang">{'EN' if is_bn else 'বাংলা'}</a>
@@ -166,7 +184,7 @@ def render_page(store: dict, p: dict, lang: str) -> str:
       <div class="inner">
         <div class="v-breadcrumb" style="color:#475569;margin-bottom:18px;">
           <a href="{prefix}{'bn/index.html' if is_bn else 'index.html'}">{'হোম' if is_bn else 'Home'}</a> /
-          <a href="{prefix}products.html">{'প্রোডাক্টস' if is_bn else 'Products'}</a> / {html.escape(name)}
+          <a href="{prefix}{'bn/products.html' if is_bn else 'products.html'}">{'প্রোডাক্টস' if is_bn else 'Products'}</a> / {html.escape(name)}
         </div>
 
         <div class="v-funnel-grid" style="align-items:start;">

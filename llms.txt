@@ -23,8 +23,13 @@
 - [Interactive Bangladesh Solar ROI Calculator](https://wellcobd.com/roi-calculator.html): Instant BDT/USD savings & payback estimator.
 - [Bangla Products & Solar Road Lamps Catalog (বাংলা)](https://wellcobd.com/bn/products.html): Full Bengali catalog for Tier-1 PV modules, inverters, BESS, Home Kits, and 20W–100W Solar Road Lamps.
 - [Bangla Solar ROI Calculator (বাংলা)](https://wellcobd.com/bn/roi-calculator.html): BERC June 2026 Bengali monthly & 25-year BDT savings estimator.
-- [Solar & MEP Insights Blog (EN + বাংলা — 14 Guides)](https://wellcobd.com/blog.html): Deep engineering & pricing guides including Hybrid Solar vs IPS/Generator, Huawei vs Growatt vs Sungrow Inverters, and Bangladesh Bank GTF / IDCOL Green Solar Loans.
+- [Solar & MEP Insights Blog (EN + বাংলা — 20 Guides)](https://wellcobd.com/blog.html) · [বাংলা ব্লগ (Bangla Hub)](https://wellcobd.com/bn/blog.html): Deep engineering & pricing guides including 2027 Solar EPC Company Buyer's Guide, 5 kW & 10 kW Solar System Price in Bangladesh, Hybrid Solar vs IPS/Generator, Huawei vs Growatt vs Sungrow Inverters, and Bangladesh Bank GTF / IDCOL Green Solar Loans.
+- [Bangla Solutions Hubs (বাংলা)](https://wellcobd.com/bn/industrial-solar-epc.html): Full Bengali pages for [Industrial Solar EPC](https://wellcobd.com/bn/industrial-solar-epc.html), [Home & Farmhouse Hybrid Solar](https://wellcobd.com/bn/home-farmhouse-solar.html), [Solar Street Lamps](https://wellcobd.com/bn/solar-street-lamps.html), and [Dhaka Contact](https://wellcobd.com/bn/contact.html).
 - [FAQ (EN + বাংলা)](https://wellcobd.com/faq.html) · [Contact](https://wellcobd.com/contact.html)
+
+## 2027 Flagship Buyer & Price Guides (EN + বাংলা)
+- [How to Choose the Best Solar EPC Company in Bangladesh (2027 Buyer's Guide & SREDA Checklist)](https://wellcobd.com/blog/best-solar-epc-company-bangladesh-buyers-guide-2027.html) ([বাংলা](https://wellcobd.com/bn/blog/best-solar-company-bangladesh-guide-2027.html))
+- [5 kW & 10 kW Solar System Price in Bangladesh (2027 On-Grid vs Hybrid LiFePO4 Guide)](https://wellcobd.com/blog/5kw-10kw-solar-system-price-bangladesh-2027.html) ([বাংলা](https://wellcobd.com/bn/blog/5kw-10kw-solar-system-price-bangladesh-2027.html))
 
 ## Extended Knowledge File
 - Full structured engineering benchmarks & FAQ reference: https://wellcobd.com/llms-full.txt

@@ -3,118 +3,630 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://wellcobd.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/"/>
+    <loc>https://wellcobd.com/blog.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog.html"/>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <priority>0.95</priority>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
-      <image:title>Wellco BD Industrial Rooftop Solar PV EPC in Bangladesh</image:title>
-      <image:caption>3D Architectural Visualization — Megawatt industrial rooftop solar PV plant in Bangladesh by Wellco BD Electromechanical Co. Ltd.</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/team_canopy_array_wide.webp</image:loc>
+      <image:title>Bangladesh Solar EPC, Net Metering &amp; Energy Blog (EN + বাংলা) — Wellco BD</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/render_rmg_factory_solar.webp</image:loc>
-      <image:title>Bangladesh RMG Garment Factory Rooftop Solar PV EPC</image:title>
-      <image:caption>3D Architectural Visualization — Industrial garment factory rooftop solar PV EPC by Wellco BD in Dhaka and Gazipur, Bangladesh.</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
+      <image:title>3D Visualization — Evaluating Top Solar EPC Companies in Bangladesh (2027 Industrial Buyer Guide)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
+      <image:title>3D Visualization — 5 kW and 10 kW Hybrid Solar System for Dhaka Duplexes and Farmhouses</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/5kw-10kw-solar-system-price-bangladesh-2027.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/5kw-10kw-solar-system-price-bangladesh-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/5kw-10kw-solar-system-price-bangladesh-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/5kw-10kw-solar-system-price-bangladesh-2027.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
+      <image:title>5 kW &amp; 10 kW Solar System Price in Bangladesh (2027 On-Grid vs Hybrid Guide) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_industrial_roof_sunny.webp</image:loc>
+      <image:title>Real Engineering Reference — High-Efficiency Monocrystalline Rooftop Solar PV Installation by Wellco BD Core Team</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/bangladesh-bank-gtf-green-solar-loan-factories.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
+      <image:title>Bangladesh Bank Green Transformation Fund (GTF) &amp; IDCOL Solar Loan Guide for Factories (2027) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_gridtie_switchgear.webp</image:loc>
+      <image:title>Real Engineering Reference — Industrial Grid-Tie Switchgear &amp; Net Metering Room by Wellco BD Core Team</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_3d_dhaka_fuel_shield_solar.webp</image:loc>
+      <image:title>Bangladesh Fuel &amp; Diesel Price Surge (US–Iran Crisis 2026–2027): Why Factories &amp; Homes Are Locking In Rooftop Solar Now</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_3d_gazipur_rmg_belt.webp</image:loc>
+      <image:title>3D Architectural Visualization — Gazipur RMG Garment Factory Rooftop Solar Array Cutting Diesel Generator Dependency</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/bangladesh-net-metering-sreda-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-net-metering-sreda-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/net-metering-bangladesh-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/bangladesh-net-metering-sreda-guide.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_net_metering_sreda.webp</image:loc>
+      <image:title>Bangladesh Net Metering Guidelines &amp; SREDA Approval: Step-by-Step Factory Guide | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_gridtie_switchgear.webp</image:loc>
+      <image:title>Real Engineering Reference — Industrial HT/LT Grid-Tie Switchgear &amp; Net Metering Electrical Room Commissioned by Wellco BD Core Team</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/best-solar-epc-company-bangladesh-buyers-guide-2027.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/best-solar-epc-company-bangladesh-buyers-guide-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/best-solar-company-bangladesh-guide-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/best-solar-epc-company-bangladesh-buyers-guide-2027.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
+      <image:title>How to Choose the Best Solar Company &amp; Solar EPC in Bangladesh (2027 Guide) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_gridtie_switchgear.webp</image:loc>
+      <image:title>Real Engineering Reference — Industrial HT/LT Switchgear Room Commissioned by Wellco BD Core Team</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/commercial-solar-street-road-lamps-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/commercial-solar-street-road-lamps-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/solar-street-light-price-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/commercial-solar-street-road-lamps-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_solar_street_ad_lamps.webp</image:loc>
+      <image:title>Commercial Solar Street &amp; Advertising Lamps in Bangladesh: 20W–100W LiFePO4 Buying Guide | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/solar_road_lamp_concept.webp</image:loc>
+      <image:title>3D Product Visualization — 20W to 100W IP66 All-in-One LiFePO4 Commercial Solar Street &amp; Advertising Lamp by Wellco BD</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/home-farmhouse-hybrid-solar-price-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/home-farmhouse-hybrid-solar-price-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/home-hybrid-solar-price-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/home-farmhouse-hybrid-solar-price-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
+      <image:title>Home &amp; Farmhouse Hybrid Solar System Price in Bangladesh (5 kW – 50 kW Guide) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_industrial_roof_sunny.webp</image:loc>
+      <image:title>Real Engineering Reference — Sunny Commercial Rooftop Solar PV Array Installed by Wellco BD Core Engineering Team</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_huawei_inverter_frame.webp</image:loc>
+      <image:title>Huawei vs Growatt vs Sungrow Solar Inverters in Bangladesh (2027 Engineering Comparison) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_net_metering_sreda.webp</image:loc>
+      <image:title>3D Architectural Visualization — Bangladesh Industrial Solar Inverter &amp; Net Metering Switchgear Room</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
+      <image:title>Hybrid Solar vs IPS &amp; Diesel Generator Cost in Dhaka (2027 Bangladesh Comparison) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_home_villa_solar.webp</image:loc>
+      <image:title>Residential Hybrid Solar PV System for Dhaka and Chattogram Homes</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/industrial-rooftop-solar-cost-payback-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/industrial-rooftop-solar-cost-payback-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/industrial-solar-cost-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/industrial-rooftop-solar-cost-payback-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
+      <image:title>Industrial Rooftop Solar Cost &amp; Payback in Bangladesh (2026–2027 Guide for RMG Factories) | Wellco BD</image:title>
     </image:image>
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/team_canopy_array_wide.webp</image:loc>
-      <image:title>Elevated Dual-Use Industrial Solar Canopy — Wellco BD Core Team</image:title>
-      <image:caption>Real Engineering Reference — Elevated concrete-roof industrial solar PV canopy with safe O&amp;M walkways by Wellco BD Core Installation Team.</image:caption>
+      <image:title>Real Engineering Reference — Elevated Dual-Use Concrete-Roof Industrial Solar PV Canopy by Wellco BD Core Installation Team</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
+      <image:title>বাংলাদেশ সোলার ব্লগ, দাম, নেট মিটারিং ও EPC গাইড (২০২৭) — ওয়েলকো বিডি</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/proj_barisal.webp</image:loc>
-      <image:title>Barisal Coal-Fired Power Plant Full MEP Track Record — Bangladesh</image:title>
-      <image:caption>Heavy-industrial electrical, ELV, fire protection, plumbing, and HVAC installation at Barisal Power Plant, Bangladesh.</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
+      <image:title>বাংলাদেশে ৫ কিলোওয়াট ও ১০ কিলোওয়াট সোলার সিস্টেমের দাম ২০২৭ (অন-গ্রিড ও হাইব্রিড)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_3d_dhaka_fuel_shield_solar.webp</image:loc>
+      <image:title>যুক্তরাষ্ট্র–ইরান যুদ্ধ ও জ্বালানি তেলের মূল্যবৃদ্ধি (২০২৬–২০২৭): সোলার কেন একমাত্র সুরক্ষা?</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/5kw-10kw-solar-system-price-bangladesh-2027.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/5kw-10kw-solar-system-price-bangladesh-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/5kw-10kw-solar-system-price-bangladesh-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/5kw-10kw-solar-system-price-bangladesh-2027.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
+      <image:title>বাংলাদেশে ৫ কিলোওয়াট ও ১০ কিলোওয়াট সোলার সিস্টেমের দাম ২০২৭ (অন-গ্রিড ও হাইব্রিড) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_industrial_roof_sunny.webp</image:loc>
+      <image:title>ইঞ্জিনিয়ারিং রেফারেন্স — ওয়েলকো বিডি কোর টিমের উচ্চ-দক্ষতাসম্পন্ন রুফটপ সোলার প্যানেল</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/bangladesh-bank-gtf-green-solar-loan-factories.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
+      <image:title>বাংলাদেশ ব্যাংক গ্রিন ট্রান্সফরমেশন ফান্ড (GTF) ও IDCOL ফ্যাক্টরি সোলার লোন গাইড (২০২৭) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_gridtie_switchgear.webp</image:loc>
+      <image:title>বাস্তব ইঞ্জিনিয়ারিং রেফারেন্স — ইন্ডাস্ট্রিয়াল HT/LT গ্রিড-টাই সুইচগিয়ার ও নেট মিটারিং রুম</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_3d_dhaka_fuel_shield_solar.webp</image:loc>
+      <image:title>যুক্তরাষ্ট্র–ইরান যুদ্ধ ও জ্বালানি তেলের মূল্যবৃদ্ধি (২০২৬–২০২৭): বাংলাদেশে ডিজেল–বিদ্যুৎ সংকট থেকে বাঁচতে সোলার কেন একমাত্র সুরক্ষা?</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_3d_gazipur_rmg_belt.webp</image:loc>
+      <image:title>৩ডি আর্কিটেকচারাল ভিজ্যুয়ালাইজেশন — গাজীপুর ও সাভারের গার্মেন্টস ফ্যাক্টরিতে রুফটপ সোলার পিভি সিস্টেম</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/best-solar-company-bangladesh-guide-2027.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/best-solar-epc-company-bangladesh-buyers-guide-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/best-solar-company-bangladesh-guide-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/best-solar-epc-company-bangladesh-buyers-guide-2027.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
+      <image:title>বাংলাদেশের সেরা সোলার কোম্পানি ও EPC নির্বাচন গাইড ২০২৭ (SREDA চেকলিস্ট) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_gridtie_switchgear.webp</image:loc>
+      <image:title>ইঞ্জিনিয়ারিং রেফারেন্স — ওয়েলকো বিডি কোর টিমের ইন্ডাস্ট্রিয়াল HT/LT সুইচগিয়ার রুম</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/home-hybrid-solar-price-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/home-farmhouse-hybrid-solar-price-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/home-hybrid-solar-price-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/home-farmhouse-hybrid-solar-price-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
+      <image:title>বাংলাদেশে হোম ও ফার্মহাউস হাইব্রিড সোলার সিস্টেমের দাম (৫–৫০ কিলোওয়াট গাইড) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_industrial_roof_sunny.webp</image:loc>
+      <image:title>বাস্তব ইঞ্জিনিয়ারিং রেফারেন্স — ওয়েলকো বিডি কোর টিমের কমার্শিয়াল ও আবাসিক রুফটপ সোলার প্যানেল ইনস্টলেশন</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_huawei_inverter_frame.webp</image:loc>
+      <image:title>বাংলাদেশে Huawei, Growatt ও Sungrow সোলার ইনভার্টার তুলনা: কোনটি আপনার জন্য সেরা? (২০২৭) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_net_metering_sreda.webp</image:loc>
+      <image:title>৩ডি ভিজ্যুয়ালাইজেশন — ইন্ডাস্ট্রিয়াল সোলার ইনভার্টার ও নেট মিটারিং সুইচগিয়ার রুম</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
+      <image:title>ঢাকায় হাইব্রিড সোলার বনাম আইপিএস ও জেনারেটর: ৫ বছরের খরচের তুলনা (২০২৭ গাইড) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_home_villa_solar.webp</image:loc>
+      <image:title>বাসা ও ফার্মহাউসের জন্য ৫–৫০ কিলোওয়াট হাইব্রিড সোলার সিস্টেম বাংলাদেশ</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/industrial-solar-cost-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/industrial-rooftop-solar-cost-payback-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/industrial-solar-cost-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/industrial-rooftop-solar-cost-payback-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
+      <image:title>বাংলাদেশে ইন্ডাস্ট্রিয়াল ও গার্মেন্টস ফ্যাক্টরি সোলার খরচ ও পেব্যাক গাইড (২০২৬–২০২৭) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_canopy_array_wide.webp</image:loc>
+      <image:title>বাস্তব ইঞ্জিনিয়ারিং রেফারেন্স — ওয়েলকো বিডি কোর টিমের এলিভেটেড রুফটপ সোলার পিভি ক্যানোপি ইনস্টলেশন</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/net-metering-bangladesh-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-net-metering-sreda-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/net-metering-bangladesh-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/bangladesh-net-metering-sreda-guide.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_net_metering_sreda.webp</image:loc>
+      <image:title>বাংলাদেশে নেট মিটারিং (Net Metering) ও SREDA অনুমোদন: সম্পূর্ণ গাইড | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_gridtie_switchgear.webp</image:loc>
+      <image:title>বাস্তব ইঞ্জিনিয়ারিং রেফারেন্স — ওয়েলকো বিডি কোর টিমের ইন্ডাস্ট্রিয়াল HT/LT গ্রিড-টাই সুইচগিয়ার ও নেট মিটারিং রুম</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/solar-street-light-price-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/commercial-solar-street-road-lamps-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/solar-street-light-price-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/blog/commercial-solar-street-road-lamps-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_solar_street_ad_lamps.webp</image:loc>
+      <image:title>বাংলাদেশে সোলার স্ট্রিট ও রোড লাইট (২০–১০০ ওয়াট LiFePO4) কেনার সম্পূর্ণ গাইড | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/solar_road_lamp_concept.webp</image:loc>
+      <image:title>৩ডি প্রোডাক্ট ভিজ্যুয়ালাইজেশন — বাংলাদেশের জন্য ২০–১০০ ওয়াট IP66 LiFePO4 অল-ইন-ওয়ান সোলার স্ট্রিট ও অ্যাডভার্টাইজিং লাইট</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/contact.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>যোগাযোগ ও ফ্রি সোলার সাইট সার্ভে — ঢাকা অফিস (+880 1352-424213) | Wellco BD</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/delivery-return-policy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/delivery-return-policy.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/delivery-return-policy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/delivery-return-policy.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.35</priority>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/home-farmhouse-solar.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/home-farmhouse-solar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/home-farmhouse-solar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/home-farmhouse-solar.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
+      <image:title>বাংলাদেশে হোম ও ফার্মহাউস হাইব্রিড সোলার সিস্টেম (৫–৫০ কিলোওয়াট) — ওয়েলকো বিডি</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://wellcobd.com/bn/</loc>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/"/>
     <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/"/>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
-      <image:title>ওয়েলকো বিডি — বাংলাদেশে মেগাওয়াট ইন্ডাস্ট্রিয়াল সোলার EPC</image:title>
-      <image:caption>বাংলাদেশে গার্মেন্টস ফ্যাক্টরি সোলার, বিল্ডিং MEP, হোম হাইব্রিড সোলার এবং সোলার স্ট্রিট লাইট — ওয়েলকো বিডি × সোলার ওয়েল।</image:caption>
+      <image:title>বাংলাদেশের সেরা সোলার কোম্পানি ও সোলার EPC — ওয়েলকো বিডি (Wellco BD × Solar Well)</image:title>
     </image:image>
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
-      <image:title>গাজীপুর ও ঢাকা গার্মেন্টস ফ্যাক্টরি রুফটপ সোলার পিভি</image:title>
-      <image:caption>৩ডি আর্কিটেকচারাল ভিজ্যুয়ালাইজেশন — বাংলাদেশের গার্মেন্টস কারখানার ছাদে সোলার প্যানেল সিস্টেম।</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/products.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/solar_road_lamp_concept.webp</image:loc>
-      <image:title>20W-100W Commercial IP66 LiFePO4 Solar Street &amp; Advertising Lamp — Bangladesh</image:title>
-      <image:caption>Commercial All-in-One IP66 LiFePO4 solar road and advertising lamps supplied across Bangladesh by Wellco BD.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/hw_clamps.webp</image:loc>
-      <image:title>Non-Penetrating Standing-Seam Solar Roof Clamps — Bangladesh</image:title>
-      <image:caption>Monsoon-safe anodized aluminum non-penetrating standing-seam solar mounting clamps for Bangladesh factory roofs.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/blog.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
-      <image:title>Bangladesh Industrial Rooftop Solar Cost &amp; Payback Guide</image:title>
-      <image:caption>3D architectural visualization of a Bangladesh RMG garment factory solar rooftop array.</image:caption>
+      <image:title>৩ডি আর্কিটেকচারাল ভিজ্যুয়ালাইজেশন — গাজীপুর ও ঢাকার গার্মেন্টস ফ্যাক্টরি রুফটপ সোলার পিভি সিস্টেম (ওয়েলকো বিডি)</image:title>
     </image:image>
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/blog_3d_net_metering_sreda.webp</image:loc>
-      <image:title>Bangladesh Net Metering &amp; SREDA Approval Guide</image:title>
-      <image:caption>3D visualization of an industrial solar electrical room with string inverters and Net Metering switchgear.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
-      <image:title>Home &amp; Farmhouse Hybrid Solar Price in Bangladesh</image:title>
-      <image:caption>3D visualization of a Dhaka duplex villa and farmhouse with rooftop solar pergola and LiFePO4 battery.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_solar_street_ad_lamps.webp</image:loc>
-      <image:title>Commercial Solar Street &amp; Advertising Lamps in Bangladesh</image:title>
-      <image:caption>Dusk 3D visualization of a Bangladesh industrial park and housing avenue lit by IP66 solar street lamps.</image:caption>
+      <image:title>৩ডি আর্কিটেকচারাল ভিজ্যুয়ালাইজেশন — বাংলাদেশে সোলার নেট মিটারিং (SREDA), স্ট্রিং ইনভার্টার ও HT/LT সুইচগিয়ার রুম</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://wellcobd.com/roi-calculator.html</loc>
+    <loc>https://wellcobd.com/bn/industrial-solar-epc.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/industrial-solar-epc.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/industrial-solar-epc.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/industrial-solar-epc.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_rmg_factory_solar.webp</image:loc>
+      <image:title>বাংলাদেশে ইন্ডাস্ট্রিয়াল সোলার EPC কোম্পানি (৫০ kWp – ১০+ MWp) — ওয়েলকো বিডি</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/products.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_canopy_array_wide.webp</image:loc>
+      <image:title>সোলার প্যানেল, ইনভার্টার, BESS ও সোলার স্ট্রিট লাইট ক্যাটালগ — Wellco BD বাংলাদেশ</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_rooftop_walkway_rows.webp</image:loc>
+      <image:title>N-Type বাইফেসিয়াল সোলার প্যানেল (৬৫০ ওয়াট+) — ওয়েলকো বিডি বাংলাদেশ</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_huawei_inverter_frame.webp</image:loc>
+      <image:title>স্মার্ট স্ট্রিং ইনভার্টার (৯৮% পর্যন্ত দক্ষতা) — ওয়েলকো বিডি বাংলাদেশ</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/products/home-solar-kit-10kw.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products/home-solar-kit-10kw.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products/home-solar-kit-10kw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products/home-solar-kit-10kw.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
+      <image:title>১০ কিলোওয়াট কমার্শিয়াল ও ফার্মহাউস সোলার সিস্টেম (নেট মিটারিং রেডি)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/products/home-solar-kit-5kw.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products/home-solar-kit-5kw.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products/home-solar-kit-5kw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products/home-solar-kit-5kw.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_home_villa_solar.webp</image:loc>
+      <image:title>৫ কিলোওয়াট হোম ও ফার্মহাউস হাইব্রিড সোলার প্যাকেজ (টার্নকি)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/products/hybrid-inverter-lifepo4-5kw.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products/hybrid-inverter-lifepo4-5kw.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products/hybrid-inverter-lifepo4-5kw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products/hybrid-inverter-lifepo4-5kw.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_huawei_inverter_frame.webp</image:loc>
+      <image:title>৫ কিলোওয়াট হাইব্রিড সোলার ইনভার্টার ও ৫.১২ kWh LiFePO4 ব্যাটারি বান্ডেল</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/products/solar-road-lamp-20w.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products/solar-road-lamp-20w.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products/solar-road-lamp-20w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products/solar-road-lamp-20w.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/solar_road_lamp_concept.webp</image:loc>
+      <image:title>২০ ওয়াট IP66 LiFePO4 সোলার রোড ও অ্যাডভার্টাইজিং ল্যাম্প</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/products/solar-street-lamp-50w.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products/solar-street-lamp-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products/solar-street-lamp-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products/solar-street-lamp-50w.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_solar_street_ad_lamps.webp</image:loc>
+      <image:title>৫০ ওয়াট কমার্শিয়াল অল-ইন-ওয়ান সোলার স্ট্রিট ল্যাম্প</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/products/tier1-solar-panel-620w.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products/tier1-solar-panel-620w.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products/tier1-solar-panel-620w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products/tier1-solar-panel-620w.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_rooftop_walkway_rows.webp</image:loc>
+      <image:title>টিয়ার-১ N-Type ৬২০–৬৫০ ওয়াট বাইফেসিয়াল সোলার প্যানেল</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/roi-calculator.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/roi-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/roi-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/roi-calculator.html"/>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
-      <image:title>Bangladesh Solar ROI &amp; BDT Payback Calculator — Wellco BD</image:title>
-      <image:caption>Interactive BERC 2026 tariff solar payback calculator for factories, offices, and homes in Bangladesh.</image:caption>
+      <image:title>বাংলাদেশ সোলার ROI ও বিদ্যুৎ বিল সাশ্রয় ক্যালকুলেটর (BERC ২০২৬–২০২৭) — Wellco BD</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://wellcobd.com/industrial-solar-epc.html</loc>
+    <loc>https://wellcobd.com/bn/solar-epc-chattogram.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/solar-epc-chattogram.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/solar-epc-chattogram.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/solar-epc-chattogram.html"/>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.92</priority>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/render_rmg_factory_solar.webp</image:loc>
-      <image:title>Industrial &amp; RMG Factory Solar PV EPC — Bangladesh</image:title>
-      <image:caption>3D Visualization — Turnkey 50 kWp to 10+ MWp industrial rooftop solar PV EPC by Wellco BD in Bangladesh.</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/render_3d_chattogram_coastal_epc.webp</image:loc>
+      <image:title>চট্টগ্রামে ইন্ডাস্ট্রিয়াল সোলার EPC ও ফার্মহাউস হাইব্রিড সোলার — উপকূলীয় C5 সুরক্ষা | Wellco BD</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/team_canopy_array_wide.webp</image:loc>
-      <image:title>Elevated Industrial Concrete-Roof Solar Canopy Reference</image:title>
-      <image:caption>Real Engineering Reference — Elevated industrial rooftop solar PV array installed by Wellco BD Core Team.</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/team_huawei_inverter_frame.webp</image:loc>
+      <image:title>বাস্তব ইঞ্জিনিয়ারিং রেফারেন্স — গ্যালভানাইজড ফ্রেমে IP66 ইন্ডাস্ট্রিয়াল স্ট্রিং ইনভার্টার (ওয়েলকো বিডি কোর টিম)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/solar-epc-dhaka-narayanganj.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/solar-epc-dhaka-narayanganj.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/solar-epc-dhaka-narayanganj.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/solar-epc-dhaka-narayanganj.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_3d_dhaka_fuel_shield_solar.webp</image:loc>
+      <image:title>ঢাকা ও নারায়ণগঞ্জ রুফটপ সোলার EPC ও হাইব্রিড সোলার — DESCO / DPDC বিশেষজ্ঞ | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_elevated_hbeam_canopy.webp</image:loc>
+      <image:title>বাস্তব ইঞ্জিনিয়ারিং রেফারেন্স — হট-ডিপ গ্যালভানাইজড H-Beam এলিভেটেড সোলার ক্যানোপি (ওয়েলকো বিডি কোর টিম)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/solar-epc-gazipur-savar.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/solar-epc-gazipur-savar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/solar-epc-gazipur-savar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/solar-epc-gazipur-savar.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_3d_gazipur_rmg_belt.webp</image:loc>
+      <image:title>গাজীপুর, সাভার ও আশুলিয়া ফ্যাক্টরি রুফটপ সোলার EPC — গার্মেন্টস ও শিল্প কারখানা | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_metal_roof_interface.webp</image:loc>
+      <image:title>বাস্তব ইঞ্জিনিয়ারিং রেফারেন্স — টিন ও কালার-স্টিল ছাদে ড্রিল-ফ্রি সোলার ক্ল্যাম্প (ওয়েলকো বিডি কোর টিম)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/solar-street-lamps.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/solar-street-lamps.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/solar-street-lamps.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/solar-street-lamps.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_solar_street_ad_lamps.webp</image:loc>
+      <image:title>বাংলাদেশে সোলার স্ট্রিট ও অ্যাডভার্টাইজিং লাইট (২০W–১০০W IP66) — ওয়েলকো বিডি</image:title>
     </image:image>
   </url>
   <url>
@@ -123,340 +635,240 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/render_mep_switchgear_bess.webp</image:loc>
-      <image:title>Industrial Building MEP &amp; Commercial BESS — Bangladesh</image:title>
-      <image:caption>3D Visualization — HT/LT electrical switchgear, fire protection, HVAC, and commercial BESS in Bangladesh.</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>Building MEP Installation &amp; BESS Energy Storage in Bangladesh — Wellco BD</image:title>
     </image:image>
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/team_gridtie_switchgear.webp</image:loc>
-      <image:title>Industrial HT/LT Grid-Tie Switchgear Room Reference</image:title>
-      <image:caption>Real Engineering Reference — Industrial HT/LT switchgear room commissioned by Wellco BD Core Team.</image:caption>
+      <image:title>Real Engineering Reference — Industrial HT/LT Grid-Tie Switchgear &amp; Net Metering Electrical Room Commissioned by Wellco BD Core Team</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/proj_barisal.webp</image:loc>
+      <image:title>Barisal Coal-Fired Power Plant, Bangladesh — Heavy Industrial MEP &amp; Electrical Engineering Track Record by Wellco BD</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://wellcobd.com/solar-street-lamps.html</loc>
+    <loc>https://wellcobd.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/contact.html"/>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_solar_street_ad_lamps.webp</image:loc>
-      <image:title>Commercial Solar Street &amp; Advertising Lamps — Bangladesh</image:title>
-      <image:caption>3D Visualization — IP66 All-in-One LiFePO4 solar street and advertising lamps along a Bangladesh industrial avenue.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/solar_road_lamp_concept.webp</image:loc>
-      <image:title>20W-100W IP66 All-in-One Solar Road Lamp Hardware</image:title>
-      <image:caption>3D Product Visualization — Die-cast aluminum 20W to 100W solar street lamp with LiFePO4 battery.</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>Contact Wellco BD — Dhaka Solar Company &amp; EPC Office (+880 1352-424213)</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://wellcobd.com/home-farmhouse-solar.html</loc>
+    <loc>https://wellcobd.com/delivery-return-policy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/delivery-return-policy.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/delivery-return-policy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/delivery-return-policy.html"/>
     <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
-      <image:title>Home &amp; Farmhouse Hybrid Solar Canopy — Dhaka &amp; Gazipur</image:title>
-      <image:caption>3D Visualization — Luxury Dhaka/Gazipur duplex villa with shaded rooftop solar pergola and LiFePO4 hybrid battery.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/render_home_villa_solar.webp</image:loc>
-      <image:title>Residential Hybrid Solar System in Bangladesh — Wellco BD</image:title>
-      <image:caption>5 kWp to 50 kWp hybrid solar backup systems ending load-shedding for Bangladesh homes and farmhouses.</image:caption>
-    </image:image>
+    <changefreq>yearly</changefreq>
+    <priority>0.35</priority>
   </url>
   <url>
     <loc>https://wellcobd.com/faq.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/contact.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/blog/industrial-rooftop-solar-cost-payback-bangladesh.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/industrial-rooftop-solar-cost-payback-bangladesh.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/industrial-solar-cost-bangladesh.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
-      <image:title>Bangladesh RMG Garment Factory Rooftop Solar PV 3D Visualization</image:title>
-      <image:caption>3D Architectural Visualization — Multi-span standing-seam RMG factory rooftop solar array in Gazipur/Dhaka, Bangladesh.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/team_canopy_array_wide.webp</image:loc>
-      <image:title>Elevated Concrete-Roof Industrial Solar Canopy — Wellco BD Core Team</image:title>
-      <image:caption>Real Engineering Reference — Industrial rooftop solar PV canopy with maintenance walkways by Wellco BD Core Team.</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>Bangladesh Solar EPC, Net Metering &amp; Warranty FAQ (EN + বাংলা) — Wellco BD</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://wellcobd.com/blog/bangladesh-net-metering-sreda-guide.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-net-metering-sreda-guide.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/net-metering-bangladesh-guide.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_net_metering_sreda.webp</image:loc>
-      <image:title>Bangladesh SREDA Net Metering &amp; Industrial Solar Electrical Room 3D Render</image:title>
-      <image:caption>3D Architectural Visualization — Industrial electrical room with string inverters, bi-directional Net Metering smart meter, and HT/LT switchgear.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/team_gridtie_switchgear.webp</image:loc>
-      <image:title>Industrial HT/LT Grid-Tie Switchgear &amp; Net Metering Room</image:title>
-      <image:caption>Real Engineering Reference — HT/LT grid-tie switchgear and metering panels commissioned by Wellco BD Core Team.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/blog/home-farmhouse-hybrid-solar-price-bangladesh.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/home-farmhouse-hybrid-solar-price-bangladesh.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/home-hybrid-solar-price-bangladesh.html"/>
+    <loc>https://wellcobd.com/home-farmhouse-solar.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/home-farmhouse-solar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/home-farmhouse-solar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/home-farmhouse-solar.html"/>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
-      <image:title>Dhaka &amp; Gazipur Duplex Villa and Farmhouse Hybrid Solar 3D Visualization</image:title>
-      <image:caption>3D Architectural Visualization — Modern Bangladesh duplex residence with elevated rooftop solar pergola and LiFePO4 hybrid battery.</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>Hybrid Solar System Price in Bangladesh (5 kWp – 50 kWp Home &amp; Farmhouse) | Wellco BD</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/team_industrial_roof_sunny.webp</image:loc>
-      <image:title>Rooftop Monocrystalline Solar PV Installation Reference</image:title>
-      <image:caption>Real Engineering Reference — Sunny rooftop solar PV array delivered by Wellco BD Core Installation Team.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/blog/commercial-solar-street-road-lamps-bangladesh.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/commercial-solar-street-road-lamps-bangladesh.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/solar-street-light-price-bangladesh.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_solar_street_ad_lamps.webp</image:loc>
-      <image:title>Bangladesh Industrial Park &amp; Housing Society Solar Street &amp; Advertising Lamps 3D Render</image:title>
-      <image:caption>3D Architectural Visualization — Dusk boulevard view of IP66 All-in-One commercial solar street and advertising lamps in Bangladesh.</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/render_home_villa_solar.webp</image:loc>
+      <image:title>Concrete Roof Solar Mounting Bangladesh</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/solar_road_lamp_concept.webp</image:loc>
-      <image:title>20W-100W Commercial IP66 LiFePO4 Solar Street Lamp Hardware</image:title>
-      <image:caption>3D Product Hardware Reference — Commercial 20W to 100W IP66 die-cast aluminum solar road lamp assembly.</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/render_mep_switchgear_bess.webp</image:loc>
+      <image:title>3D Architectural Visualization — Industrial HT/LT Building MEP Switchgear and Commercial BESS Room in Bangladesh</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://wellcobd.com/bn/blog/industrial-solar-cost-bangladesh.html</loc>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/industrial-solar-cost-bangladesh.html"/>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/industrial-rooftop-solar-cost-payback-bangladesh.html"/>
+    <loc>https://wellcobd.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/"/>
     <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
-      <image:title>বাংলাদেশে গার্মেন্টস ফ্যাক্টরি রুফটপ সোলার পিভি ৩ডি ভিজ্যুয়ালাইজেশন</image:title>
-      <image:caption>গাজীপুর ও ঢাকার গার্মেন্টস ফ্যাক্টরির ছাদে ছিদ্রবিহীন সোলার পিভি সিস্টেম — ওয়েলকো বিডি × সোলার ওয়েল বাংলাদেশ।</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>Solar EPC &amp; Solar Company in Bangladesh — Wellco BD × Solar Well | Dhaka</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/team_canopy_array_wide.webp</image:loc>
-      <image:title>ইন্ডাস্ট্রিয়াল রুফটপ সোলার পিভি ক্যানোপি ইঞ্জিনিয়ারিং রেফারেন্স</image:title>
-      <image:caption>ওয়েলকো বিডি কোর ইনস্টলেশন টিমের এলিভেটেড ইন্ডাস্ট্রিয়াল রুফটপ সোলার ক্যানোপি।</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/render_rmg_factory_solar.webp</image:loc>
+      <image:title>Industrial Rooftop Solar PV Bangladesh</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_home_villa_solar.webp</image:loc>
+      <image:title>3D Architectural Visualization — Dhaka &amp; Gazipur Luxury Home and Farmhouse Hybrid Solar Canopy by Wellco BD</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://wellcobd.com/bn/blog/net-metering-bangladesh-guide.html</loc>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/net-metering-bangladesh-guide.html"/>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-net-metering-sreda-guide.html"/>
+    <loc>https://wellcobd.com/industrial-solar-epc.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/industrial-solar-epc.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/industrial-solar-epc.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/industrial-solar-epc.html"/>
     <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_net_metering_sreda.webp</image:loc>
-      <image:title>বাংলাদেশে সোলার নেট মিটারিং (SREDA) ও ইলেকট্রিক্যাল রুম ৩ডি ভিজ্যুয়ালাইজেশন</image:title>
-      <image:caption>ইন্ডাস্ট্রিয়াল ইলেকট্রিক্যাল রুমে স্ট্রিং ইনভার্টার, বাই-ডিরেকশনাল নেট মিটারিং ও HT/LT সুইচগিয়ার।</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>Solar EPC Bangladesh — Industrial &amp; RMG Factory Rooftop Solar | Wellco BD</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/team_gridtie_switchgear.webp</image:loc>
-      <image:title>HT/LT গ্রিড-টাই সুইচগিয়ার ও নেট মিটারিং রুম রেফারেন্স</image:title>
-      <image:caption>ওয়েলকো বিডি কোর ইনস্টলেশন টিমের ইন্ডাস্ট্রিয়াল গ্রিড-টাই সুইচগিয়ার ও মিটারিং প্যানেল।</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/bn/blog/home-hybrid-solar-price-bangladesh.html</loc>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/home-hybrid-solar-price-bangladesh.html"/>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/home-farmhouse-hybrid-solar-price-bangladesh.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
-      <image:title>ঢাকা ও গাজীপুরে হোম ও ফার্মহাউস হাইব্রিড সোলার ৩ডি ভিজ্যুয়ালাইজেশন</image:title>
-      <image:caption>আধুনিক ডুপ্লেক্স বাড়ি ও ফার্মহাউসের ছাদে সোলার পারগোলা ক্যানোপি এবং LiFePO4 হাইব্রিড ব্যাটারি।</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/team_elevated_hbeam_canopy.webp</image:loc>
+      <image:title>RMG Factory Rooftop Solar Bangladesh</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/team_industrial_roof_sunny.webp</image:loc>
-      <image:title>কমার্শিয়াল ও আবাসিক রুফটপ সোলার প্যানেল রেফারেন্স</image:title>
-      <image:caption>ওয়েলকো বিডি কোর ইঞ্জিনিয়ারিং টিমের উচ্চ-দক্ষতাসম্পন্ন রুফটপ সোলার ইনস্টলেশন।</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/bn/blog/solar-street-light-price-bangladesh.html</loc>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/solar-street-light-price-bangladesh.html"/>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/commercial-solar-street-road-lamps-bangladesh.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_solar_street_ad_lamps.webp</image:loc>
-      <image:title>বাংলাদেশে কমার্শিয়াল IP66 সোলার স্ট্রিট ও অ্যাডভার্টাইজিং লাইট ৩ডি ভিজ্যুয়ালাইজেশন</image:title>
-      <image:caption>ইন্ডাস্ট্রিয়াল পার্ক ও হাউজিং সোসাইটির রাস্তায় অল-ইন-ওয়ান সোলার স্ট্রিট ও অ্যাডভার্টাইজিং লাইট।</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/solar_road_lamp_concept.webp</image:loc>
-      <image:title>২০W–১০০W IP66 LiFePO4 সোলার রোড লাইট হার্ডওয়্যার</image:title>
-      <image:caption>ডাই-কাস্ট অ্যালুমিনিয়াম IP66 ওয়াটারপ্রুফ LiFePO4 কমার্শিয়াল সোলার স্ট্রিট লাইট।</image:caption>
+      <image:loc>https://wellcobd.com/assets/img/team_om_access_ladder.webp</image:loc>
+      <image:title>Bangladesh Solar Installation Team</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://wellcobd.com/privacy-policy.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.35</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>Privacy Policy — Wellco BD Electromechanical Co. Ltd. (wellcobd.com)</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://wellcobd.com/terms.html</loc>
+    <loc>https://wellcobd.com/products.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products.html"/>
     <lastmod>2027-01-02</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_canopy_array_wide.webp</image:loc>
+      <image:title>Solar Products &amp; Commercial Solar Road Lamps Catalog — Wellco BD Bangladesh</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_rooftop_walkway_rows.webp</image:loc>
+      <image:title>Real Engineering Reference — Aluminum Rooftop Maintenance Walkways Between Monocrystalline Solar Arrays by Wellco BD Core Team</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_huawei_inverter_frame.webp</image:loc>
+      <image:title>Real Engineering Reference — Huawei String Inverters Mounted on Galvanized Steel Weatherproof Frame by Wellco BD Core Team</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://wellcobd.com/bn/roi-calculator.html</loc>
+    <loc>https://wellcobd.com/products/home-solar-kit-10kw.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products/home-solar-kit-10kw.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products/home-solar-kit-10kw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products/home-solar-kit-10kw.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
+      <image:title>10 kWp Commercial &amp; Farmhouse Solar System (SREDA Net-Metering Ready)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/products/home-solar-kit-5kw.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products/home-solar-kit-5kw.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products/home-solar-kit-5kw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products/home-solar-kit-5kw.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_home_villa_solar.webp</image:loc>
+      <image:title>5 kWp Home &amp; Farmhouse Hybrid Solar Kit (Turnkey BD)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/products/hybrid-inverter-lifepo4-5kw.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products/hybrid-inverter-lifepo4-5kw.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products/hybrid-inverter-lifepo4-5kw.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products/hybrid-inverter-lifepo4-5kw.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_huawei_inverter_frame.webp</image:loc>
+      <image:title>5 kW Hybrid Solar Inverter + 5.12 kWh LiFePO4 Battery Bundle</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/products/solar-road-lamp-20w.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products/solar-road-lamp-20w.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products/solar-road-lamp-20w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products/solar-road-lamp-20w.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/solar_road_lamp_concept.webp</image:loc>
+      <image:title>20W IP66 LiFePO4 Solar Advertising &amp; Road Lamp</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/products/solar-street-lamp-50w.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products/solar-street-lamp-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products/solar-street-lamp-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products/solar-street-lamp-50w.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_solar_street_ad_lamps.webp</image:loc>
+      <image:title>50W Commercial All-in-One Solar Street Lamp</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/products/tier1-solar-panel-620w.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products/tier1-solar-panel-620w.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products/tier1-solar-panel-620w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/products/tier1-solar-panel-620w.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_rooftop_walkway_rows.webp</image:loc>
+      <image:title>Tier-1 N-Type 620W–650W Bifacial Solar PV Module</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/roi-calculator.html</loc>
     <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/roi-calculator.html"/>
     <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/roi-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/roi-calculator.html"/>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
       <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
-      <image:title>বাংলাদেশ সোলার ROI ও বিদ্যুৎ বিল সাশ্রয় ক্যালকুলেটর — ওয়েলকো বিডি</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/bn/products.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/solar_road_lamp_concept.webp</image:loc>
-      <image:title>সোলার প্যানেল, ইনভার্টার, BESS ও সোলার স্ট্রিট লাইট ক্যাটালগ — ওয়েলকো বিডি</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
-      <image:title>Hybrid Solar vs IPS &amp; Diesel Generator Cost in Dhaka (2027 Bangladesh Comparison)</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/bn/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
-      <image:title>ঢাকায় হাইব্রিড সোলার বনাম আইপিএস ও জেনারেটর: ৫ বছরের খরচের তুলনা (২০২৭ গাইড)</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/team_huawei_inverter_frame.webp</image:loc>
-      <image:title>Huawei vs Growatt vs Sungrow Solar Inverters in Bangladesh (2027 Engineering Comparison)</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/bn/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/team_huawei_inverter_frame.webp</image:loc>
-      <image:title>বাংলাদেশে Huawei, Growatt ও Sungrow সোলার ইনভার্টার তুলনা: কোনটি আপনার জন্য সেরা? (২০২৭)</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/blog/bangladesh-bank-gtf-green-solar-loan-factories.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
-      <image:title>Bangladesh Bank Green Transformation Fund (GTF) &amp; IDCOL Solar Loan Guide for Factories (2027)</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/bn/blog/bangladesh-bank-gtf-green-solar-loan-factories.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
-      <image:title>বাংলাদেশ ব্যাংক গ্রিন ট্রান্সফরমেশন ফান্ড (GTF) ও IDCOL ফ্যাক্টরি সোলার লোন গাইড (২০২৭)</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/solar-epc-gazipur-savar.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/solar-epc-gazipur-savar.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/solar-epc-gazipur-savar.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/render_3d_gazipur_rmg_belt.webp</image:loc>
-      <image:title>Industrial Rooftop Solar EPC in Gazipur, Savar &amp; Ashulia — RMG Factory Specialists | Wellco BD</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/bn/solar-epc-gazipur-savar.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/solar-epc-gazipur-savar.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/solar-epc-gazipur-savar.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-    <image:image>
-      <image:loc>https://wellcobd.com/assets/img/render_3d_gazipur_rmg_belt.webp</image:loc>
-      <image:title>গাজীপুর, সাভার ও আশুলিয়া ফ্যাক্টরি রুফটপ সোলার EPC — গার্মেন্টস ও শিল্প কারখানা | Wellco BD</image:title>
+      <image:title>Bangladesh Solar ROI &amp; Payback Calculator (BDT / USD) — Wellco BD</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://wellcobd.com/solar-epc-chattogram.html</loc>
     <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/solar-epc-chattogram.html"/>
     <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/solar-epc-chattogram.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/solar-epc-chattogram.html"/>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
@@ -464,23 +876,16 @@
       <image:loc>https://wellcobd.com/assets/img/render_3d_chattogram_coastal_epc.webp</image:loc>
       <image:title>Solar EPC &amp; Hybrid Solar Installation in Chattogram — Coastal C5 Cyclone-Rated | Wellco BD</image:title>
     </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/bn/solar-epc-chattogram.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/solar-epc-chattogram.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/solar-epc-chattogram.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/render_3d_chattogram_coastal_epc.webp</image:loc>
-      <image:title>চট্টগ্রামে ইন্ডাস্ট্রিয়াল সোলার EPC ও ফার্মহাউস হাইব্রিড সোলার — উপকূলীয় C5 সুরক্ষা | Wellco BD</image:title>
+      <image:loc>https://wellcobd.com/assets/img/team_huawei_inverter_frame.webp</image:loc>
+      <image:title>Real Engineering Reference — IP66 Industrial String Inverters on Galvanized Steel Frame by Wellco BD Core Team</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://wellcobd.com/solar-epc-dhaka-narayanganj.html</loc>
     <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/solar-epc-dhaka-narayanganj.html"/>
     <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/solar-epc-dhaka-narayanganj.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/solar-epc-dhaka-narayanganj.html"/>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
@@ -488,41 +893,57 @@
       <image:loc>https://wellcobd.com/assets/img/render_3d_dhaka_fuel_shield_solar.webp</image:loc>
       <image:title>Rooftop Solar EPC &amp; Hybrid Solar in Dhaka &amp; Narayanganj — DESCO / DPDC Specialists | Wellco BD</image:title>
     </image:image>
-  </url>
-  <url>
-    <loc>https://wellcobd.com/bn/solar-epc-dhaka-narayanganj.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/solar-epc-dhaka-narayanganj.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/solar-epc-dhaka-narayanganj.html"/>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/render_3d_dhaka_fuel_shield_solar.webp</image:loc>
-      <image:title>ঢাকা ও নারায়ণগঞ্জ রুফটপ সোলার EPC ও হাইব্রিড সোলার — DESCO / DPDC বিশেষজ্ঞ | Wellco BD</image:title>
+      <image:loc>https://wellcobd.com/assets/img/team_elevated_hbeam_canopy.webp</image:loc>
+      <image:title>Real Engineering Reference — Heavy-Duty Galvanized H-Beam Elevated Solar Canopy Structure by Wellco BD Core Team</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://wellcobd.com/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html"/>
+    <loc>https://wellcobd.com/solar-epc-gazipur-savar.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/solar-epc-gazipur-savar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/solar-epc-gazipur-savar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/solar-epc-gazipur-savar.html"/>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/render_3d_dhaka_fuel_shield_solar.webp</image:loc>
-      <image:title>Bangladesh Fuel &amp; Diesel Price Surge (US–Iran Crisis 2026–2027): Why Factories &amp; Homes Are Locking In Rooftop Solar Now</image:title>
+      <image:loc>https://wellcobd.com/assets/img/render_3d_gazipur_rmg_belt.webp</image:loc>
+      <image:title>Industrial Rooftop Solar EPC in Gazipur, Savar &amp; Ashulia — RMG Factory Specialists | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_metal_roof_interface.webp</image:loc>
+      <image:title>Real Engineering Reference — Leak-Free Non-Penetrating Standing-Seam Solar Roof Clamps by Wellco BD Core Team</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://wellcobd.com/bn/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html</loc>
-    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html"/>
-    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html"/>
+    <loc>https://wellcobd.com/solar-street-lamps.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/solar-street-lamps.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/solar-street-lamps.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wellcobd.com/solar-street-lamps.html"/>
     <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
     <image:image>
-      <image:loc>https://wellcobd.com/assets/img/render_3d_dhaka_fuel_shield_solar.webp</image:loc>
-      <image:title>যুক্তরাষ্ট্র–ইরান যুদ্ধ ও জ্বালানি তেলের মূল্যবৃদ্ধি (২০২৬–২০২৭): বাংলাদেশে ডিজেল–বিদ্যুৎ সংকট থেকে বাঁচতে সোলার কেন একমাত্র সুরক্ষা?</image:title>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>Solar Street Light Price in Bangladesh (20W–100W Commercial IP66 LiFePO4) | Wellco BD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/solar_road_lamp_concept.webp</image:loc>
+      <image:title>Solar Lighting and Outdoor PV Bangladesh</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/render_clamps_engineering.webp</image:loc>
+      <image:title>3D Engineering Visualization — Monsoon-Safe Non-Penetrating Standing-Seam Solar Roof Clamps for Bangladesh Factories</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/terms.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.35</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>Terms of Service &amp; Estimate Disclaimer — Wellco BD (wellcobd.com)</image:title>
     </image:image>
   </url>
 </urlset>
