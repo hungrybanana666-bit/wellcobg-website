@@ -35,49 +35,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional" /></noscript>
 
   <link rel="preload" as="image" href="../assets/img/hero_poster.webp" imagesrcset="../assets/img/hero_poster_mobile.webp 768w, ../assets/img/hero_poster.webp 1280w" imagesizes="100vw" fetchpriority="high" />
-  <style>
-    :root{--dark:#111214;--ink:#10171b;--muted:#545a63;--light:#fff;--concrete:#f4f5f7;--hairline:#d6d6dc;--obsidian:#111214;--dot-green:#039600;--wa-green:#25d366;--font-display:'Plus Jakarta Sans','Hind Siliguri',-apple-system,BlinkMacSystemFont,sans-serif;--font-main:'Inter','Hind Siliguri',-apple-system,BlinkMacSystemFont,sans-serif;--font-mono:'JetBrains Mono',monospace;--gutter:clamp(20px,4.5vw,72px);--max-w:1400px}
-    *,*::before,*::after{box-sizing:border-box}
-    html{background:var(--obsidian);color:var(--ink);font-family:var(--font-main);-webkit-font-smoothing:antialiased;scroll-behavior:smooth;overflow-x:clip}
-    body{margin:0;background:var(--light);color:var(--ink);font-size:16px;line-height:1.5;letter-spacing:-.015em;overflow-x:clip}
-    h1,h2,h3,h4,.v-brand strong{font-family:var(--font-display)}
-    .scroll-progress-bar{position:fixed;top:0;left:0;height:2px;width:0%;z-index:250;background:var(--dot-green)}
-    .virya-header{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),1360px);z-index:160;padding:7px 10px 7px 14px;min-height:48px;border-radius:999px;background:rgba(17,18,20,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .v-brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
-    .v-brand img{width:28px;height:28px;border-radius:50%;background:#fff;padding:2px;border:1px solid rgba(17,18,20,.08)}
-    .v-brand strong{font-size:13.5px;font-weight:600;letter-spacing:.05em;display:block;line-height:1.05;white-space:nowrap}
-    .v-nav{display:flex;align-items:center;gap:22px}
-    .v-nav a{color:rgba(255,255,255,.84);text-decoration:none;font-size:13.5px;font-weight:500;letter-spacing:-.01em}
-    .v-header-right{display:inline-flex;align-items:center;gap:8px}
-    .v-lang{height:32px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;font-family:var(--font-mono);font-size:11.5px;display:inline-flex;align-items:center;text-decoration:none}
-    .hero-runway{position:relative;height:240vh;background:var(--obsidian)}
-    .hero-sticky{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--gutter) 54px}
-    .hero-poster-img,#scroll-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
-    .hero-poster-img{pointer-events:none}
-    #scroll-canvas{opacity:0}
-    .hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(17,18,20,.45) 0%,rgba(17,18,20,.22) 42%,rgba(17,18,20,.86) 100%);pointer-events:none}
-    .hero-content{position:relative;z-index:2;max-width:var(--max-w);width:100%;margin:0 auto;color:#fff}
-    .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.86);margin-bottom:18px;padding:6px 14px;border-radius:999px;background:rgba(17,18,20,.56);border:1px solid rgba(255,255,255,.16)}
-    .hero-eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--dot-green)}
-    .hero-content h1{font-size:clamp(44px,6.8vw,102px);font-weight:500;line-height:1.02;letter-spacing:-.035em;margin:0 0 24px;max-width:1060px}
-    .hero-content h1 .soft{color:rgba(255,255,255,.78)}
-    .hero-bottom-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
-    .hero-lead{font-size:clamp(16px,1.35vw,18.5px);color:rgba(255,255,255,.82);max-width:600px;margin:0 0 26px;line-height:1.55}
-    .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
-    .v-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 8px 0 22px;border-radius:999px;font-size:14.5px;font-weight:500;letter-spacing:-.01em;text-decoration:none;border:1px solid transparent;white-space:nowrap}
-    .v-btn::after{content:'→';width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
-    .hero-content .v-btn-orange{background:#fff;color:var(--obsidian);border-color:#fff}
-    .hero-content .v-btn-orange::after{background:var(--obsidian);color:#fff}
-    .v-btn-outline-light{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.34);color:#fff}
-    .v-btn-outline-light::after{background:rgba(255,255,255,.16);color:#fff}
-    .hero-seq-pill{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);padding:8px 14px;border-radius:999px;background:rgba(17,18,20,.65);border:1px solid rgba(255,255,255,.16)}
-    .wa-float{position:fixed;right:20px;bottom:20px;z-index:190;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;background:var(--obsidian);color:#fff;border:1px solid rgba(255,255,255,.18);font-weight:500;font-size:13.5px;text-decoration:none}
-    .wa-float::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--wa-green)}
-    @media(max-width:1080px){.v-nav{display:none}}
-    @media(max-width:640px){.virya-header{top:10px;width:calc(100% - 20px);padding:6px 8px 6px 10px;min-height:42px;gap:8px}.v-brand{gap:8px;min-width:0}.v-brand img{width:24px;height:24px;flex-shrink:0}.v-brand strong{font-size:12px;letter-spacing:.04em}.v-lang{height:30px;padding:0 12px;font-size:11px}.hero-sticky{padding:86px 18px 84px}.hero-content h1{font-size:clamp(36px,9.5vw,48px);line-height:1.06;margin-bottom:16px}.hero-lead{font-size:15px;margin-bottom:20px}.hero-seq-pill{display:none}}
-  </style>
-  <link rel="preload" as="style" href="../styles.css?v=20270102f" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="../styles.css?v=20270102f" /></noscript>
+  <link rel="stylesheet" href="../styles.css?v=20270102f" />
   <script defer src="../tracking.js?v=20270102e"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ImageObject", "contentUrl": "https://wellcobd.com/assets/img/hero_poster.webp", "url": "https://wellcobd.com/assets/img/hero_poster.webp", "width": 1280, "height": 720, "caption": "ওয়েলকো বিডি — বাংলাদেশে মেগাওয়াট ইন্ডাস্ট্রিয়াল সোলার পিভি প্রজেক্ট", "creditText": "Wellco BD Electromechanical Co. Ltd. (wellcobd.com)", "contentLocation": {"@type": "Place", "name": "Bangladesh"}}, {"@type": "ImageObject", "contentUrl": "https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp", "url": "https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp", "width": 1200, "height": 750, "caption": "বাংলাদেশে গার্মেন্টস ফ্যাক্টরি রুফটপ সোলার পিভি ভিজ্যুয়ালাইজেশন", "creditText": "Wellco BD Electromechanical Co. Ltd. (wellcobd.com)", "contentLocation": {"@type": "Place", "name": "Bangladesh"}}]}</script>
 </head>
