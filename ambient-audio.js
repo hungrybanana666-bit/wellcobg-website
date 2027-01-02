@@ -19,15 +19,18 @@
   let noteStep = 0;
   let activePads = [];
 
-  function buildHallImpulse(audioCtx, duration = 4.2, decay = 2.9) {
+  function buildHallImpulse(audioCtx, duration = 2.2, decay = 2.8) {
     const rate = audioCtx.sampleRate;
     const len = Math.floor(rate * duration);
     const buf = audioCtx.createBuffer(2, len, rate);
+    const decayMul = Math.exp(-decay / len);
     for (let ch = 0; ch < 2; ch++) {
       const data = buf.getChannelData(ch);
       let prev = 0;
+      let env = 1;
       for (let i = 0; i < len; i++) {
-        const white = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+        const white = (Math.random() * 2 - 1) * env;
+        env *= decayMul;
         prev = prev * 0.65 + white * 0.35;
         data[i] = prev;
       }
@@ -203,16 +206,9 @@
     }
   }
 
-  const events = ['pointerdown', 'click', 'touchstart', 'keydown', 'wheel'];
+  const events = ['pointerdown', 'click', 'touchstart', 'keydown'];
   function removeUnlockers() {
     events.forEach((ev) => window.removeEventListener(ev, tryStart, { passive: true }));
   }
   events.forEach((ev) => window.addEventListener(ev, tryStart, { passive: true }));
-
-  // Attempt immediate start on entry
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', tryStart, { once: true });
-  } else {
-    tryStart();
-  }
 })();

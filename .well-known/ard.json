@@ -1,0 +1,28 @@
+{
+  "specVersion": "0.91",
+  "entries": [
+    {
+      "identifier": "urn:air:wellcobd.com:solar-epc-knowledge:skill",
+      "displayName": "Wellco BD Solar EPC, MEP & Product Knowledge Base",
+      "description": "Structured engineering, BDT ROI, product catalog, and contact knowledge base for Wellco BD Electromechanical Co. Ltd. in Bangladesh.",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://wellcobd.com/llms.txt",
+      "representativeQueries": [
+        "What industrial rooftop solar EPC services does Wellco BD offer in Bangladesh?",
+        "Calculate solar rooftop payback and BDT savings for a Dhaka garment factory",
+        "How to contact Wellco BD in Dhaka for a solar site survey or quote?"
+      ]
+    },
+    {
+      "identifier": "urn:air:wellcobd.com:solar-epc-knowledge-full:skill",
+      "displayName": "Wellco BD Complete Technical & Catalog Reference",
+      "description": "Full technical reference covering Wellco BD industrial rooftop solar PV, Building MEP & BESS, commercial solar street lamps, and home/farmhouse solar in Bangladesh.",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://wellcobd.com/llms-full.txt",
+      "representativeQueries": [
+        "Full product specifications for Wellco BD solar street lamps and home solar kits",
+        "Wellco BD Bangladesh Net Metering SREDA process and warranty framework"
+      ]
+    }
+  ]
+}

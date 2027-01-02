@@ -56,4 +56,5 @@ Allow: /
 # Structured AI / LLM Knowledge Base:
 # https://wellcobd.com/llms.txt
 # https://wellcobd.com/llms-full.txt
+Agentmap: https://wellcobd.com/.well-known/ard.json
 Sitemap: https://wellcobd.com/sitemap.xml

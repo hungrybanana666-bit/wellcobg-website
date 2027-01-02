@@ -59,43 +59,37 @@
     }
   }
 
-  function initScrollEngine() {
-    window.addEventListener('scroll', syncByScroll, { passive: true });
+  let rafPending = false;
+  function onScroll() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      rafPending = false;
+      syncByScroll();
+    });
+  }
 
-    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+  function initScrollEngine() {
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
       return;
     }
 
-    gsap.registerPlugin(ScrollTrigger);
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.02 }
+    );
 
-    if (typeof Lenis !== 'undefined' && !reducedMotion && !isMobile) {
-      const lenis = new Lenis({
-        lerp: 0.16,
-        wheelMultiplier: 1.35,
-        smoothTouch: false,
-      });
-      lenis.on('scroll', () => {
-        ScrollTrigger.update();
-        syncByScroll();
-      });
-      gsap.ticker.add((time) => lenis.raf(time * 1000));
-      gsap.ticker.lagSmoothing(0);
-      window.__lenis = lenis;
-    }
-
-    gsap.utils.toArray('.reveal').forEach((el) => {
-      gsap.from(el, {
-        y: 22,
-        opacity: 0,
-        duration: 0.65,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 90%',
-          once: true,
-        },
-      });
-    });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
   }
 
   function startFrameStreaming() {
@@ -169,15 +163,5 @@
     window.addEventListener('wheel', triggerOnce, { passive: true, once: true });
     window.addEventListener('touchstart', triggerOnce, { passive: true, once: true });
     window.addEventListener('pointerdown', triggerOnce, { passive: true, once: true });
-
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(startFrameStreaming, { timeout: 1500 });
-        } else {
-          startFrameStreaming();
-        }
-      }, 4500);
-    }, { once: true });
   }
 })();

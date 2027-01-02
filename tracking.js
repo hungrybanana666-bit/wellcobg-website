@@ -100,7 +100,7 @@
       } else {
         injectAnalyticsScripts();
       }
-    }, 3500);
+    }, 5500);
   }, { once: true });
 
   // 3. Unified Conversion Event Dispatcher
