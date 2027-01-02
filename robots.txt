@@ -1,17 +1,59 @@
 User-agent: *
 Allow: /
 
-# Explicitly welcome AI / GEO discovery crawlers
+# OpenAI / ChatGPT Search & Retrieval
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
-User-agent: PerplexityBot
+User-agent: ChatGPT-User
 Allow: /
 
-User-agent: ClaudeBot
+# Google Search & Gemini
+User-agent: Googlebot
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
+User-agent: GoogleOther
+Allow: /
+
+# Anthropic / Claude
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Bing, DuckDuckGo, Copilot, Perplexity, Apple, Meta AI
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# Structured AI / LLM Knowledge Base:
+# https://wellcobd.com/llms.txt
+# https://wellcobd.com/llms-full.txt
 Sitemap: https://wellcobd.com/sitemap.xml
