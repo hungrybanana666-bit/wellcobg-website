@@ -16,6 +16,8 @@
       baseRate: 13.81, // Daytime blended between 11.56 off-peak & 16.06 peak
       rateNote: 'BERC June 2026 Industrial (৳11.56 off-peak – ৳16.06 peak + 5% VAT)',
       defaultKwp: 500,
+      minKwp: 50,
+      maxKwp: 10000,
       costPerWpUsd: 0.37,
       yieldPerKwp: 1320,
       presets: [100, 250, 500, 1000, 2000, 5000],
@@ -25,6 +27,8 @@
       baseRate: 12.73, // Flat 12.73 (11.45 off-peak – 15.27 peak)
       rateNote: 'BERC June 2026 Small Industry LT-C1 (৳12.73 flat + 5% VAT)',
       defaultKwp: 100,
+      minKwp: 10,
+      maxKwp: 500,
       costPerWpUsd: 0.41,
       yieldPerKwp: 1310,
       presets: [20, 50, 100, 200, 350, 500],
@@ -34,6 +38,8 @@
       baseRate: 15.36, // Flat 15.36 (13.82 off-peak – 18.43 peak)
       rateNote: 'BERC June 2026 Commercial LT-E (৳15.36 flat + 5% VAT)',
       defaultKwp: 50,
+      minKwp: 5,
+      maxKwp: 500,
       costPerWpUsd: 0.44,
       yieldPerKwp: 1300,
       presets: [10, 25, 50, 100, 250, 500],
@@ -43,6 +49,8 @@
       isSlab: true,
       rateNote: 'BERC June 2026 Residential LT-A Slabs (৳4.63–৳17.35 + ৳42/kW + 5% VAT)',
       defaultKwp: 10,
+      minKwp: 3,
+      maxKwp: 50,
       costPerWpUsd: 0.65,
       yieldPerKwp: 1280,
       presets: [5, 8, 10, 15, 25, 50],
@@ -52,6 +60,8 @@
       baseRate: 6.04,
       rateNote: 'BERC June 2026 Irrigation & Farming (৳6.04 + 5% VAT)',
       defaultKwp: 30,
+      minKwp: 5,
+      maxKwp: 200,
       costPerWpUsd: 0.46,
       yieldPerKwp: 1320,
       presets: [10, 20, 30, 50, 100, 200],
@@ -61,6 +71,8 @@
       baseRate: 9.05,
       rateNote: 'BERC June 2026 Education / Hospital / Charity (৳9.05 + 5% VAT)',
       defaultKwp: 50,
+      minKwp: 5,
+      maxKwp: 500,
       costPerWpUsd: 0.44,
       yieldPerKwp: 1300,
       presets: [10, 25, 50, 100, 200, 300],
@@ -70,6 +82,8 @@
       baseRate: 18.09, // 18.09 to 23.81
       rateNote: 'BERC June 2026 Construction / Temporary (৳18.09+ + 5% VAT)',
       defaultKwp: 50,
+      minKwp: 5,
+      maxKwp: 500,
       costPerWpUsd: 0.45,
       yieldPerKwp: 1300,
       presets: [15, 30, 50, 100, 200, 300],
@@ -198,18 +212,55 @@
     function compute(isUserAction) {
       const catKey = (catSel && catSel.value) || 'large_industrial';
       const cat = CATEGORIES[catKey] || CATEGORIES.large_industrial;
-      const kwp = Math.max(3, parseFloat(kwpInput ? kwpInput.value : cat.defaultKwp) || cat.defaultKwp);
+      const rawVal = kwpInput ? String(kwpInput.value).trim() : String(cat.defaultKwp);
+      const parsed = Number(rawVal);
+      const isValid = rawVal !== '' && Number.isFinite(parsed) && parsed >= cat.minKwp && parsed <= cat.maxKwp;
 
+      if (kwpInput) {
+        kwpInput.min = String(cat.minKwp);
+        kwpInput.max = String(cat.maxKwp);
+      }
+      if (kwpRange) {
+        kwpRange.min = String(cat.minKwp);
+        kwpRange.max = String(cat.maxKwp);
+      }
+
+      if (!isValid) {
+        const msg = IS_BN
+          ? `অনুগ্রহ করে এই ক্যাটাগরির জন্য ${cat.minKwp}–${cat.maxKwp.toLocaleString('en-US')} kWp এর মধ্যে সঠিক সাইজ লিখুন।`
+          : `Enter a valid system size between ${cat.minKwp} and ${cat.maxKwp.toLocaleString('en-US')} kWp for ${cat.label}.`;
+        if (rateBadge) rateBadge.textContent = msg;
+        [outMonthly, outAnnualBdt, outAnnualUsd, out25Yr, outPayback, outKwh].forEach((el) => { if (el) el.textContent = '—'; });
+        if (waBtn) {
+          waBtn.setAttribute('aria-disabled', 'true');
+          waBtn.style.opacity = '0.5';
+          waBtn.style.pointerEvents = 'none';
+        }
+        return;
+      }
+
+      if (waBtn) {
+        waBtn.removeAttribute('aria-disabled');
+        waBtn.style.opacity = '';
+        waBtn.style.pointerEvents = '';
+      }
+
+      const kwp = parsed;
+      if (kwpRange) kwpRange.value = String(kwp);
       const annualKwh = kwp * cat.yieldPerKwp;
       const monthlyKwh = annualKwh / 12;
 
       let grossAnnualSaveBdt = 0;
+      let consAnnualSaveBdt = 0;
       if (cat.isSlab) {
         grossAnnualSaveBdt = calcResidentialMonthlyBdt(monthlyKwh, kwp) * 12;
+        consAnnualSaveBdt = grossAnnualSaveBdt * 0.80;
       } else {
         const selfKwh = annualKwh * SELF_CONSUMPTION;
         const exportKwh = annualKwh * (1 - SELF_CONSUMPTION);
         grossAnnualSaveBdt = (selfKwh * cat.baseRate * VAT_MULT) + (exportKwh * EXPORT_RATE_BDT);
+        // Conservative zero-export-revenue scenario (70% daytime self-use, ৳0 surplus cash)
+        consAnnualSaveBdt = (annualKwh * 0.70 * cat.baseRate * VAT_MULT);
       }
 
       // Internal payback calculation with realistic kWp economy-of-scale curve & 1% annual O&M reserve
@@ -217,15 +268,17 @@
       const internalCapexUsd = kwp * 1000 * effectiveCostPerWp;
       const annualOmBdt = internalCapexUsd * FX_BDT_PER_USD * ANNUAL_OM_PCT;
       const annualSaveBdt = Math.max(1, grossAnnualSaveBdt - annualOmBdt);
+      const consNetBdt = Math.max(1, consAnnualSaveBdt - annualOmBdt);
       const monthlySaveBdt = annualSaveBdt / 12;
       const annualSaveUsd = annualSaveBdt / FX_BDT_PER_USD;
       const total25YrBdt = annualSaveBdt * 25 * AVG_25YR_RETENTION;
       const paybackYrs = Math.max(2.2, Math.min(8.5, internalCapexUsd / Math.max(1, annualSaveUsd)));
+      const consPaybackYrs = Math.max(paybackYrs + 0.4, Math.min(9.5, internalCapexUsd / Math.max(1, consNetBdt / FX_BDT_PER_USD)));
 
       const baseNote = (IS_BN && RATE_NOTES_BN[catKey]) ? RATE_NOTES_BN[catKey] : cat.rateNote;
       const assumptionSuffix = cat.isSlab
-        ? (IS_BN ? ' · ১% বার্ষিক O&M বাদে আনুমানিক হিসাব' : ' · Net of 1% annual O&M (indicative)')
-        : (IS_BN ? ' · ৮৫% নিজস্ব ব্যবহার + ১৫% এক্সপোর্ট (৳১০.৫০) · ১% O&M বাদে' : ' · 85% self-use + 15% export @ ৳10.50 · Net of 1% O&M');
+        ? (IS_BN ? ` · ১% O&M বাদে (রক্ষণশীল পেব্যাক ~${consPaybackYrs.toFixed(1)} বছর)` : ` · Net of 1% O&M, undiscounted (Conservative ~${consPaybackYrs.toFixed(1)} yrs)`)
+        : (IS_BN ? ` · বেস: ৮৫% স্ব-ব্যবহার | রক্ষণশীল (৭০% ও শূন্য এক্সপোর্ট): ~${consPaybackYrs.toFixed(1)} বছর · ১% O&M বাদে` : ` · Base 85% self-use (~${paybackYrs.toFixed(1)} yrs) | Conservative 70% & ৳0 export (~${consPaybackYrs.toFixed(1)} yrs) · Net of 1% O&M, undiscounted`);
       if (rateBadge) rateBadge.textContent = baseNote + assumptionSuffix;
       if (outMonthly) outMonthly.textContent = IS_BN ? `${fmtBdtSmart(monthlySaveBdt)} / মাস` : `${fmtBdtSmart(monthlySaveBdt)} / mo`;
       if (outAnnualBdt) outAnnualBdt.textContent = IS_BN ? `${fmtBdtSmart(annualSaveBdt)} / বছর` : `${fmtBdtSmart(annualSaveBdt)} / yr`;

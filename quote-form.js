@@ -76,13 +76,15 @@
           _captcha: 'false',
         };
 
+        let relayOk = false;
         try {
           const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify(payload),
           });
-          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          relayOk = resp.ok;
+          if (!resp.ok) console.warn('FormSubmit relay status:', resp.status);
         } catch (err) {
           console.warn('FormSubmit relay note:', err);
         }
@@ -113,15 +115,21 @@
         const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(waLines)}`;
 
         if (statusEl) {
-          statusEl.className = 'qf-status qf-ok';
+          statusEl.setAttribute('aria-live', 'polite');
           const safeName = name.replace(/</g, '&lt;');
-          statusEl.innerHTML = `Thank you, <strong>${safeName}</strong>! Your formal RFQ has been logged with our Dhaka engineering desk.<br/><span class="v-rfq-ref">RFQ Reference: ${rfqRef}</span><br/><div style="margin-top:8px;">For fastest survey scheduling or to attach electricity bills / roof CAD, continue on WhatsApp: <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:700;">Open WhatsApp (+880 1352-424213) →</a></div>`;
+          if (relayOk) {
+            statusEl.className = 'qf-status qf-ok';
+            statusEl.innerHTML = `Thank you, <strong>${safeName}</strong>! Your formal RFQ has been delivered to our Dhaka engineering desk.<br/><span class="v-rfq-ref">RFQ Reference: ${rfqRef}</span><br/><div style="margin-top:8px;">To attach electricity bills or roof CAD for faster BOQ turnaround, continue on WhatsApp: <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:700;">Open WhatsApp (+880 1352-424213) →</a></div>`;
+            form.reset();
+          } else {
+            statusEl.className = 'qf-status qf-err';
+            statusEl.innerHTML = `We generated your reference <strong>${rfqRef}</strong>, but the email relay did not confirm delivery from your network. Please send your RFQ directly via WhatsApp so nothing is lost: <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:700;">Send RFQ on WhatsApp (+880 1352-424213) →</a>`;
+          }
         }
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = submitBtn.dataset.orig || 'Submit Formal RFQ →';
         }
-        form.reset();
       });
     });
   });

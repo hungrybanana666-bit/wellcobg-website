@@ -19,9 +19,8 @@ JS_V = "20270102f"
 ORG_SCHEMA = {
     "@type": "Organization",
     "@id": f"{SITE}/#organization",
-    "name": "Wellco BD",
-    "legalName": "Wellco BD Electromechanical Co. Ltd.",
-    "alternateName": ["WELLCOBD", "ওয়েলকো বিডি"],
+    "name": "Wellco BD Electromechanical Co. Ltd.",
+    "alternateName": ["Wellco BD", "WELLCOBD", "ওয়েলকো বিডি"],
     "url": f"{SITE}/",
     "logo": f"{SITE}/assets/logos/wellco_logo.png",
     "image": f"{SITE}/assets/img/hero_poster.webp",
@@ -32,16 +31,22 @@ ORG_SCHEMA = {
         "engineering company providing industrial rooftop solar EPC, Building MEP, commercial BESS, "
         "solar street lighting, and residential hybrid solar solutions across Bangladesh."
     ),
-    "identifier": {
-        "@type": "PropertyValue",
-        "propertyID": "RJSC",
-        "value": "C-211045/2026",
-    },
+    "identifier": [
+        {
+            "@type": "PropertyValue",
+            "propertyID": "RJSC Registration Number",
+            "value": "C-211045/2026",
+        },
+        {
+            "@type": "PropertyValue",
+            "propertyID": "BCCCI Membership Number",
+            "value": "G1317",
+        },
+    ],
     "memberOf": {
         "@type": "Organization",
         "name": "Bangladesh China Chamber of Commerce & Industry (BCCCI)",
         "url": "https://bcccibd.org/",
-        "identifier": "G1317",
     },
     "address": [
         {
@@ -63,7 +68,6 @@ ORG_SCHEMA = {
     ],
     "areaServed": {"@type": "Country", "name": "Bangladesh"},
     "sameAs": [
-        "https://bcccibd.org/",
         "https://www.youtube.com/channel/UCi44YO7HN-TLy3rCurGN7Uw",
         "https://www.facebook.com/profile.php?id=61597932463797",
         "https://www.instagram.com/solarwellbd/",
@@ -311,7 +315,11 @@ def render_shell(
   </main>
 
 {footer_html}
+  <a class="wa-float" href="https://wa.me/8801352424213?text=Hello%20Wellco%20BD%2C%20I%20would%20like%20a%20solar%20EPC%20consultation%20in%20Bangladesh." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <span>WhatsApp +880 1352-424213</span>
+  </a>
   <script defer src="{prefix}subpage-3d.js?v=20270102a"></script>
+  <script defer src="{prefix}app.js?v=20270102h"></script>
 </body>
 </html>
 """
@@ -401,11 +409,11 @@ def build_about_en() -> str:
 
           <div class="v-cap-card" style="padding:28px;">
             <div class="v-cap-tag">DHAKA OFFICES &amp; VERIFICATION</div>
-            <h3>Two Verified Dhaka Locations</h3>
+            <h3>Our Two Dhaka Office Locations</h3>
             <ul class="v-list">
               <li><span>01</span><span><strong>Registered Office (RJSC &amp; BCCCI G1317):</strong> 888/1, Shewrapara, Mirpur, Dhaka-1216, Bangladesh.</span></li>
               <li><span>02</span><span><strong>Client Consultation &amp; Meeting Office:</strong> CASSIOPEIA Plot # 444, Lane # 7, Baridhara DOHS, ANZ Properties, Dhaka-1206, Bangladesh.</span></li>
-              <li><span>03</span><span><strong>Chamber Directory:</strong> Listed in the Bangladesh China Chamber of Commerce &amp; Industry (<a href="https://bcccibd.org/" target="_blank" rel="noopener" style="text-decoration:underline;">BCCCI Membership G1317 ↗</a>).</span></li>
+              <li><span>03</span><span><strong>Chamber Directory:</strong> Listed in the Bangladesh China Chamber of Commerce &amp; Industry (<a href="https://bcccibd.org/member-of-bccci/" target="_blank" rel="noopener" style="text-decoration:underline;">BCCCI Member Directory — search "Wellco BD" or "G1317" ↗</a>).</span></li>
               <li><span>04</span><span><strong>Direct Desk:</strong> WhatsApp &amp; Phone <a href="https://wa.me/8801352424213" target="_blank" rel="noopener">+880 1352-424213</a> · Email <a href="mailto:solarwellbd@gmail.com">solarwellbd@gmail.com</a>.</span></li>
             </ul>
             <div style="margin-top:18px;">
@@ -499,6 +507,44 @@ def build_about_bn() -> str:
             {"@type": "ListItem", "position": 2, "name": "আমাদের সম্পর্কে (Wellco BD)", "item": f"{SITE}/bn/about.html"},
         ],
     }
+    faq_bn_schema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "WELLCOBD কী?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "WELLCOBD বা Wellco BD হলো ঢাকায় নিবন্ধিত Wellco BD Electromechanical Co. Ltd. (RJSC C-211045/2026 · BCCCI মেম্বার G1317)-এর অফিশিয়াল ব্র্যান্ড ও ওয়েবসাইট (wellcobd.com), যা বাংলাদেশে ইন্ডাস্ট্রিয়াল সোলার EPC, বিল্ডিং MEP, কমার্শিয়াল BESS ও হোম হাইব্রিড সোলার সেবা প্রদান করে।",
+                },
+            },
+            {
+                "@type": "Question",
+                "name": "wellcobd.com কি ওয়েলকো বিডি-এর অফিশিয়াল ওয়েবসাইট?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "হ্যাঁ। https://wellcobd.com আমাদের একমাত্র অফিশিয়াল ওয়েবসাইট এবং আমাদের অফিশিয়াল হোয়াটসঅ্যাপ ও হটলাইন নম্বর +880 1352-424213।",
+                },
+            },
+            {
+                "@type": "Question",
+                "name": "Wellco BD এবং Solar Well Bangladesh-এর সম্পর্ক কী?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Wellco BD Electromechanical Co. Ltd. বাংলাদেশে নিবন্ধিত মূল কর্পোরেট ও EPC কন্ট্রাক্টিং প্রতিষ্ঠান। Solar Well Bangladesh আমাদের লোকাল জয়েন্ট ভেঞ্চার (JV) সেলস, সাইট সার্ভে ও কাস্টমার সার্ভিস ব্র্যান্ড।",
+                },
+            },
+            {
+                "@type": "Question",
+                "name": "ওয়েলকো বিডি-এর নিবন্ধন কীভাবে যাচাই করবেন?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "আপনি BCCCI পাবলিক মেম্বার ডিরেক্টরিতে (bcccibd.org/member-of-bccci/) 'Wellco BD' বা 'G1317' সার্চ করে আমাদের তালিকা দেখতে পারেন এবং ফরমাল RFQ-এর মাধ্যমে আমাদের RJSC C-211045/2026 সার্টিফিকেট কপি সংগ্রহ করতে পারেন।",
+                },
+            },
+        ],
+    }
     graph_schema = {"@context": "https://schema.org", "@graph": [ORG_SCHEMA, WEBSITE_SCHEMA]}
     body = """    <section class="band band-beige">
       <div class="inner">
@@ -537,6 +583,31 @@ def build_about_bn() -> str:
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="band band-white" id="entity-faq-bn">
+      <div class="inner">
+        <div class="v-kicker">কোম্পানি ও ব্র্যান্ড যাচাইকরণ FAQ</div>
+        <h2 class="v-h2">WELLCOBD সম্পর্কে <span class="muted">সাধারণ প্রশ্নাবলী।</span></h2>
+        <div class="v-faq-list">
+          <details class="v-faq-item" open>
+            <summary>WELLCOBD কী?</summary>
+            <p>WELLCOBD বা Wellco BD হলো ঢাকায় নিবন্ধিত <strong>Wellco BD Electromechanical Co. Ltd.</strong> (RJSC C-211045/2026 · BCCCI মেম্বার G1317)-এর পরিচিত ব্যবসায়িক নাম ও অফিশিয়াল ওয়েবসাইট (wellcobd.com)। প্রতিষ্ঠানটি বাংলাদেশে সোলার EPC, বিল্ডিং MEP, BESS ও হোম হাইব্রিড সোলার ইঞ্জিনিয়ারিং সেবা প্রদান করে।</p>
+          </details>
+          <details class="v-faq-item">
+            <summary>wellcobd.com কি ওয়েলকো বিডি-এর অফিশিয়াল ওয়েবসাইট?</summary>
+            <p>হ্যাঁ। https://wellcobd.com আমাদের একমাত্র অফিশিয়াল ওয়েবসাইট। আমাদের ঢাকা ইঞ্জিনিয়ারিং ডেস্কের অফিশিয়াল হোয়াটসঅ্যাপ ও ফোন নম্বর +880 1352-424213।</p>
+          </details>
+          <details class="v-faq-item">
+            <summary>Wellco BD এবং Solar Well Bangladesh-এর সম্পর্ক কী?</summary>
+            <p>Wellco BD Electromechanical Co. Ltd. আমাদের নিবন্ধিত EPC কন্ট্রাক্টিং প্রতিষ্ঠান এবং Solar Well Bangladesh আমাদের লোকাল বাংলাদেশ জয়েন্ট ভেঞ্চার (JV) সেলস ও ফিল্ড ডেলিভারি ব্র্যান্ড।</p>
+          </details>
+          <details class="v-faq-item">
+            <summary>ওয়েলকো বিডি-এর নিবন্ধন কীভাবে যাচাই করবেন?</summary>
+            <p><a href="https://bcccibd.org/member-of-bccci/" target="_blank" rel="noopener" style="text-decoration:underline;">BCCCI মেম্বার ডিরেক্টরি ↗</a>-তে "Wellco BD" বা "G1317" সার্চ করে সরাসরি যাচাই করুন এবং আমাদের <a href="/bn/credentials.html" style="text-decoration:underline;">নিবন্ধন ও ভেরিফিকেশন সেন্টার</a> দেখুন।</p>
+          </details>
+        </div>
+      </div>
     </section>"""
 
     return render_shell(
@@ -546,7 +617,7 @@ def build_about_bn() -> str:
         canonical_path="bn/about.html",
         en_path="about.html",
         bn_path="bn/about.html",
-        schemas=[graph_schema, bc_schema],
+        schemas=[graph_schema, bc_schema, faq_bn_schema],
         hero_kicker="আমাদের সম্পর্কে · WELLCO BD (ওয়েলকো বিডি)",
         hero_h1="ওয়েলকো বিডি <span class=\"soft\">(WELLCOBD) পরিচিতি।</span>",
         hero_lead="ঢাকায় নিবন্ধিত সোলার EPC ও ইলেক্ট্রোমেকানিক্যাল ইঞ্জিনিয়ারিং কোম্পানি (RJSC C-211045/2026 · BCCCI G1317)।",
@@ -592,14 +663,14 @@ def build_credentials_en() -> str:
             <tr>
               <td><strong>RJSC Incorporation No.</strong></td>
               <td><code>C-211045/2026</code></td>
-              <td><span class="v-tier-badge verified">Verified Record</span></td>
-              <td><a href="https://docs.rjsc.gov.bd/" target="_blank" rel="noopener" style="text-decoration:underline;">RJSC Verification Portal ↗</a></td>
+              <td><span class="v-tier-badge verified">Reference Provided</span></td>
+              <td><a href="https://docs.rjsc.gov.bd/" target="_blank" rel="noopener" style="text-decoration:underline;">RJSC Portal ↗</a> <small>(certificate copy &amp; QR/issue details shared on formal RFQ)</small></td>
             </tr>
             <tr>
               <td><strong>BCCCI Chamber Membership</strong></td>
               <td>Membership No. <code>G1317</code> · MD: Luo Zhiqiang · Registered: 888/1, Shewrapara, Mirpur, Dhaka-1216</td>
-              <td><span class="v-tier-badge verified">Independently Listed</span></td>
-              <td><a href="https://bcccibd.org/" target="_blank" rel="noopener" style="text-decoration:underline;">BCCCI Member Directory ↗</a></td>
+              <td><span class="v-tier-badge verified">Public Directory Listed</span></td>
+              <td><a href="https://bcccibd.org/member-of-bccci/" target="_blank" rel="noopener" style="text-decoration:underline;">BCCCI Member Directory ↗</a> <small>(search "Wellco BD" or "G1317")</small></td>
             </tr>
             <tr>
               <td><strong>Dhaka Office Locations</strong></td>
@@ -694,7 +765,7 @@ def build_credentials_bn() -> str:
           <tbody>
             <tr><td><strong>নিবন্ধিত প্রতিষ্ঠান</strong></td><td>Wellco BD Electromechanical Co. Ltd.</td><td>ঢাকা, বাংলাদেশ</td></tr>
             <tr><td><strong>RJSC নিবন্ধন নম্বর</strong></td><td><code>C-211045/2026</code></td><td><a href="https://docs.rjsc.gov.bd/" target="_blank" rel="noopener" style="text-decoration:underline;">RJSC পোর্টাল ↗</a></td></tr>
-            <tr><td><strong>BCCCI চেম্বার মেম্বারশিপ</strong></td><td>মেম্বারশিপ নং <code>G1317</code> · MD: Luo Zhiqiang · ৮৮৮/১ শেওড়াপাড়া, মিরপুর, ঢাকা-১২১৬</td><td><a href="https://bcccibd.org/" target="_blank" rel="noopener" style="text-decoration:underline;">BCCCI ডিরেক্টরি ↗</a></td></tr>
+            <tr><td><strong>BCCCI চেম্বার মেম্বারশিপ</strong></td><td>মেম্বারশিপ নং <code>G1317</code> · MD: Luo Zhiqiang · ৮৮৮/১ শেওড়াপাড়া, মিরপুর, ঢাকা-১২১৬</td><td><a href="https://bcccibd.org/member-of-bccci/" target="_blank" rel="noopener" style="text-decoration:underline;">BCCCI মেম্বার ডিরেক্টরি ↗</a> ("Wellco BD" / "G1317")</td></tr>
             <tr><td><strong>ক্লায়েন্ট মিটিং অফিস</strong></td><td>প্লট ৪৪৪, লেন ৭, বারিধারা DOHS, ঢাকা-১২০৬</td><td><a href="/bn/contact.html" style="text-decoration:underline;">যোগাযোগ ও ম্যাপ →</a></td></tr>
             <tr><td><strong>OCEI ও SREDA কমপ্লায়েন্স</strong></td><td>প্রজেক্টভিত্তিক ইলেকট্রিক্যাল সেফটি NOC ও ইউটিলিটি নেট মিটারিং (DESCO / DPDC / BREB / BPDB)</td><td><a href="https://nshd.sreda.gov.bd/" target="_blank" rel="noopener" style="text-decoration:underline;">SREDA ↗</a></td></tr>
           </tbody>
@@ -740,6 +811,9 @@ def build_projects_en() -> str:
         </div>
 
         <h3 style="font-size:24px; margin:28px 0 16px;">Tier 1 — Bangladesh Local MEP &amp; Power Infrastructure Execution</h3>
+        <p style="color:var(--muted); margin:-8px 0 20px; max-width:820px;">
+          Two distinct heavy-electrical and auxiliary MEP work scopes executed at the same Barisal Coal-Fired Power Plant facility in Bangladesh (disclosed as one facility with two scopes, not two separate customers).
+        </p>
         <div class="v-proj-grid" style="margin-bottom:44px;">
           <article class="v-proj">
             <div class="v-proj-img">
