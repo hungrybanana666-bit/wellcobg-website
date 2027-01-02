@@ -333,4 +333,100 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://wellcobd.com/bn/roi-calculator.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/roi-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/roi-calculator.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/hero_poster.webp</image:loc>
+      <image:title>বাংলাদেশ সোলার ROI ও বিদ্যুৎ বিল সাশ্রয় ক্যালকুলেটর — ওয়েলকো বিডি</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/products.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/products.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/products.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/solar_road_lamp_concept.webp</image:loc>
+      <image:title>সোলার প্যানেল, ইনভার্টার, BESS ও সোলার স্ট্রিট লাইট ক্যাটালগ — ওয়েলকো বিডি</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
+      <image:title>Hybrid Solar vs IPS &amp; Diesel Generator Cost in Dhaka (2027 Bangladesh Comparison)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/hybrid-solar-vs-ips-generator-dhaka-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_home_hybrid_villa.webp</image:loc>
+      <image:title>ঢাকায় হাইব্রিড সোলার বনাম আইপিএস ও জেনারেটর: ৫ বছরের খরচের তুলনা (২০২৭ গাইড)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_huawei_inverter_frame.webp</image:loc>
+      <image:title>Huawei vs Growatt vs Sungrow Solar Inverters in Bangladesh (2027 Engineering Comparison)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/huawei-vs-growatt-vs-sungrow-inverter-bangladesh.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/team_huawei_inverter_frame.webp</image:loc>
+      <image:title>বাংলাদেশে Huawei, Growatt ও Sungrow সোলার ইনভার্টার তুলনা: কোনটি আপনার জন্য সেরা? (২০২৭)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/blog/bangladesh-bank-gtf-green-solar-loan-factories.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
+      <image:title>Bangladesh Bank Green Transformation Fund (GTF) &amp; IDCOL Solar Loan Guide for Factories (2027)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wellcobd.com/bn/blog/bangladesh-bank-gtf-green-solar-loan-factories.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/blog/bangladesh-bank-gtf-green-solar-loan-factories.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://wellcobd.com/assets/img/blog_3d_rmg_rooftop_cost.webp</image:loc>
+      <image:title>বাংলাদেশ ব্যাংক গ্রিন ট্রান্সফরমেশন ফান্ড (GTF) ও IDCOL ফ্যাক্টরি সোলার লোন গাইড (২০২৭)</image:title>
+    </image:image>
+  </url>
 </urlset>

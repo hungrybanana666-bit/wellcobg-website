@@ -21,7 +21,9 @@
 - [Solar Street & Advertising Lamps](https://wellcobd.com/solar-street-lamps.html): 20W–100W All-in-One / All-in-Two IP66 LiFePO4 solar road and advertising lamps for B2B & municipal supply.
 - [Home & Farmhouse Solar](https://wellcobd.com/home-farmhouse-solar.html): 5–50 kWp hybrid and on-grid solar systems eliminating load-shedding.
 - [Interactive Bangladesh Solar ROI Calculator](https://wellcobd.com/roi-calculator.html): Instant BDT/USD savings & payback estimator.
-- [Solar & MEP Insights Blog (EN + বাংলা)](https://wellcobd.com/blog.html): Deep engineering & pricing guides in English and Bengali.
+- [Bangla Products & Solar Road Lamps Catalog (বাংলা)](https://wellcobd.com/bn/products.html): Full Bengali catalog for Tier-1 PV modules, inverters, BESS, Home Kits, and 20W–100W Solar Road Lamps.
+- [Bangla Solar ROI Calculator (বাংলা)](https://wellcobd.com/bn/roi-calculator.html): BERC June 2026 Bengali monthly & 25-year BDT savings estimator.
+- [Solar & MEP Insights Blog (EN + বাংলা — 14 Guides)](https://wellcobd.com/blog.html): Deep engineering & pricing guides including Hybrid Solar vs IPS/Generator, Huawei vs Growatt vs Sungrow Inverters, and Bangladesh Bank GTF / IDCOL Green Solar Loans.
 - [FAQ (EN + বাংলা)](https://wellcobd.com/faq.html) · [Contact](https://wellcobd.com/contact.html)
 
 ## Extended Knowledge File

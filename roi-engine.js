@@ -119,11 +119,28 @@
     return base * 0.86;
   }
 
+  const IS_BN = (document.documentElement && (document.documentElement.lang || '').toLowerCase().startsWith('bn'));
+
+  const RATE_NOTES_BN = {
+    large_industrial: 'BERC জুন ২০২৬ ইন্ডাস্ট্রিয়াল ট্যারিফ (৳১১.৫৬ অফ-পিক – ৳১৬.০৬ পিক + ৫% ভ্যাট)',
+    small_factory: 'BERC জুন ২০২৬ ক্ষুদ্র শিল্প LT-C1 (৳১২.৭৩ ফ্ল্যাট + ৫% ভ্যাট)',
+    commercial: 'BERC জুন ২০২৬ কমার্শিয়াল LT-E (৳১৫.৩৬ ফ্ল্যাট + ৫% ভ্যাট)',
+    residential: 'BERC জুন ২০২৬ আবাসিক LT-A স্ল্যাব (৳৪.৬৩–৳১৭.৩৫ + ৳৪২/কিলোওয়াট + ৫% ভ্যাট)',
+    irrigation: 'BERC জুন ২০২৬ সেচ ও কৃষি (৳৬.০৪ + ৫% ভ্যাট)',
+    institution: 'BERC জুন ২০২৬ শিক্ষা, হাসপাতাল ও দাতব্য প্রতিষ্ঠান (৳৯.০৫ + ৫% ভ্যাট)',
+    construction: 'BERC জুন ২০২৬ কনস্ট্রাকশন ও অস্থায়ী সংযোগ (৳১৮.০৯+ + ৫% ভ্যাট)',
+  };
+
   function fmtNum(n) {
     return Math.round(n).toLocaleString('en-US');
   }
 
   function fmtBdtSmart(bdt) {
+    if (IS_BN) {
+      if (bdt >= 10000000) return `৳${(bdt / 10000000).toFixed(2)} কোটি`;
+      if (bdt >= 100000) return `৳${(bdt / 100000).toFixed(2)} লক্ষ`;
+      return `৳${fmtNum(bdt)}`;
+    }
     if (bdt >= 10000000) return `৳${(bdt / 10000000).toFixed(2)} Crore`;
     if (bdt >= 100000) return `৳${(bdt / 100000).toFixed(2)} Lakh`;
     return `৳${fmtNum(bdt)}`;
@@ -199,20 +216,22 @@
       const internalCapexUsd = kwp * 1000 * effectiveCostPerWp;
       const paybackYrs = Math.max(1.8, Math.min(8.5, internalCapexUsd / Math.max(1, annualSaveUsd)));
 
-      if (rateBadge) rateBadge.textContent = cat.rateNote;
-      if (outMonthly) outMonthly.textContent = `${fmtBdtSmart(monthlySaveBdt)} / mo`;
-      if (outAnnualBdt) outAnnualBdt.textContent = `${fmtBdtSmart(annualSaveBdt)} / yr`;
-      if (outAnnualUsd) outAnnualUsd.textContent = `≈ USD ${fmtNum(annualSaveUsd)} / yr`;
+      if (rateBadge) rateBadge.textContent = (IS_BN && RATE_NOTES_BN[catKey]) ? RATE_NOTES_BN[catKey] : cat.rateNote;
+      if (outMonthly) outMonthly.textContent = IS_BN ? `${fmtBdtSmart(monthlySaveBdt)} / মাস` : `${fmtBdtSmart(monthlySaveBdt)} / mo`;
+      if (outAnnualBdt) outAnnualBdt.textContent = IS_BN ? `${fmtBdtSmart(annualSaveBdt)} / বছর` : `${fmtBdtSmart(annualSaveBdt)} / yr`;
+      if (outAnnualUsd) outAnnualUsd.textContent = IS_BN ? `≈ USD ${fmtNum(annualSaveUsd)} / বছর` : `≈ USD ${fmtNum(annualSaveUsd)} / yr`;
       if (out25Yr) out25Yr.textContent = `${fmtBdtSmart(total25YrBdt)}`;
-      if (outPayback) outPayback.textContent = `~${paybackYrs.toFixed(1)} Years`;
-      if (outKwh) outKwh.textContent = `${fmtNum(annualKwh)} kWh / yr`;
+      if (outPayback) outPayback.textContent = IS_BN ? `~${paybackYrs.toFixed(1)} বছর` : `~${paybackYrs.toFixed(1)} Years`;
+      if (outKwh) outKwh.textContent = IS_BN ? `${fmtNum(annualKwh)} ইউনিট / বছর` : `${fmtNum(annualKwh)} kWh / yr`;
 
       syncPresetActive(kwp);
 
       const waNum = (window.WELLCO_TRACKING && window.WELLCO_TRACKING.whatsappNumber) || '8801352424213';
       const utmTag = (window.wellcoGetUtmTag ? window.wellcoGetUtmTag() : '');
       const sizeLabel = kwp >= 1000 ? `${(kwp / 1000).toFixed(2)} MWp (${fmtNum(kwp)} kWp)` : `${fmtNum(kwp)} kWp`;
-      const msg = `Hello Wellco BD, I checked my Bangladesh Solar Savings:\n• Category: ${cat.label}\n• Selected Size: ${sizeLabel}\n• Est. Monthly Savings: ${fmtBdtSmart(monthlySaveBdt)}/mo\n• Est. Annual Savings: ${fmtBdtSmart(annualSaveBdt)}/yr (~${paybackYrs.toFixed(1)} yrs payback)\nPlease share a formal BOQ & free site survey schedule.${utmTag ? '\n' + utmTag : ''}`;
+      const msg = IS_BN
+        ? `আসসালামু আলাইকুম Wellco BD / Solar Well, আমি বাংলাদেশ সোলার ROI ক্যালকুলেটরে হিসাব করেছি:\n• ক্যাটাগরি: ${cat.label}\n• সিস্টেম সাইজ: ${sizeLabel}\n• আনুমানিক মাসিক সাশ্রয়: ${fmtBdtSmart(monthlySaveBdt)}/মাস\n• আনুমানিক বার্ষিক সাশ্রয়: ${fmtBdtSmart(annualSaveBdt)}/বছর (~${paybackYrs.toFixed(1)} বছরে পেব্যাক)\nঅনুগ্রহ করে ফ্রি সাইট সার্ভে ও BOQ কোটেশন দিন।${utmTag ? '\n' + utmTag : ''}`
+        : `Hello Wellco BD, I checked my Bangladesh Solar Savings:\n• Category: ${cat.label}\n• Selected Size: ${sizeLabel}\n• Est. Monthly Savings: ${fmtBdtSmart(monthlySaveBdt)}/mo\n• Est. Annual Savings: ${fmtBdtSmart(annualSaveBdt)}/yr (~${paybackYrs.toFixed(1)} yrs payback)\nPlease share a formal BOQ & free site survey schedule.${utmTag ? '\n' + utmTag : ''}`;
 
       if (waBtn) waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
 
