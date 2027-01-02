@@ -232,7 +232,9 @@
         if (rateBadge) rateBadge.textContent = msg;
         [outMonthly, outAnnualBdt, outAnnualUsd, out25Yr, outPayback, outKwh].forEach((el) => { if (el) el.textContent = '—'; });
         if (waBtn) {
+          waBtn.removeAttribute('href');
           waBtn.setAttribute('aria-disabled', 'true');
+          waBtn.setAttribute('tabindex', '-1');
           waBtn.style.opacity = '0.5';
           waBtn.style.pointerEvents = 'none';
         }
@@ -241,6 +243,7 @@
 
       if (waBtn) {
         waBtn.removeAttribute('aria-disabled');
+        waBtn.removeAttribute('tabindex');
         waBtn.style.opacity = '';
         waBtn.style.pointerEvents = '';
       }
