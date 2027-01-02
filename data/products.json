@@ -1,0 +1,250 @@
+{
+  "store": {
+    "brand_en": "Wellco BD Electromechanical Co. Ltd.",
+    "brand_bn": "ওয়েলকো বিডি ইলেক্ট্রোমেকানিক্যাল কোং লিমিটেড",
+    "partner_label": "WELLCO BD × SOLARWELL",
+    "currency": "BDT",
+    "currency_symbol": "৳",
+    "whatsapp": "8801352424213",
+    "whatsapp_display": "+880 1352-424213",
+    "email": "solarwellbd@gmail.com",
+    "site_url": "https://wellcobd.com",
+    "checkout_api_base": "",
+    "payment_config": {
+      "phase1_bkash_number": "PENDING_BOSS_CONFIRMATION",
+      "phase1_nagad_number": "PENDING_BOSS_CONFIRMATION",
+      "phase1_bank_details": "Wellco BD Electromechanical Co. Ltd. (Corporate Bank Account — confirmed upon order confirmation)",
+      "sslcommerz_enabled": false,
+      "cod_allowed_categories": ["lamps", "components"]
+    }
+  },
+  "products": [
+    {
+      "id": "WBD-SL-20W",
+      "slug": "solar-road-lamp-20w",
+      "category": "lamps",
+      "checkout_mode": "direct_buy",
+      "price_bdt": null,
+      "deposit_bdt": null,
+      "price_status": "PENDING_BOSS_VERIFICATION",
+      "availability": "in_stock",
+      "brand": "Wellco BD OEM",
+      "image": "assets/img/solar_road_lamp_concept.webp",
+      "warranty_en": "3-Year Warranty (CE, RoHS, IP66)",
+      "warranty_bn": "৩ বছরের ওয়ারেন্টি (CE, RoHS, IP66)",
+      "delivery_en": "Dhaka 1–3 days · Nationwide Bangladesh 3–7 days (Bulk SKD available for 50–300+ units)",
+      "delivery_bn": "ঢাকা ১–৩ দিন · সারাদেশে ৩–৭ দিন (৫০–৩০০+ ইউনিটে বাল্ক ও SKD সুবিধা)",
+      "name_en": "20W IP66 LiFePO4 Solar Advertising & Road Lamp",
+      "name_bn": "২০ ওয়াট IP66 LiFePO4 সোলার রোড ও অ্যাডভার্টাইজিং ল্যাম্প",
+      "short_en": "All-in-One / All-in-Two 20W 6000K commercial LED solar lamp with 3.2V 30Ah LiFePO4 battery and 30W monocrystalline panel.",
+      "short_bn": "২০ ওয়াট ৬০০০K কমার্শিয়াল LED সোলার ল্যাম্প — ৩.২V ৩০Ah LiFePO4 ব্যাটারি ও ৩০ ওয়াট মনোক্রিস্টালাইন প্যানেলসহ।",
+      "geo_answer_en": "The Wellco BD 20W IP66 Solar Advertising & Road Lamp features a 30W monocrystalline solar panel (400×300×25 mm), a 3.2V 30Ah LiFePO4 battery, PWM light/motion/time control, and a 3-year warranty for billboards, factory perimeters, and roads across Bangladesh.",
+      "geo_answer_bn": "ওয়েলকো বিডির ২০ ওয়াট IP66 সোলার অ্যাডভার্টাইজিং ও রোড ল্যাম্পে রয়েছে ৩০ ওয়াট মনোক্রিস্টালাইন প্যানেল, ৩.২V ৩০Ah LiFePO4 ব্যাটারি, লাইট-মোশন-টাইম সেন্সর এবং ৩ বছরের ওয়ারেন্টি।",
+      "specs": [
+        ["LED Power / CCT", "20W / 6000K Daylight"],
+        ["Battery", "3.2V 30Ah LiFePO4 (1,500+ cycles)"],
+        ["Solar Panel", "30W High-Efficiency Monocrystalline (400×300×25 mm)"],
+        ["Controller", "PWM (Light Sensor + Motion Sensor + Time Sensor)"],
+        ["Install Height", "3–4 Meters"],
+        ["Protection & Certs", "IP66 Waterproof · CE · RoHS"],
+        ["Warranty", "3 Years"]
+      ],
+      "faqs_en": [
+        ["Can this 20W solar lamp run all night during Bangladesh monsoon season?", "Yes. The 3.2V 30Ah LiFePO4 battery paired with PWM time and motion dimming is engineered for multi-day cloudy autonomy."],
+        ["Do you supply bulk or SKD orders for 100–300+ lamps in Bangladesh?", "Yes. Wellco BD supplies both ready CBU units and SKD local-assembly packages for municipal, highway, billboard, and factory projects."]
+      ],
+      "faqs_bn": [
+        ["বর্ষাকালে মেঘলা দিনেও কি এই ২০ ওয়াট সোলার লাইট সারা রাত জ্বলবে?", "হ্যাঁ, ৩.২V ৩০Ah LiFePO4 ব্যাটারি ও স্মার্ট PWM মোশন/টাইম কন্ট্রোলার মেঘলা দিনেও ব্যাকআপ দেয়।"],
+        ["১০০–৩০০+ ইউনিট বাল্ক বা SKD অর্ডার করা যাবে কি?", "হ্যাঁ, কর্পোরেট, বিলবোর্ড ও সরকারি প্রজেক্টের জন্য বাল্ক ও SKD সরবরাহ সুবিধা রয়েছে।"]
+      ]
+    },
+    {
+      "id": "WBD-SL-50W",
+      "slug": "solar-street-lamp-50w",
+      "category": "lamps",
+      "checkout_mode": "direct_buy",
+      "price_bdt": null,
+      "deposit_bdt": null,
+      "price_status": "PENDING_BOSS_VERIFICATION",
+      "availability": "in_stock",
+      "brand": "Wellco BD OEM",
+      "image": "assets/img/blog_3d_solar_street_ad_lamps.webp",
+      "warranty_en": "3-Year Commercial Warranty (IP66)",
+      "warranty_bn": "৩ বছরের কমার্শিয়াল ওয়ারেন্টি (IP66)",
+      "delivery_en": "Dhaka 1–3 days · Nationwide Bangladesh 3–7 days",
+      "delivery_bn": "ঢাকা ১–৩ দিন · সারাদেশে ৩–৭ দিন",
+      "name_en": "50W Commercial All-in-One Solar Street Lamp",
+      "name_bn": "৫০ ওয়াট কমার্শিয়াল অল-ইন-ওয়ান সোলার স্ট্রিট ল্যাম্প",
+      "short_en": "High-lumen 50W commercial solar street light with LiFePO4 battery and die-cast aluminum IP66 housing for factory roads and industrial estates.",
+      "short_bn": "ফ্যাক্টরি রোড, আবাসিক প্রকল্প ও কমার্শিয়াল এরিয়ার জন্য হাই-লুমেন ৫০ ওয়াট IP66 LiFePO4 সোলার স্ট্রিট লাইট।",
+      "geo_answer_en": "The Wellco BD 50W Commercial Solar Street Lamp delivers high-output IP66 outdoor illumination with LiFePO4 battery backup for 6–8 meter poles across industrial zones, housing societies, and roads in Bangladesh.",
+      "geo_answer_bn": "ওয়েলকো বিডির ৫০ ওয়াট কমার্শিয়াল সোলার স্ট্রিট ল্যাম্প ৬–৮ মিটার পোলের জন্য উপযুক্ত, যা ফ্যাক্টরি রোড ও হাউজিং প্রজেক্টে বিদ্যুৎ বিল ছাড়াই উজ্জ্বল আলো দেয়।",
+      "specs": [
+        ["LED Power / CCT", "50W High-Lumen SMD / 6000K"],
+        ["Battery Chemistry", "LiFePO4 Deep-Cycle Lithium"],
+        ["Housing", "Die-Cast Aluminum · IP66 Weatherproof"],
+        ["Recommended Pole Height", "6–8 Meters"],
+        ["Control Mode", "Dusk-to-Dawn + Smart Radar Motion Dimming"],
+        ["Warranty", "3 Years"]
+      ],
+      "faqs_en": [
+        ["Does the 50W solar street lamp require any grid wiring?", "No. It is a fully standalone off-grid unit — simply mount on a 6–8 m pole with unobstructed sunlight."],
+        ["Is installation support available in Dhaka and Chattogram?", "Yes. Wellco BD engineering teams can supply poles and turnkey installation for multi-unit orders."]
+      ],
+      "faqs_bn": [
+        ["৫০ ওয়াট সোলার স্ট্রিট লাইটে কি কোনো বৈদ্যুতিক তারের সংযোগ লাগে?", "না, এটি সম্পূর্ণ অফ-গ্রিড সিস্টেম — ৬–৮ মিটার পোলে সরাসরি স্থাপন করা যায়।"],
+        ["ঢাকা ও চট্টগ্রামে কি ইনস্টলেশন সাপোর্ট পাওয়া যাবে?", "হ্যাঁ, একাধিক ইউনিট অর্ডারের ক্ষেত্রে পোলসহ সম্পূর্ণ ইনস্টলেশন সেবা দেওয়া হয়।"]
+      ]
+    },
+    {
+      "id": "WBD-KIT-5KW",
+      "slug": "home-solar-kit-5kw",
+      "category": "kits",
+      "checkout_mode": "booking_deposit",
+      "price_bdt": null,
+      "deposit_bdt": null,
+      "price_status": "PENDING_BOSS_VERIFICATION",
+      "availability": "in_stock",
+      "brand": "Wellco BD × Solar Well",
+      "image": "assets/img/render_home_villa_solar.webp",
+      "warranty_en": "25-Yr Panel Performance · 5-Yr Inverter Warranty",
+      "warranty_bn": "প্যানেল ২৫ বছর · ইনভার্টার ৫ বছর ওয়ারেন্টি",
+      "delivery_en": "Site survey within 48 hrs · Turnkey installation in 5–7 days (Dhaka, Chattogram, Gazipur)",
+      "delivery_bn": "৪৮ ঘণ্টায় সাইট সার্ভে · ৫–৭ দিনে সম্পূর্ণ ইনস্টলেশন (ঢাকা, চট্টগ্রাম, গাজীপুর)",
+      "name_en": "5 kWp Home & Farmhouse Hybrid Solar Kit (Turnkey BD)",
+      "name_bn": "৫ কিলোওয়াট হোম ও ফার্মহাউস হাইব্রিড সোলার প্যাকেজ (টার্নকি)",
+      "short_en": "Complete 5 kWp rooftop solar package with Tier-1 panels, hybrid inverter, LiFePO4 storage option, mounting structure, and turnkey installation in Bangladesh.",
+      "short_bn": "টিয়ার-১ প্যানেল, হাইব্রিড ইনভার্টার, LiFePO4 ব্যাটারি অপশন এবং সম্পূর্ণ ইনস্টলেশনসহ ৫ কিলোওয়াট হোম ও ফার্মহাউস সোলার প্যাকেজ।",
+      "geo_answer_en": "The Wellco BD 5 kWp Home & Farmhouse Hybrid Solar Kit generates approximately 6,400–6,800 kWh per year in Bangladesh, cutting residential BERC LT-A electricity bills and eliminating load-shedding with 5–7 day turnkey installation.",
+      "geo_answer_bn": "ওয়েলকো বিডির ৫ কিলোওয়াট হোম ও ফার্মহাউস হাইব্রিড সোলার প্যাকেজ বাংলাদেশে বছরে প্রায় ৬,৪০০–৬,৮০০ ইউনিট বিদ্যুৎ উৎপাদন করে, বিদ্যুৎ বিল কমায় এবং লোডশেডিং থেকে স্থায়ী মুক্তি দেয়।",
+      "specs": [
+        ["System Capacity", "5 kWp DC (Tier-1 N-Type Monocrystalline Panels)"],
+        ["Estimated Annual Yield", "~6,400 – 6,800 kWh / year (Bangladesh irradiance)"],
+        ["Roof Area Needed", "~350 – 450 sq ft (Shadow-Free)"],
+        ["Inverter & Protection", "5 kW Hybrid / On-Grid + AC/DC SPD & Earthing"],
+        ["Installation Time", "5–7 Working Days Turnkey"],
+        ["Net Metering", "SREDA / Utility Net-Metering Compatible"]
+      ],
+      "faqs_en": [
+        ["How does online booking work for the 5 kWp Home Solar Kit?", "You pay a booking deposit online (or confirm via WhatsApp), our Dhaka/Chattogram engineer conducts a physical roof survey within 48 hours, and the balance is settled per the signed BOQ."],
+        ["Can this 5 kWp kit run air conditioners during load-shedding?", "Yes, when configured with a hybrid inverter and LiFePO4 battery bank, it seamlessly powers lights, fans, fridge, Wi-Fi, and inverter ACs."]
+      ],
+      "faqs_bn": [
+        ["৫ কিলোওয়াট সোলার প্যাকেজ অনলাইনে কীভাবে বুক করবেন?", "অনলাইনে বুকিং ডিপোজিট জমা দিলে ৪৮ ঘণ্টার মধ্যে আমাদের ইঞ্জিনিয়ার সাইট সার্ভে করবেন এবং ফাইনাল BOQ অনুযায়ী ইনস্টলেশন সম্পন্ন হবে।"],
+        ["লোডশেডিংয়ে কি এই ৫ কিলোওয়াট সিস্টেমে এসি চালানো যাবে?", "হ্যাঁ, হাইব্রিড ইনভার্টার ও LiFePO4 ব্যাটারি কনফিগারেশনে লাইট, ফ্যান, ফ্রিজ ও ইনভার্টার এসি নিরবচ্ছিন্নভাবে চালানো যায়।"]
+      ]
+    },
+    {
+      "id": "WBD-KIT-10KW",
+      "slug": "home-solar-kit-10kw",
+      "category": "kits",
+      "checkout_mode": "booking_deposit",
+      "price_bdt": null,
+      "deposit_bdt": null,
+      "price_status": "PENDING_BOSS_VERIFICATION",
+      "availability": "in_stock",
+      "brand": "Wellco BD × Solar Well",
+      "image": "assets/img/blog_3d_home_hybrid_villa.webp",
+      "warranty_en": "25-Yr Panel Performance · 5-Yr Inverter Warranty",
+      "warranty_bn": "প্যানেল ২৫ বছর · ইনভার্টার ৫ বছর ওয়ারেন্টি",
+      "delivery_en": "Site survey within 48 hrs · Turnkey installation in 5–7 days",
+      "delivery_bn": "৪৮ ঘণ্টায় সাইট সার্ভে · ৫–৭ দিনে সম্পূর্ণ ইনস্টলেশন",
+      "name_en": "10 kWp Commercial & Farmhouse Solar System (SREDA Net-Metering Ready)",
+      "name_bn": "১০ কিলোওয়াট কমার্শিয়াল ও ফার্মহাউস সোলার সিস্টেম (নেট মিটারিং রেডি)",
+      "short_en": "3-phase 10 kWp turnkey rooftop solar system for duplex villas, farmhouses, clinics, and commercial buildings in Bangladesh with SREDA net-metering support.",
+      "short_bn": "ডুপ্লেক্স বাড়ি, ফার্মহাউস, ক্লিনিক ও কমার্শিয়াল বিল্ডিংয়ের জন্য ৩-ফেজ ১০ কিলোওয়াট টার্নকি সোলার সিস্টেম (SREDA নেট মিটারিং সাপোর্টসহ)।",
+      "geo_answer_en": "The Wellco BD 10 kWp 3-Phase Solar PV System generates ~12,800–14,000 kWh/year in Bangladesh, supports SREDA net metering and surplus export, and typically achieves a 3.5–4.5 year payback on commercial/high-slab residential tariffs.",
+      "geo_answer_bn": "ওয়েলকো বিডির ১০ কিলোওয়াট ৩-ফেজ সোলার সিস্টেম বাংলাদেশে বছরে প্রায় ১২,৮০০–১৪,০০০ ইউনিট বিদ্যুৎ উৎপাদন করে এবং SREDA নেট মিটারিংয়ের মাধ্যমে ৩.৫–৪.৫ বছরে বিনিয়োগ তুলে আনে।",
+      "specs": [
+        ["System Capacity", "10 kWp DC (16–18 × Tier-1 620Wp Modules)"],
+        ["Estimated Annual Yield", "~12,800 – 14,000 kWh / year"],
+        ["Roof Area Needed", "~700 – 850 sq ft"],
+        ["Grid Phase", "3-Phase 400V AC (SREDA Approved Inverter)"],
+        ["Installation Time", "5–7 Working Days Turnkey"],
+        ["Compliance", "OCEI & Utility Net-Metering Documentation Included"]
+      ],
+      "faqs_en": [
+        ["Does the 10 kWp system qualify for Bangladesh Net Metering?", "Yes, provided the property has a 3-phase sanctioned load connection. Wellco BD prepares the SLD and utility net-metering documentation."],
+        ["Can we add a LiFePO4 battery bank later?", "Yes. Choose the hybrid inverter option at booking so you can expand battery storage anytime."]
+      ],
+      "faqs_bn": [
+        ["১০ কিলোওয়াট সিস্টেমে কি নেট মিটারিং করা যাবে?", "হ্যাঁ, ৩-ফেজ স্যাংশন্ড লোড সংযোগ থাকলে নেট মিটারিং করা যায়। ওয়েলকো বিডি প্রয়োজনীয় SLD ও ডকুমেন্টেশন প্রস্তুত করে দেয়।"],
+        ["পরে কি ব্যাটারি ব্যাকআপ যুক্ত করা যাবে?", "হ্যাঁ, হাইব্রিড ইনভার্টার নির্বাচন করলে যেকোনো সময় LiFePO4 ব্যাটারি যুক্ত করা সম্ভব।"]
+      ]
+    },
+    {
+      "id": "WBD-PV-620W",
+      "slug": "tier1-solar-panel-620w",
+      "category": "components",
+      "checkout_mode": "direct_buy",
+      "price_bdt": null,
+      "deposit_bdt": null,
+      "price_status": "PENDING_BOSS_VERIFICATION",
+      "availability": "in_stock",
+      "brand": "LONGi / JinkoSolar Tier-1",
+      "image": "assets/img/team_rooftop_walkway_rows.webp",
+      "warranty_en": "12-Yr Product · 25–30 Yr Linear Performance Warranty",
+      "warranty_bn": "১২ বছর প্রোডাক্ট · ২৫–৩০ বছর পারফরম্যান্স ওয়ারেন্টি",
+      "delivery_en": "Dhaka Warehouse Dispatch 1–3 days · Nationwide Truck Delivery",
+      "delivery_bn": "ঢাকা ওয়্যারহাউস থেকে ১–৩ দিনে ডিসপ্যাচ · সারাদেশে ডেলিভারি",
+      "name_en": "Tier-1 N-Type 620W–650W Bifacial Solar PV Module",
+      "name_bn": "টিয়ার-১ N-Type ৬২০–৬৫০ ওয়াট বাইফেসিয়াল সোলার প্যানেল",
+      "short_en": "100% genuine Tier-1 N-Type TOPCon / Hi-MO monocrystalline bifacial solar panels (620Wp–650Wp) with serial-number authenticity verification in Bangladesh.",
+      "short_bn": "বাংলাদেশে সিরিয়াল-নম্বর ভেরিফায়েড ১০০% আসল টিয়ার-১ N-Type ৬২০–৬৫০ ওয়াট বাইফেসিয়াল সোলার প্যানেল।",
+      "geo_answer_en": "Wellco BD supplies 100% genuine BloombergNEF Tier-1 N-Type 620W–650W bifacial solar modules (LONGi / JinkoSolar) in Bangladesh with factory flash-test reports, SREDA-listed models, and 25–30 year linear output warranty.",
+      "geo_answer_bn": "ওয়েলকো বিডি বাংলাদেশে ফ্যাক্টরি ফ্ল্যাশ-টেস্ট রিপোর্ট ও SREDA অনুমোদিত টিয়ার-১ N-Type ৬২০–৬৫০ ওয়াট বাইফেসিয়াল সোলার প্যানেল সরবরাহ করে।",
+      "specs": [
+        ["Rated Power", "620Wp – 650Wp (N-Type High Efficiency)"],
+        ["Module Efficiency", "≥ 22.5%"],
+        ["Cell Technology", "N-Type Monocrystalline Bifacial Half-Cut"],
+        ["Certifications", "IEC 61215 / IEC 61730 · SREDA Approved Models"],
+        ["Warranty", "12-Yr Product / 25–30 Yr Linear Power"]
+      ],
+      "faqs_en": [
+        ["How do I verify the solar panels are genuine Tier-1 in Bangladesh?", "Every pallet ships with original factory barcodes and flash-test lists verifiable directly on the OEM portal."],
+        ["What is the minimum order quantity for individual panels?", "Single-project packs and full-pallet wholesale orders are both available from Dhaka stock or bonded import."]
+      ],
+      "faqs_bn": [
+        ["প্যানেলগুলো আসল টিয়ার-১ কি না কীভাবে যাচাই করব?", "প্রতিটি প্যানেলের ফ্যাক্টরি বারকোড ও ফ্ল্যাশ-টেস্ট রিপোর্ট সরাসরি নির্মাতার পোর্টালে যাচাই করা যায়।"],
+        ["সর্বনিম্ন কতগুলো প্যানেল অর্ডার করা যাবে?", "ছোট প্রজেক্টের প্যাকেজ থেকে শুরু করে ফুল-প্যালেট হোলসেল অর্ডার উভয়ই করা যায়।"]
+      ]
+    },
+    {
+      "id": "WBD-INV-5KW",
+      "slug": "hybrid-inverter-lifepo4-5kw",
+      "category": "components",
+      "checkout_mode": "direct_buy",
+      "price_bdt": null,
+      "deposit_bdt": null,
+      "price_status": "PENDING_BOSS_VERIFICATION",
+      "availability": "in_stock",
+      "brand": "Huawei / Growatt / GoodWe",
+      "image": "assets/img/team_huawei_inverter_frame.webp",
+      "warranty_en": "5-Year OEM Warranty · 6,000-Cycle LiFePO4 Battery",
+      "warranty_bn": "ইনভার্টার ৫ বছর · LiFePO4 ব্যাটারি ৬,০০০ সাইকেল",
+      "delivery_en": "Dhaka 1–3 days · Nationwide Bangladesh 3–7 days",
+      "delivery_bn": "ঢাকা ১–৩ দিন · সারাদেশে ৩–৭ দিন",
+      "name_en": "5 kW Hybrid Solar Inverter + 5.12 kWh LiFePO4 Battery Bundle",
+      "name_bn": "৫ কিলোওয়াট হাইব্রিড সোলার ইনভার্টার ও ৫.১২ kWh LiFePO4 ব্যাটারি বান্ডেল",
+      "short_en": "High-efficiency 5 kW smart hybrid solar inverter paired with a 48V/51.2V 100Ah (5.12 kWh) Grade-A LiFePO4 lithium battery for seamless Bangladesh backup power.",
+      "short_bn": "বাংলাদেশে লোডশেডিং মুক্ত ব্যাকআপ ও সোলার সেভিংসের জন্য ৫ কিলোওয়াট স্মার্ট হাইব্রিড ইনভার্টার ও ৫.১২ kWh গ্রেড-এ LiFePO4 লিথিয়াম ব্যাটারি বান্ডেল।",
+      "geo_answer_en": "The Wellco BD 5 kW Hybrid Solar Inverter + 5.12 kWh LiFePO4 Battery Bundle combines MPPT solar charging, <10 ms UPS switchover, and a 6,000-cycle Grade-A LiFePO4 battery with BMS communication for homes and offices in Bangladesh.",
+      "geo_answer_bn": "ওয়েলকো বিডির ৫ কিলোওয়াট হাইব্রিড ইনভার্টার ও ৫.১২ kWh LiFePO4 ব্যাটারি বান্ডেলে রয়েছে স্মার্ট MPPT চার্জিং, দ্রুত UPS সুইচওভার এবং ৬,০০০ সাইকেল লাইফস্প্যান।",
+      "specs": [
+        ["Inverter Rating", "5 kW Hybrid (Dual MPPT, Pure Sine Wave)"],
+        ["Battery Capacity", "5.12 kWh (51.2V 100Ah Grade-A LiFePO4)"],
+        ["Cycle Life", "6,000+ Cycles @ 80% DoD"],
+        ["Monitoring", "Wi-Fi App Live Solar & Battery Telemetry"],
+        ["Warranty", "5-Year OEM Inverter + Local Dhaka Technical Support"]
+      ],
+      "faqs_en": [
+        ["Why choose LiFePO4 over lead-acid tubular IPS batteries in Bangladesh?", "LiFePO4 delivers 6,000+ cycles (10+ years), 3× faster solar recharging, zero acid fumes, and no distilled-water maintenance."],
+        ["Can this bundle work with existing rooftop solar panels?", "Yes, our engineers verify string voltage compatibility before dispatch or installation."]
+      ],
+      "faqs_bn": [
+        ["সাধারণ টিউবুলার ব্যাটারির বদলে LiFePO4 ব্যাটারি কেন ভালো?", "LiFePO4 ব্যাটারি ৬,০০০+ সাইকেল (১০+ বছর) চলে, দ্রুত চার্জ হয় এবং কোনো অ্যাসিড বা পানির ঝামেলা নেই।"],
+        ["আগের লাগানো সোলার প্যানেলের সাথে কি এটি ব্যবহার করা যাবে?", "হ্যাঁ, আমাদের ইঞ্জিনিয়ার স্ট্রিং ভোল্টেজ যাচাই করে সংযোগ নিশ্চিত করে দেবেন।"]
+      ]
+    }
+  ]
+}

@@ -121,8 +121,14 @@
         window.fbq('track', 'Lead', payload);
       } else if (eventName === 'quote_form_submit') {
         window.fbq('track', 'Lead', payload);
-      } else if (eventName === 'roi_calculator_complete' || eventName === 'file_download') {
+      } else if (eventName === 'roi_calculator_complete' || eventName === 'file_download' || eventName === 'view_item') {
         window.fbq('track', 'ViewContent', payload);
+      } else if (eventName === 'add_to_cart') {
+        window.fbq('track', 'AddToCart', payload);
+      } else if (eventName === 'begin_checkout') {
+        window.fbq('track', 'InitiateCheckout', payload);
+      } else if (eventName === 'purchase') {
+        window.fbq('track', 'Purchase', payload);
       }
     }
 

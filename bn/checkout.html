@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অর্ডার ও বুকিং চেকআউট — ওয়েলকো বিডি (wellcobd.com)</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://wellcobd.com/bn/checkout.html" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="../styles.css?v=20270102b" />
+  <script defer src="../tracking.js?v=20270102c"></script>
+  <script defer src="../cart.js?v=20270102a"></script>
+</head>
+<body>
+  <header class="virya-header" id="virya-header">
+    <a href="index.html" class="v-brand">
+      <img src="../assets/logos/wellco_logo.png" alt="ওয়েলকো বিডি" width="128" height="128" decoding="async" />
+      <div><strong>WELLCO BD × SOLARWELL</strong></div>
+    </a>
+    <nav class="v-nav">
+      <a href="../products.html">প্রোডাক্টস</a>
+      <a href="../roi-calculator.html">ROI ক্যালকুলেটর</a>
+      <a href="delivery-return-policy.html">ডেলিভারি ও রিফান্ড</a>
+      <a href="../contact.html">যোগাযোগ</a>
+    </nav>
+    <div class="v-header-right">
+      <a href="../checkout.html" class="v-lang">EN</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero" style="min-height: 220px;">
+      <img class="sub-hero-poster" src="../assets/img/hero_poster.webp" alt="ওয়েলকো বিডি চেকআউট" width="1280" height="720" fetchpriority="high" decoding="sync" />
+      <div class="sub-hero-scrim" aria-hidden="true"></div>
+      <div class="inner">
+        <div class="v-breadcrumb"><a href="index.html">হোম</a> / চেকআউট</div>
+        <h1>অর্ডার ও বুকিং <span class="soft">চেকআউট (BDT)</span></h1>
+        <p class="sub-lead">বিকাশ, নগদ, ব্যাংক ট্রান্সফার বা ক্যাশ অন ডেলিভারিতে অর্ডার কনফার্ম করুন · হোয়াটসঅ্যাপ +880 1352-424213।</p>
+      </div>
+    </section>
+
+    <section class="band band-beige">
+      <div class="inner">
+        <div class="v-funnel-grid">
+          <div class="v-quote-card">
+            <h3>১. ডেলিভারি ও যোগাযোগের তথ্য</h3>
+            <form id="wellco-checkout-form">
+              <div class="qf-grid">
+                <div class="qf-field"><label>আপনার নাম *</label><input type="text" name="name" required placeholder="যেমন: মোঃ তারিক রহমান" /></div>
+                <div class="qf-field"><label>মোবাইল / হোয়াটসঅ্যাপ *</label><input type="tel" name="phone" required placeholder="+880 1XXX-XXXXXX" /></div>
+                <div class="qf-field"><label>ইমেইল (ঐচ্ছিক)</label><input type="email" name="email" placeholder="you@company.com" /></div>
+                <div class="qf-field">
+                  <label>জেলা / শহর *</label>
+                  <select name="district" required>
+                    <option value="Dhaka">ঢাকা মেট্রো</option>
+                    <option value="Chattogram">চট্টগ্রাম</option>
+                    <option value="Gazipur">গাজীপুর / সাভার / আশুলিয়া</option>
+                    <option value="Narayanganj">নারায়ণগঞ্জ</option>
+                    <option value="Other Bangladesh District">অন্যান্য জেলা (৬৪ জেলা)</option>
+                  </select>
+                </div>
+                <div class="qf-field full"><label>পূর্ণ ডেলিভারি বা সাইটের ঠিকানা *</label><textarea name="address" rows="2" required placeholder="বাড়ি, রোড, এলাকা, থানা, জেলা"></textarea></div>
+              </div>
+
+              <h3 style="margin-top:24px;">২. পেমেন্ট মাধ্যম</h3>
+              <div class="qf-grid">
+                <div class="qf-field full">
+                  <label>পেমেন্ট অপশন বেছে নিন *</label>
+                  <select name="payment_method" id="payment-method-select" required>
+                    <option value="bkash_nagad">বিকাশ / নগদ (TrxID ভেরিফিকেশন — অতিরিক্ত চার্জ নেই)</option>
+                    <option value="bank_transfer">ব্যাংক ট্রান্সফার (BEFTN / NPSB)</option>
+                    <option value="cod">ক্যাশ অন ডেলিভারি (ঢাকা / চট্টগ্রাম — ল্যাম্প ও যন্ত্রাংশ)</option>
+                    <option value="sslcommerz" id="opt-sslcommerz" disabled>অনলাইন কার্ড / বিকাশ / নগদ / ৩০+ ব্যাংক EMI (SSLCommerz — শীঘ্রই চালু হচ্ছে)</option>
+                  </select>
+                </div>
+                <div class="qf-field"><label>বিকাশ / নগদ নম্বর</label><input type="tel" name="payer_phone" placeholder="01XXXXXXXXX" /></div>
+                <div class="qf-field"><label>ট্রানজ্যাকশন আইডি (TrxID)</label><input type="text" name="trx_id" placeholder="যেমন: 9G8H7J6K5L" /></div>
+              </div>
+
+              <p style="font-size:13px; color:#4b5563; margin-top:14px;">
+                অর্ডার কনফার্ম করলে আপনি <a href="delivery-return-policy.html">ডেলিভারি ও রিফান্ড নীতিমালা</a>-তে সম্মত হচ্ছেন।
+              </p>
+              <div style="margin-top:16px;">
+                <button type="submit" class="v-btn v-btn-orange">অর্ডার কনফার্ম করুন ও হোয়াটসঅ্যাপ রিসিট নিন</button>
+              </div>
+              <div class="qf-status" id="checkout-status" style="margin-top:12px;"></div>
+            </form>
+          </div>
+
+          <div class="v-quote-card">
+            <h3>অর্ডার সারাংশ</h3>
+            <div id="checkout-cart-items"></div>
+            <hr style="margin:16px 0; border:0; border-top:1px solid #e5e7eb;" />
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:18px;">
+              <span>মোট (টাকা)</span>
+              <span id="checkout-total">৳ 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (async function () {
+      function renderSummary() {
+        const box = document.getElementById('checkout-cart-items');
+        const items = window.WellcoCart ? window.WellcoCart.getItems() : [];
+        if (!items.length) {
+          box.innerHTML = '<p>আপনার কার্ট খালি। <a href="../products.html">প্রোডাক্ট দেখুন &rarr;</a></p>';
+          document.getElementById('checkout-total').textContent = '৳ 0';
+          return;
+        }
+        box.innerHTML = items.map((x) => `
+          <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #f1f5f9;">
+            <div><strong>${x.name}</strong><br /><small>${x.id} · পরিমাণ: ${x.qty}</small></div>
+            <div><strong>${x.unit_bdt ? '৳ ' + (x.unit_bdt * x.qty).toLocaleString('en-BD') : 'কোটেশন'}</strong></div>
+          </div>
+        `).join('');
+        const sub = window.WellcoCart.subtotalBDT();
+        document.getElementById('checkout-total').textContent = sub > 0 ? ('৳ ' + sub.toLocaleString('en-BD')) : 'হোয়াটসঅ্যাপে নিশ্চিত করুন';
+      }
+      document.addEventListener('DOMContentLoaded', renderSummary);
+      document.getElementById('wellco-checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const items = window.WellcoCart.getItems();
+        if (!items.length) return;
+        const fd = new FormData(e.target);
+        const orderId = 'WBD-' + Date.now().toString().slice(-6);
+        const total = window.WellcoCart.subtotalBDT();
+        const lines = items.map((x) => `- ${x.name} (${x.id}) x${x.qty}`).join('\n');
+        const msg = `হ্যালো ওয়েলকো বিডি, নতুন অর্ডার ${orderId}:\n${lines}\nমোট: ${total > 0 ? 'BDT ' + total : 'দাম নিশ্চিত করুন'}\nপেমেন্ট: ${fd.get('payment_method')}${fd.get('trx_id') ? ' (TrxID: ' + fd.get('trx_id') + ')' : ''}\nনাম: ${fd.get('name')}\nফোন: ${fd.get('phone')}\nঠিকানা: ${fd.get('address')}, ${fd.get('district')}`;
+        const waUrl = 'https://wa.me/8801352424213?text=' + encodeURIComponent(msg);
+        document.getElementById('checkout-status').innerHTML = `<strong>অর্ডার ${orderId} কনফার্ম হয়েছে!</strong> <a href="${waUrl}" target="_blank" rel="noopener">হোয়াটসঅ্যাপ রিসিট খুলুন</a>`;
+        window.WellcoCart.clear();
+        window.open(waUrl, '_blank', 'noopener');
+      });
+    })();
+  </script>
+</body>
+</html>
