@@ -445,6 +445,11 @@ def build_about_en() -> str:
             <p>Bangladesh Operations &amp; Client Representative (Solar Well Bangladesh JV). Coordinates local RMG factory meetings, site survey scheduling, utility liaison, and customer onboarding across Dhaka and Chattogram.</p>
           </div>
           <div class="v-leader-card">
+            <div class="v-leader-badge">BANGLADESH PARTNER &amp; OPERATIONS · BD</div>
+            <h3>Momin</h3>
+            <p>Bangladesh JV Partner &amp; Client Operations Lead (Solar Well Bangladesh JV). Supports local commercial &amp; industrial client coordination, regulatory/utility follow-ups (SREDA / DNCC / local offices), and on-the-ground project delivery in Bangladesh.</p>
+          </div>
+          <div class="v-leader-card">
             <div class="v-leader-badge">CHIEF SOLAR INSTALLATION ENGINEER</div>
             <h3>Mr. Yan</h3>
             <p>Chief Solar Installation Engineer leading rooftop mounting engineering, non-penetrating standing-seam clamp systems, elevated H-beam concrete canopies, inverter commissioning, and QA/QC safety supervision.</p>
@@ -577,8 +582,9 @@ def build_about_bn() -> str:
             <ul class="v-list">
               <li><span>০১</span><span><strong>Luo Zhiqiang</strong> — ম্যানেজিং ডিরেক্টর (বাংলাদেশ), BCCCI G1317 তালিকাভুক্ত।</span></li>
               <li><span>০২</span><span><strong>Dominic Chow</strong> — প্রজেক্ট ডিরেক্টর (হংকং ও আন্তর্জাতিক সাপ্লাই ও এলসি কোঅর্ডিনেশন)।</span></li>
-              <li><span>০৩</span><span><strong>Mohammad Mahiuddin Haider (Mahi)</strong> — বাংলাদেশ অপারেশনস ও ক্লায়েন্ট রিপ্রেজেন্টেটিভ।</span></li>
-              <li><span>০৪</span><span><strong>Mr. Yan</strong> — চিফ সোলার ইনস্টলেশন ইঞ্জিনিয়ার (মাউন্টিং, ইনভার্টার ও QA/QC)।</span></li>
+              <li><span>০৩</span><span><strong>Mohammad Mahiuddin Haider (Mahi)</strong> — বাংলাদেশ অপারেশনস ও ক্লায়েন্ট রিপ্রেজেন্টেটিভ (Solar Well Bangladesh JV)।</span></li>
+              <li><span>০৪</span><span><strong>Momin</strong> — বাংলাদেশ JV পার্টনার ও অপারেশনস লিড (ক্লায়েন্ট কোঅর্ডিনেশন, ইউটিলিটি ও প্রজেক্ট ডেলিভারি)।</span></li>
+              <li><span>০৫</span><span><strong>Mr. Yan</strong> — চিফ সোলার ইনস্টলেশন ইঞ্জিনিয়ার (মাউন্টিং, ইনভার্টার ও QA/QC)।</span></li>
             </ul>
           </div>
         </div>
