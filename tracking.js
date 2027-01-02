@@ -4,7 +4,7 @@
 (function () {
   window.WELLCO_TRACKING = {
     ga4Id: 'G-017CZB4P4Q',
-    metaPixelId: '',      // Wave 2: paste Meta Pixel ID after FB/IG login in Ego Lite
+    metaPixelId: '1494747855446376',  // Live 2027-01-01: Solar Well Bangladesh — wellcobd.com (act=1733871491806654)
     tiktokPixelId: '',    // Wave 2: paste TikTok Pixel ID if created
     whatsappNumber: '8801352424213',
     inquiryEmail: 'solarwellbd@gmail.com',
