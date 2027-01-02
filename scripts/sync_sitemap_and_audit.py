@@ -23,6 +23,7 @@ EXCLUDE_FILES = {
 HREFLANG_PAIRS = {
     "": "bn/",
     "industrial-solar-epc.html": "bn/industrial-solar-epc.html",
+    "building-mep-bess.html": "bn/building-mep-bess.html",
     "home-farmhouse-solar.html": "bn/home-farmhouse-solar.html",
     "solar-street-lamps.html": "bn/solar-street-lamps.html",
     "products.html": "bn/products.html",
@@ -43,6 +44,7 @@ HREFLANG_PAIRS = {
     "blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html": "bn/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html",
     "blog/best-solar-epc-company-bangladesh-buyers-guide-2027.html": "bn/blog/best-solar-company-bangladesh-guide-2027.html",
     "blog/5kw-10kw-solar-system-price-bangladesh-2027.html": "bn/blog/5kw-10kw-solar-system-price-bangladesh-2027.html",
+    "blog/industrial-building-mep-switchgear-fire-hvac-bangladesh-2027.html": "bn/blog/industrial-building-mep-switchgear-fire-hvac-bangladesh-2027.html",
     "products/solar-road-lamp-20w.html": "bn/products/solar-road-lamp-20w.html",
     "products/solar-street-lamp-50w.html": "bn/products/solar-street-lamp-50w.html",
     "products/home-solar-kit-5kw.html": "bn/products/home-solar-kit-5kw.html",
