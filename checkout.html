@@ -100,6 +100,15 @@
               <strong>Phase 1 Payment Instructions:</strong><br />
               After submitting, your Order ID is generated and sent to <strong>solarwellbd@gmail.com</strong> + WhatsApp <strong>+880 1352-424213</strong> for instant verification &amp; dispatch.
             </div>
+            <div id="bank-transfer-box" style="margin-top:14px; padding:14px; background:#f8fafc; border:1px solid #d6d6dc; border-radius:12px; font-size:13px; line-height:1.65;">
+              <strong>Official Bangladesh Bank Transfer (BEFTN / NPSB):</strong><br />
+              Account Name: <strong>Wellco BD Electromechanical Co. Ltd.</strong><br />
+              Bank: <strong>Commercial Bank of Ceylon PLC</strong><br />
+              Branch: Gulshan Branch, 49 Gulshan Avenue, Gulshan-1, Dhaka-1212<br />
+              Account No.: <code>1000024225</code><br />
+              Routing No.: <code>080261722</code> (Gulshan Branch, 9-digit)<br />
+              SWIFT Code: <code>CCEYBDDH</code>
+            </div>
           </div>
         </div>
       </div>
@@ -149,6 +158,17 @@
 
       document.addEventListener('DOMContentLoaded', () => {
         renderSummary();
+        const pmSel = document.getElementById('payment-method-select');
+        const bankBox = document.getElementById('bank-transfer-box');
+        if (pmSel && bankBox) {
+          const syncBankBox = () => {
+            const isBank = pmSel.value === 'bank_transfer';
+            bankBox.style.borderColor = isBank ? '#039600' : '#d6d6dc';
+            bankBox.style.background = isBank ? '#f0fdf4' : '#f8fafc';
+          };
+          pmSel.addEventListener('change', syncBankBox);
+          syncBankBox();
+        }
         if (typeof window.wellcoTrack === 'function' && window.WellcoCart && window.WellcoCart.count() > 0) {
           window.wellcoTrack('begin_checkout', { currency: 'BDT', value: window.WellcoCart.subtotalBDT(), num_items: window.WellcoCart.count() });
         }

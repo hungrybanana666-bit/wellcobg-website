@@ -95,6 +95,15 @@
               <span>মোট (টাকা)</span>
               <span id="checkout-total">৳ 0</span>
             </div>
+            <div id="bank-transfer-box" style="margin-top:14px; padding:14px; background:#f8fafc; border:1px solid #d6d6dc; border-radius:12px; font-size:13px; line-height:1.65;">
+              <strong>অফিশিয়াল ব্যাংক ট্রান্সফার (BEFTN / NPSB):</strong><br />
+              অ্যাকাউন্টের নাম: <strong>Wellco BD Electromechanical Co. Ltd.</strong><br />
+              ব্যাংক: <strong>Commercial Bank of Ceylon PLC</strong><br />
+              শাখা: Gulshan Branch, 49 Gulshan Avenue, Gulshan-1, Dhaka-1212<br />
+              অ্যাকাউন্ট নম্বর: <code>1000024225</code><br />
+              রাউটিং নম্বর: <code>080261722</code> (Gulshan Branch, ৯-অঙ্ক)<br />
+              SWIFT কোড: <code>CCEYBDDH</code>
+            </div>
           </div>
         </div>
       </div>
@@ -120,7 +129,20 @@
         const sub = window.WellcoCart.subtotalBDT();
         document.getElementById('checkout-total').textContent = sub > 0 ? ('৳ ' + sub.toLocaleString('en-BD')) : 'হোয়াটসঅ্যাপে নিশ্চিত করুন';
       }
-      document.addEventListener('DOMContentLoaded', renderSummary);
+      document.addEventListener('DOMContentLoaded', () => {
+        renderSummary();
+        const pmSel = document.getElementById('payment-method-select');
+        const bankBox = document.getElementById('bank-transfer-box');
+        if (pmSel && bankBox) {
+          const syncBankBox = () => {
+            const isBank = pmSel.value === 'bank_transfer';
+            bankBox.style.borderColor = isBank ? '#039600' : '#d6d6dc';
+            bankBox.style.background = isBank ? '#f0fdf4' : '#f8fafc';
+          };
+          pmSel.addEventListener('change', syncBankBox);
+          syncBankBox();
+        }
+      });
       document.getElementById('wellco-checkout-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const items = window.WellcoCart.getItems();
