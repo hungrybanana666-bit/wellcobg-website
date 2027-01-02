@@ -1,16 +1,36 @@
-// Wellco BD — Unified Analytics, Pixel & UTM Attribution Engine
-// Wave 1: GA4 live (G-017CZB4P4Q), idle/interaction-loaded for 90+ PageSpeed
-// Wave 2: Paste metaPixelId & tiktokPixelId below
+// Wellco BD — Unified Analytics, Pixel, Privacy Opt-Out & UTM Attribution Engine
+// Respects user privacy opt-out (localStorage wellco_tracking_optout) and never fires unverified Purchase events.
 (function () {
   window.WELLCO_TRACKING = {
     ga4Id: 'G-017CZB4P4Q',
-    metaPixelId: '1494747855446376',  // Live 2027-01-01: Solar Well Bangladesh — wellcobd.com (act=1733871491806654)
-    tiktokPixelId: '',    // Wave 2: paste TikTok Pixel ID if created
+    metaPixelId: '1494747855446376',
+    tiktokPixelId: '',
     whatsappNumber: '8801352424213',
     inquiryEmail: 'solarwellbd@gmail.com',
   };
 
   const CFG = window.WELLCO_TRACKING;
+  const OPTOUT_KEY = 'wellco_tracking_optout';
+
+  function isOptedOut() {
+    try {
+      if (localStorage.getItem(OPTOUT_KEY) === '1') return true;
+    } catch (e) {}
+    return false;
+  }
+
+  window.wellcoIsTrackingOptedOut = isOptedOut;
+  window.wellcoSetTrackingOptOut = function (optOut) {
+    try {
+      if (optOut) localStorage.setItem(OPTOUT_KEY, '1');
+      else localStorage.removeItem(OPTOUT_KEY);
+    } catch (e) {}
+    if (CFG.ga4Id) window['ga-disable-' + CFG.ga4Id] = !!optOut;
+  };
+
+  if (isOptedOut() && CFG.ga4Id) {
+    window['ga-disable-' + CFG.ga4Id] = true;
+  }
 
   // 1. Capture & persist UTM parameters across pages in sessionStorage
   const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
@@ -38,9 +58,9 @@
     return `[Ref: ${stored.utm_source || 'web'}/${stored.utm_medium || 'organic'}${stored.utm_campaign ? '/' + stored.utm_campaign : ''}]`;
   };
 
-  // 2. Queue GA4 dataLayer immediately, inject gtag.js on first interaction or idle
+  // 2. Queue GA4 dataLayer immediately, inject gtag.js on first interaction or idle (unless opted out)
   let gaInjected = false;
-  if (CFG.ga4Id) {
+  if (CFG.ga4Id && !isOptedOut()) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
@@ -48,7 +68,7 @@
   }
 
   function injectAnalyticsScripts() {
-    if (gaInjected) return;
+    if (gaInjected || isOptedOut()) return;
     gaInjected = true;
 
     if (CFG.ga4Id) {
@@ -103,14 +123,15 @@
     }, 5500);
   }, { once: true });
 
-  // 3. Unified Conversion Event Dispatcher
+  // 3. Unified Honest Conversion Event Dispatcher
   window.wellcoTrack = function (eventName, extra) {
+    if (isOptedOut()) return;
     injectAnalyticsScripts();
     const payload = Object.assign({ page_path: window.location.pathname }, stored, extra || {});
 
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, payload);
-      if (eventName === 'whatsapp_click' || eventName === 'quote_form_submit') {
+      if (eventName === 'whatsapp_click' || eventName === 'rfq_delivered') {
         window.gtag('event', 'generate_lead', Object.assign({ lead_method: eventName }, payload));
       }
     }
@@ -118,8 +139,7 @@
     if (typeof window.fbq === 'function') {
       if (eventName === 'whatsapp_click') {
         window.fbq('track', 'Contact', payload);
-        window.fbq('track', 'Lead', payload);
-      } else if (eventName === 'quote_form_submit') {
+      } else if (eventName === 'rfq_delivered' || eventName === 'order_inquiry_prepared') {
         window.fbq('track', 'Lead', payload);
       } else if (eventName === 'roi_calculator_complete' || eventName === 'file_download' || eventName === 'view_item') {
         window.fbq('track', 'ViewContent', payload);
@@ -127,14 +147,14 @@
         window.fbq('track', 'AddToCart', payload);
       } else if (eventName === 'begin_checkout') {
         window.fbq('track', 'InitiateCheckout', payload);
-      } else if (eventName === 'purchase') {
+      } else if (eventName === 'purchase' && payload.verified_backend === true) {
         window.fbq('track', 'Purchase', payload);
       }
     }
 
     if (window.ttq && typeof window.ttq.track === 'function') {
       if (eventName === 'whatsapp_click') window.ttq.track('Contact', payload);
-      else if (eventName === 'quote_form_submit') window.ttq.track('SubmitForm', payload);
+      else if (eventName === 'rfq_delivered' || eventName === 'order_inquiry_prepared') window.ttq.track('SubmitForm', payload);
       else if (eventName === 'roi_calculator_complete') window.ttq.track('ViewContent', payload);
     }
   };
@@ -148,13 +168,13 @@
     if (href.includes('wa.me/')) {
       const tag = window.wellcoGetUtmTag();
       if (tag && !href.includes(encodeURIComponent(tag)) && !href.includes('Ref%3A')) {
-        const sep = href.includes('?') ? (href.includes('text=') ? '%0A' : '&text=') : '?text=';
+        const sep = href.includes('text=') ? '%20' : (href.includes('?') ? '&text=' : '?text=');
         a.setAttribute('href', href + sep + encodeURIComponent(tag));
       }
       window.wellcoTrack('whatsapp_click', {
-        cta_label: (a.textContent || '').trim().slice(0, 60),
+        link_text: (a.textContent || '').trim().slice(0, 60),
       });
-    } else if (/\.pdf(\?|$)/i.test(href)) {
+    } else if (href.toLowerCase().endsWith('.pdf')) {
       window.wellcoTrack('file_download', {
         file_name: href.split('/').pop(),
       });

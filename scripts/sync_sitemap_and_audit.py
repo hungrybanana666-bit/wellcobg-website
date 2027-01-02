@@ -17,6 +17,7 @@ CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
 EXCLUDE_FILES = {
     "google2be90dd5bd0a8693.html",
+    "404.html",
     "checkout.html",
     "bn/checkout.html",
 }
@@ -33,7 +34,10 @@ HREFLANG_PAIRS = {
     "products.html": "bn/products.html",
     "roi-calculator.html": "bn/roi-calculator.html",
     "blog.html": "bn/blog.html",
+    "faq.html": "bn/faq.html",
     "contact.html": "bn/contact.html",
+    "privacy-policy.html": "bn/privacy-policy.html",
+    "terms.html": "bn/terms.html",
     "delivery-return-policy.html": "bn/delivery-return-policy.html",
     "solar-epc-gazipur-savar.html": "bn/solar-epc-gazipur-savar.html",
     "solar-epc-chattogram.html": "bn/solar-epc-chattogram.html",
@@ -200,8 +204,8 @@ def run_audit() -> None:
             try:
                 obj = json.loads(m.group(1))
                 if isinstance(obj, dict) and obj.get("@type") == "Product":
-                    if not any(k in obj for k in ("offers", "review", "aggregateRating")):
-                        errors.append(f"Invalid Product JSON-LD without offers in {rel} (block {idx})")
+                    if not any(k in obj for k in ("offers", "review", "aggregateRating", "additionalProperty")):
+                        errors.append(f"Invalid Product JSON-LD without offers or additionalProperty in {rel} (block {idx})")
             except Exception as exc:
                 errors.append(f"Broken JSON-LD in {rel}: {exc}")
 

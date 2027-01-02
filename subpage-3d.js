@@ -1,17 +1,18 @@
 // Wellco BD — Lightweight Progressive Looping 3D Aerial Canvas Banner for Subpages & Blog
-// Instant poster LCP first; streams 35 frames (Desktop) or 20 frames (Mobile) after idle/interaction.
+// Static WebP poster on mobile & Save-Data connections; streams 35 frames on desktop after idle/interaction.
 (function () {
   const canvas = document.querySelector('.sub-hero-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d', { alpha: false });
   const base = canvas.dataset.framesBase || 'assets/frames/';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
   const isMobile = window.innerWidth < 768;
 
   canvas.width = 1280;
   canvas.height = 720;
 
-  if (reducedMotion) return;
+  if (reducedMotion || saveData || isMobile) return;
 
   let started = false;
   let revealed = false;
@@ -20,7 +21,7 @@
     if (started) return;
     started = true;
 
-    const step = isMobile ? 7 : 4; // 20 frames Mobile, 35 frames Desktop
+    const step = 4; // 35 frames Desktop
     const indices = [];
     for (let i = 1; i <= 140; i += step) indices.push(i);
 

@@ -3,40 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Checkout &amp; Order Confirmation — Wellco BD (wellcobd.com)</title>
-  <meta name="description" content="Complete your solar equipment order or booking deposit with Wellco BD Electromechanical Co. Ltd. in Bangladesh via bKash, Nagad, Bank Transfer, COD, or SSLCommerz." />
+  <title>Quote &amp; Order Confirmation Request — Wellco BD</title>
+  <meta name="description" content="Prepare your solar equipment quote or booking request with Wellco BD Electromechanical Co. Ltd. in Bangladesh for confirmed BDT pricing and Proforma Invoice." />
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://wellcobd.com/checkout.html" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="stylesheet" href="styles.css?v=20270102i" />
-  <script defer src="tracking.js?v=20270102c"></script>
-  <script defer src="cart.js?v=20270102a"></script>
+  <script defer src="tracking.js?v=20270102j"></script>
+  <script defer src="cart.js?v=20270102j"></script>
 </head>
 <body>
   <header class="virya-header" id="virya-header">
-    <a href="index.html" class="v-brand">
+    <a href="/" class="v-brand">
       <img src="assets/logos/wellco_logo.png" alt="Wellco BD" width="128" height="128" decoding="async" />
       <div><strong>WELLCO BD</strong></div>
     </a>
     <nav class="v-nav">
+      <a href="industrial-solar-epc.html">Solutions</a>
       <a href="products.html">Products</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="credentials.html">Credentials</a>
       <a href="roi-calculator.html">ROI Calculator</a>
-      <a href="delivery-return-policy.html">Delivery &amp; Refund</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="v-header-right">
-      <a href="bn/checkout.html" class="v-lang">বাংলা</a>
+      <a href="/bn/checkout.html" hreflang="bn-BD" class="v-lang">বাংলা</a>
     </div>
   </header>
 
   <main>
     <section class="sub-hero" style="min-height: 220px;">
-      <img class="sub-hero-poster" src="assets/img/hero_poster.webp" alt="Wellco BD Checkout" width="1280" height="720" fetchpriority="high" decoding="sync" />
+      <img class="sub-hero-poster" src="assets/img/hero_poster.webp" alt="Wellco BD Quote &amp; Order Request" width="1280" height="720" fetchpriority="high" decoding="sync" />
       <div class="sub-hero-scrim" aria-hidden="true"></div>
       <div class="inner">
-        <div class="v-breadcrumb"><a href="index.html">Home</a> / <a href="products.html">Products</a> / Checkout</div>
-        <h1>Order &amp; Booking <span class="soft">Checkout (BDT)</span></h1>
-        <p class="sub-lead">Secure Bangladesh order confirmation · Direct WhatsApp support +880 1352-424213 · 7–10 working day refund policy.</p>
+        <div class="v-breadcrumb"><a href="/">Home</a> / <a href="products.html">Products</a> / Quote Request</div>
+        <h1>Quote &amp; Order <span class="soft">Request (BDT)</span></h1>
+        <p class="sub-lead">No online charge is taken here. Submit your selected items to receive a confirmed BDT Proforma Invoice and dispatch schedule via Dhaka desk &amp; WhatsApp (+880 1352-424213).</p>
       </div>
     </section>
 
@@ -45,14 +48,14 @@
         <div class="v-funnel-grid">
           <div class="v-quote-card">
             <h3>1. Delivery &amp; Contact Details</h3>
-            <form id="wellco-checkout-form" toolname="submit_wellco_order" tooldescription="Submit a solar equipment order or booking inquiry to Wellco BD in Bangladesh with delivery address and preferred payment method.">
+            <form id="wellco-checkout-form" toolname="submit_wellco_quote_request" tooldescription="Submit a solar equipment quote or booking inquiry to Wellco BD in Bangladesh with delivery address and preferred payment method.">
               <div class="qf-grid">
-                <div class="qf-field"><label>Full Name *</label><input type="text" name="name" required placeholder="e.g. Mr. Tariq Rahman" toolparamdescription="Full name of the customer placing the order" /></div>
-                <div class="qf-field"><label>BD Phone / WhatsApp *</label><input type="tel" name="phone" required placeholder="+880 1XXX-XXXXXX" toolparamdescription="Bangladesh phone or WhatsApp number for order confirmation" /></div>
-                <div class="qf-field"><label>Email (Optional)</label><input type="email" name="email" placeholder="you@company.com" toolparamdescription="Optional email address for invoice and order receipt" /></div>
+                <div class="qf-field"><label>Full Name *</label><input type="text" name="name" required placeholder="e.g. Mr. Tariq Rahman" /></div>
+                <div class="qf-field"><label>BD Phone / WhatsApp *</label><input type="tel" name="phone" required placeholder="+880 1XXX-XXXXXX" /></div>
+                <div class="qf-field"><label>Email (Optional)</label><input type="email" name="email" placeholder="you@company.com" /></div>
                 <div class="qf-field">
                   <label>District / City *</label>
-                  <select name="district" required toolparamdescription="Delivery district or city in Bangladesh">
+                  <select name="district" required>
                     <option value="Dhaka">Dhaka Metro</option>
                     <option value="Chattogram">Chattogram</option>
                     <option value="Gazipur">Gazipur / Savar / Ashulia</option>
@@ -60,54 +63,53 @@
                     <option value="Other Bangladesh District">Other District (64 Districts)</option>
                   </select>
                 </div>
-                <div class="qf-field full"><label>Full Delivery / Site Address *</label><textarea name="address" rows="2" required placeholder="House, Road, Area, Thana, District" toolparamdescription="Full delivery or project site address in Bangladesh"></textarea></div>
+                <div class="qf-field full"><label>Full Delivery / Site Address *</label><textarea name="address" rows="2" required placeholder="House, Road, Area, Thana, District"></textarea></div>
               </div>
 
-              <h3 style="margin-top:24px;">2. Payment Method (Bangladesh)</h3>
+              <h3 style="margin-top:24px;">2. Preferred Settlement Method (After Quote Confirmation)</h3>
               <div class="qf-grid">
                 <div class="qf-field full">
-                  <label>Select Payment Option *</label>
-                  <select name="payment_method" id="payment-method-select" required toolparamdescription="Preferred Bangladesh payment method: bKash/Nagad, BEFTN/NPSB bank transfer, or cash on delivery">
-                    <option value="bkash_nagad">bKash / Nagad (Instant TrxID Verification — $0 Extra Fee)</option>
-                    <option value="bank_transfer">Bangladesh Bank Transfer (BEFTN / NPSB)</option>
+                  <label>Preferred Payment Method *</label>
+                  <select name="payment_method" id="payment-method-select" required>
+                    <option value="bank_transfer">Bangladesh Corporate Bank Transfer (BEFTN / NPSB — Commercial Bank of Ceylon)</option>
+                    <option value="bkash_nagad">bKash / Nagad (Confirmed after formal quotation)</option>
                     <option value="cod">Cash on Delivery (Dhaka / Chattogram — Lamps &amp; Components)</option>
-                    <option value="sslcommerz" id="opt-sslcommerz" disabled>Online Cards / MFS / 30+ Bank EMI (SSLCommerz — Activating Soon)</option>
+                    <option value="lc_industrial">Bank Letter of Credit (Master L/C — Bulk / Industrial Orders)</option>
                   </select>
                 </div>
-                <div class="qf-field" id="trx-wrap"><label>bKash / Nagad Sender Number</label><input type="tel" name="payer_phone" placeholder="01XXXXXXXXX" /></div>
-                <div class="qf-field" id="trx-id-wrap"><label>Transaction ID (TrxID) or Reference</label><input type="text" name="trx_id" placeholder="e.g. 9G8H7J6K5L (if paid)" /></div>
+                <div class="qf-field full"><label>Project / Delivery Notes (Optional)</label><input type="text" name="notes" placeholder="e.g. Need pole installation, 3-phase roof survey, or bulk SKD pricing" /></div>
               </div>
 
               <p style="font-size:13px; color:#4b5563; margin-top:14px;">
-                By placing an order, you agree to Wellco BD's <a href="terms.html">Terms</a> and <a href="delivery-return-policy.html">Delivery, Return &amp; Refund Policy</a>.
+                Submitting this request prepares an inquiry — no payment is charged until you approve our formal BDT quotation. See our <a href="terms.html">Terms</a> and <a href="delivery-return-policy.html">Delivery, Return &amp; Refund Policy</a>.
               </p>
               <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
-                <button type="submit" class="v-btn v-btn-orange" id="checkout-submit-btn">Confirm Order &amp; Open WhatsApp Receipt</button>
+                <button type="submit" class="v-btn v-btn-orange" id="checkout-submit-btn">Request Order Confirmation</button>
               </div>
               <div class="qf-status" id="checkout-status" style="margin-top:12px;"></div>
             </form>
           </div>
 
           <div class="v-quote-card">
-            <h3>Order Summary</h3>
+            <h3>Selected Items for Quotation</h3>
             <div id="checkout-cart-items"></div>
             <hr style="margin:16px 0; border:0; border-top:1px solid #e5e7eb;" />
-            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:18px;">
-              <span>Total (BDT)</span>
-              <span id="checkout-total">৳ 0</span>
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:17px;">
+              <span>Estimated Total</span>
+              <span id="checkout-total">Confirmed on Formal Quotation</span>
             </div>
-            <div id="payment-instructions" style="margin-top:16px; padding:12px; background:#f8fafc; border-radius:10px; font-size:13px; line-height:1.6;">
-              <strong>Phase 1 Payment Instructions:</strong><br />
-              After submitting, your Order ID is generated and sent to <strong>solarwellbd@gmail.com</strong> + WhatsApp <strong>+880 1352-424213</strong> for instant verification &amp; dispatch.
+            <div style="margin-top:16px; padding:12px; background:#f8fafc; border-radius:10px; font-size:13px; line-height:1.6;">
+              <strong>How Confirmation Works:</strong><br />
+              1. Your Inquiry ID is generated and emailed to <strong>solarwellbd@gmail.com</strong>.<br />
+              2. Continue on WhatsApp <strong>+880 1352-424213</strong> to receive your confirmed BDT Proforma Invoice.<br />
+              3. Payment is only made after you review and approve the formal quote.
             </div>
             <div id="bank-transfer-box" style="margin-top:14px; padding:14px; background:#f8fafc; border:1px solid #d6d6dc; border-radius:12px; font-size:13px; line-height:1.65;">
-              <strong>Official Bangladesh Bank Transfer (BEFTN / NPSB):</strong><br />
+              <strong>Official Bangladesh Corporate Bank Account (BEFTN / NPSB):</strong><br />
               Account Name: <strong>Wellco BD Electromechanical Co. Ltd.</strong><br />
               Bank: <strong>Commercial Bank of Ceylon PLC</strong><br />
               Branch: Gulshan Branch, 49 Gulshan Avenue, Gulshan-1, Dhaka-1212<br />
-              Account No.: <code>1000024225</code><br />
-              Routing No.: <code>080261722</code> (Gulshan Branch, 9-digit)<br />
-              SWIFT Code: <code>CCEYBDDH</code>
+              Account No.: <code>1000024225</code> · Routing: <code>080261722</code> · SWIFT: <code>CCEYBDDH</code>
             </div>
           </div>
         </div>
@@ -116,130 +118,11 @@
   </main>
 
   <footer class="virya-footer">
-    <div style="max-width:1280px;margin:0 auto 14px;display:flex;justify-content:center;">
-        <div class="v-social-row" aria-label="Wellco BD Social Media">
-          <a class="v-social-btn" href="https://www.facebook.com/profile.php?id=61597932463797" target="_blank" rel="noopener" aria-label="Facebook — Solar Well">
-            <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-          </a>
-          <a class="v-social-btn" href="https://www.instagram.com/solarwellbd/" target="_blank" rel="noopener" aria-label="Instagram — Solar Well">
-            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.418.61.236 1.045.52 1.503.978.458.458.742.893.978 1.503.178.46.364 1.26.418 2.43.058 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.418 2.43a4.06 4.06 0 0 1-.978 1.503 4.06 4.06 0 0 1-1.503.978c-.46.178-1.26.364-2.43.418-1.266.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.418a4.06 4.06 0 0 1-1.503-.978 4.06 4.06 0 0 1-.978-1.503c-.178-.46-.364-1.26-.418-2.43C2.212 15.584 2.2 15.2 2.2 12s.012-3.584.07-4.85c.054-1.17.24-1.97.418-2.43a4.06 4.06 0 0 1 .978-1.503 4.06 4.06 0 0 1 1.503-.978c.46-.178 1.26-.364 2.43-.418C8.416 2.212 8.8 2.2 12 2.2zm0 3.638a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
-          </a>
-          <a class="v-social-btn" href="https://www.youtube.com/channel/UCi44YO7HN-TLy3rCurGN7Uw" target="_blank" rel="noopener" aria-label="YouTube — Solar Well Bangladesh">
-            <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-          </a>
-          <a class="v-social-btn" href="https://x.com/solarwellbd" target="_blank" rel="noopener" aria-label="X (Twitter) — @solarwellbd">
-            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <a class="v-social-btn" href="https://www.linkedin.com/in/solar-well-3b52a645a/" target="_blank" rel="noopener" aria-label="LinkedIn — Solar Well">
-            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-          </a>
-        </div>
-    </div>
     <div class="vf-bottom">
-      <span>© 2027 Wellco BD Electromechanical Co. Ltd. (RJSC C-211045/2026)</span>
+      <span>© 2027 Wellco BD Electromechanical Co. Ltd. (RJSC C-211045/2026 · BCCCI G1317)</span>
       <span><a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="delivery-return-policy.html">Delivery &amp; Refund</a></span>
     </div>
   </footer>
-
-  <script>
-    (async function () {
-      let storeCfg = {};
-      try {
-        const res = await fetch('data/products.json?v=20270102a');
-        const data = await res.json();
-        storeCfg = data.store || {};
-        if (storeCfg.payment_config && storeCfg.payment_config.sslcommerz_enabled) {
-          const opt = document.getElementById('opt-sslcommerz');
-          if (opt) { opt.disabled = false; opt.textContent = 'Online Cards / bKash / Nagad / 30+ Bank EMI (SSLCommerz)'; }
-        }
-      } catch (e) {}
-
-      function renderSummary() {
-        const box = document.getElementById('checkout-cart-items');
-        const items = window.WellcoCart ? window.WellcoCart.getItems() : [];
-        if (!items.length) {
-          box.innerHTML = '<p>Your cart is empty. <a href="products.html">Browse Solar Products &rarr;</a></p>';
-          document.getElementById('checkout-total').textContent = '৳ 0';
-          return;
-        }
-        box.innerHTML = items.map((x) => `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f1f5f9;">
-            <div>
-              <strong>${x.name}</strong><br />
-              <small style="color:#64748b;">SKU: ${x.id} · Qty: ${x.qty} (${x.mode === 'booking_deposit' ? 'Booking Deposit' : 'Direct Buy'})</small>
-            </div>
-            <div style="font-weight:600;">${x.unit_bdt ? '৳ ' + (x.unit_bdt * x.qty).toLocaleString('en-BD') : 'Quote'}</div>
-          </div>
-        `).join('');
-        const sub = window.WellcoCart.subtotalBDT();
-        document.getElementById('checkout-total').textContent = sub > 0 ? ('৳ ' + sub.toLocaleString('en-BD')) : 'Confirm via WhatsApp';
-      }
-
-      document.addEventListener('DOMContentLoaded', () => {
-        renderSummary();
-        const pmSel = document.getElementById('payment-method-select');
-        const bankBox = document.getElementById('bank-transfer-box');
-        if (pmSel && bankBox) {
-          const syncBankBox = () => {
-            const isBank = pmSel.value === 'bank_transfer';
-            bankBox.style.borderColor = isBank ? '#039600' : '#d6d6dc';
-            bankBox.style.background = isBank ? '#f0fdf4' : '#f8fafc';
-          };
-          pmSel.addEventListener('change', syncBankBox);
-          syncBankBox();
-        }
-        if (typeof window.wellcoTrack === 'function' && window.WellcoCart && window.WellcoCart.count() > 0) {
-          window.wellcoTrack('begin_checkout', { currency: 'BDT', value: window.WellcoCart.subtotalBDT(), num_items: window.WellcoCart.count() });
-        }
-      });
-      window.addEventListener('wellco:cart-updated', renderSummary);
-
-      document.getElementById('wellco-checkout-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const items = window.WellcoCart.getItems();
-        const statusEl = document.getElementById('checkout-status');
-        if (!items.length) { statusEl.textContent = 'Please add at least one product first.'; return; }
-
-        const fd = new FormData(e.target);
-        const payload = {
-          customer_name: fd.get('name'),
-          customer_phone: fd.get('phone'),
-          customer_email: fd.get('email') || '',
-          district: fd.get('district'),
-          address: fd.get('address'),
-          payment_method: fd.get('payment_method'),
-          payer_phone: fd.get('payer_phone') || '',
-          trx_id: fd.get('trx_id') || '',
-          items: items.map((x) => ({ id: x.id, qty: x.qty, mode: x.mode })),
-        };
-
-        const apiBase = (storeCfg.checkout_api_base || '').replace(/\/$/, '');
-        let orderId = 'WBD-' + Date.now().toString().slice(-6);
-
-        if (apiBase) {
-          try {
-            const endpoint = payload.payment_method === 'sslcommerz' ? '/api/checkout/sslcommerz/init' : '/api/orders/manual';
-            const resp = await fetch(apiBase + endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-            const json = await resp.json();
-            if (json.gateway_url) { window.location.href = json.gateway_url; return; }
-            if (json.order_id) orderId = json.order_id;
-          } catch (err) {}
-        }
-
-        const total = window.WellcoCart.subtotalBDT();
-        if (typeof window.wellcoTrack === 'function') {
-          window.wellcoTrack('purchase', { transaction_id: orderId, currency: 'BDT', value: total, num_items: window.WellcoCart.count() });
-        }
-
-        const lines = items.map((x) => `- ${x.name} (${x.id}) x${x.qty}`).join('\n');
-        const msg = `Hello Wellco BD, new online order ${orderId}:\n${lines}\nTotal: ${total > 0 ? 'BDT ' + total : 'Confirm Price'}\nPayment: ${payload.payment_method}${payload.trx_id ? ' (TrxID: ' + payload.trx_id + ')' : ''}\nName: ${payload.customer_name}\nPhone: ${payload.customer_phone}\nAddress: ${payload.address}, ${payload.district}`;
-        const waUrl = 'https://wa.me/8801352424213?text=' + encodeURIComponent(msg);
-        statusEl.innerHTML = `<strong>Order ${orderId} confirmed!</strong> Opening WhatsApp receipt... <a href="${waUrl}" target="_blank" rel="noopener">Click here if not opened</a>`;
-        window.WellcoCart.clear();
-        window.open(waUrl, '_blank', 'noopener');
-      });
-    })();
-  </script>
   <script defer src="app.js?v=20270102h"></script>
 </body>
 </html>

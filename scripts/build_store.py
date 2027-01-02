@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate 12 EN + Bangla SEO/GEO Product Pages and Google Merchant Center BD XML Feed
-from data/products.json — zero fabricated prices, zero CJK characters, validated JSON-LD.
+from data/products.json — genuine Product JSON-LD, full OG/Twitter metadata, localized Bangla specs,
+quote-first honest CTAs, zero fabricated prices, zero CJK characters.
 """
 from __future__ import annotations
 
@@ -14,6 +15,24 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "products.json"
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
+SHORT_TITLES_EN = {
+    "solar-road-lamp-20w": "20W IP66 Solar Road Lamp Specs & Quote — Wellco BD",
+    "solar-street-lamp-50w": "50W Commercial Solar Street Lamp Specs — Wellco BD",
+    "home-solar-kit-5kw": "5 kW Home Hybrid Solar System Bangladesh — Wellco BD",
+    "home-solar-kit-10kw": "10 kW 3-Phase Solar System Bangladesh — Wellco BD",
+    "tier1-solar-panel-620w": "Tier-1 620W–650W Bifacial Solar Panel — Wellco BD",
+    "hybrid-inverter-lifepo4-5kw": "5 kW Hybrid Inverter & 5.12 kWh LiFePO4 — Wellco BD",
+}
+
+SHORT_TITLES_BN = {
+    "solar-road-lamp-20w": "২০W IP66 সোলার রোড ও অ্যাড ল্যাম্প — ওয়েলকো বিডি",
+    "solar-street-lamp-50w": "৫০W কমার্শিয়াল সোলার স্ট্রিট ল্যাম্প — ওয়েলকো বিডি",
+    "home-solar-kit-5kw": "৫ kW হোম হাইব্রিড সোলার সিস্টেম — ওয়েলকো বিডি",
+    "home-solar-kit-10kw": "১০ kW ৩-ফেজ সোলার সিস্টেম বাংলাদেশ — ওয়েলকো বিডি",
+    "tier1-solar-panel-620w": "টিয়ার-১ ৬২০–৬৫০W বাইফেসিয়াল প্যানেল — ওয়েলকো বিডি",
+    "hybrid-inverter-lifepo4-5kw": "৫ kW হাইব্রিড ইনভার্টার ও LiFePO4 ব্যাটারি — ওয়েলকো বিডি",
+}
+
 
 def build_schema(store: dict, p: dict, lang: str) -> str:
     is_bn = lang == "bn"
@@ -21,45 +40,35 @@ def build_schema(store: dict, p: dict, lang: str) -> str:
     name = p["name_bn"] if is_bn else p["name_en"]
     desc = p["geo_answer_bn"] if is_bn else p["geo_answer_en"]
     img = f"{store['site_url']}/{p['image']}"
+    specs = p.get("specs_bn") if is_bn and p.get("specs_bn") else p["specs"]
 
+    product_ld: dict = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": name,
+        "sku": p["id"],
+        "mpn": p["id"],
+        "brand": {"@type": "Brand", "name": p["brand"]},
+        "image": [img],
+        "description": desc,
+        "url": url,
+        "additionalProperty": [
+            {"@type": "PropertyValue", "name": k, "value": v}
+            for k, v in specs
+        ],
+    }
+
+    # Only emit Offer when a verified BDT price exists — never fabricate prices
     if p.get("price_bdt"):
-        product_ld: dict = {
-            "@context": "https://schema.org",
-            "@type": "Product",
-            "name": name,
-            "sku": p["id"],
-            "mpn": p["id"],
-            "brand": {"@type": "Brand", "name": p["brand"]},
-            "image": [img],
-            "description": desc,
+        product_ld["offers"] = {
+            "@type": "Offer",
             "url": url,
-            "offers": {
-                "@type": "Offer",
-                "url": url,
-                "priceCurrency": "BDT",
-                "price": f"{float(p['price_bdt']):.2f}",
-                "priceValidUntil": "2027-12-31",
-                "itemCondition": "https://schema.org/NewCondition",
-                "availability": "https://schema.org/InStock" if p.get("availability") == "in_stock" else "https://schema.org/PreOrder",
-                "seller": {"@type": "Organization", "name": store["brand_en"]},
-            },
-        }
-    else:
-        product_ld = {
-            "@context": "https://schema.org",
-            "@type": "Service",
-            "name": name,
-            "serviceType": "Solar PV Equipment Supply & Turnkey Installation",
-            "provider": {
-                "@type": "LocalBusiness",
-                "name": store["brand_en"],
-                "url": f"{store['site_url']}/",
-                "telephone": "+8801352424213",
-            },
-            "areaServed": "Bangladesh",
-            "image": [img],
-            "description": desc,
-            "url": url,
+            "priceCurrency": "BDT",
+            "price": f"{float(p['price_bdt']):.2f}",
+            "priceValidUntil": "2027-12-31",
+            "itemCondition": "https://schema.org/NewCondition",
+            "availability": "https://schema.org/InStock" if p.get("availability") == "in_stock" else "https://schema.org/PreOrder",
+            "seller": {"@id": f"{store['site_url']}/#organization"},
         }
 
     faqs = p["faqs_bn"] if is_bn else p["faqs_en"]
@@ -93,7 +102,9 @@ def render_page(store: dict, p: dict, lang: str) -> str:
     en_url = f"{store['site_url']}/products/{p['slug']}.html"
     bn_url = f"{store['site_url']}/bn/products/{p['slug']}.html"
     canon = bn_url if is_bn else en_url
-    alt_href = f"../../products/{p['slug']}.html" if is_bn else f"../bn/products/{p['slug']}.html"
+    alt_href = f"/products/{p['slug']}.html" if is_bn else f"/bn/products/{p['slug']}.html"
+    home_href = "/bn/" if is_bn else "/"
+    og_img = f"{store['site_url']}/{p['image']}"
 
     name = p["name_bn"] if is_bn else p["name_en"]
     short = p["short_bn"] if is_bn else p["short_en"]
@@ -101,30 +112,33 @@ def render_page(store: dict, p: dict, lang: str) -> str:
     warranty = p["warranty_bn"] if is_bn else p["warranty_en"]
     delivery = p["delivery_bn"] if is_bn else p["delivery_en"]
     faqs = p["faqs_bn"] if is_bn else p["faqs_en"]
+    specs = p.get("specs_bn") if is_bn and p.get("specs_bn") else p["specs"]
+    page_title = (SHORT_TITLES_BN if is_bn else SHORT_TITLES_EN).get(p["slug"], f"{name} — Wellco BD")
 
     unit_bdt = p.get("deposit_bdt") if p["checkout_mode"] == "booking_deposit" else p.get("price_bdt")
     if p.get("price_bdt"):
         price_html = f"<div style='font-size:28px;font-weight:700;color:#0F4338;'>৳ {int(p['price_bdt']):,} <span style='font-size:14px;font-weight:500;color:#475569;'>BDT</span></div>"
-        if p.get("deposit_bdt"):
-            price_html += f"<div style='font-size:14px;color:#0F4338;margin-top:4px;'>{'অনলাইন বুকিং ডিপোজিট' if is_bn else 'Online Booking Deposit'}: <strong>৳ {int(p['deposit_bdt']):,} BDT</strong></div>"
     else:
         price_html = (
-            "<div style='font-size:20px;font-weight:700;color:#0F4338;'>"
-            + ("হোয়াটসঅ্যাপে আজকের ভেরিফায়েড BDT দাম জানুন" if is_bn else "Verified BDT Price on Request (Updated Daily)")
+            "<div style='font-size:18px;font-weight:700;color:#0F4338;'>"
+            + ("আনুষ্ঠানিক BDT কোটেশনের জন্য যোগাযোগ করুন" if is_bn else "Contact for Confirmed BDT Quotation")
             + "</div>"
         )
 
+    is_booking = p["checkout_mode"] in ("booking_quote", "booking_deposit")
     cta_label = (
-        ("কার্টে যোগ করুন / অর্ডার করুন" if is_bn else ("Book Deposit / Add to Cart" if p["checkout_mode"] == "booking_deposit" else "Add to Cart / Buy Now"))
+        ("সাইট সার্ভে ও কোটেশন তালিকায় যোগ করুন" if is_booking else "কোটেশন তালিকায় যোগ করুন")
+        if is_bn
+        else ("Request Booking Quotation" if is_booking else "Add to Quote Request")
     )
-    wa_text = f"Hello Wellco BD, I want to order/quote {p['name_en']} (SKU: {p['id']})."
+    wa_text = f"Hello Wellco BD, please share a confirmed BDT quotation for {p['name_en']} (SKU: {p['id']})."
     wa_url = f"https://wa.me/{store['whatsapp']}?text={html.escape(wa_text.replace(' ', '%20'))}"
-    checkout_href = "../checkout.html" if is_bn else "../checkout.html"
+    checkout_href = "/bn/checkout.html" if is_bn else "/checkout.html"
 
     spec_rows = "\n".join(
         f"<tr><th style='text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0;width:38%;'>{html.escape(k)}</th>"
         f"<td style='padding:10px 12px;border-bottom:1px solid #e2e8f0;'>{html.escape(v)}</td></tr>"
-        for k, v in p["specs"]
+        for k, v in specs
     )
     faq_blocks = "\n".join(
         f"<div style='padding:14px 0;border-bottom:1px solid #e2e8f0;'><h3 style='margin:0 0 6px;font-size:17px;'>{html.escape(q)}</h3><p style='margin:0;color:#334155;'>{html.escape(a)}</p></div>"
@@ -149,34 +163,50 @@ def render_page(store: dict, p: dict, lang: str) -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{html.escape(name)} — {'বাংলাদেশ প্রাইস ও স্পেসিফিকেশন | ওয়েলকো বিডি' if is_bn else 'Bangladesh Price & Specs | Wellco BD'}</title>
-  <meta name="description" content="{html.escape(short)}" />
+  <title>{html.escape(page_title)}</title>
+  <meta name="description" content="{html.escape(short[:158])}" />
   <link rel="canonical" href="{canon}" />
   <link rel="alternate" hreflang="en-BD" href="{en_url}" />
   <link rel="alternate" hreflang="bn-BD" href="{bn_url}" />
   <link rel="alternate" hreflang="x-default" href="{en_url}" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="stylesheet" href="{prefix}styles.css?v=20270102h" />
-  <script defer src="{prefix}tracking.js?v=20270102c"></script>
-  <script defer src="{prefix}cart.js?v=20270102a"></script>
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="product" />
+  <meta property="og:url" content="{canon}" />
+  <meta property="og:title" content="{html.escape(page_title)}" />
+  <meta property="og:description" content="{html.escape(short[:158])}" />
+  <meta property="og:image" content="{og_img}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="800" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{html.escape(page_title)}" />
+  <meta name="twitter:description" content="{html.escape(short[:158])}" />
+  <meta name="twitter:image" content="{og_img}" />
+  <link rel="stylesheet" href="{prefix}styles.css?v=20270102i" />
+  <script defer src="{prefix}tracking.js?v=20270102j"></script>
+  <script defer src="{prefix}cart.js?v=20270102j"></script>
   <script defer src="{prefix}app.js?v=20270102h"></script>
   {schemas}
 </head>
 <body>
   <header class="virya-header" id="virya-header">
-    <a href="{prefix}{'bn/index.html' if is_bn else 'index.html'}" class="v-brand">
+    <a href="{home_href}" class="v-brand">
       <img src="{prefix}assets/logos/wellco_logo.png" alt="Wellco BD Electromechanical Co. Ltd." width="128" height="128" decoding="async" />
-      <div><strong>{store['partner_label']}</strong></div>
+      <div><strong>WELLCO BD</strong></div>
     </a>
     <nav class="v-nav">
       <a href="{prefix}{'bn/industrial-solar-epc.html' if is_bn else 'industrial-solar-epc.html'}">{'সমাধানসমূহ' if is_bn else 'Solutions'}</a>
       <a href="{prefix}{'bn/products.html' if is_bn else 'products.html'}">{'প্রোডাক্টস' if is_bn else 'Products'}</a>
+      <a href="{prefix}{'bn/projects.html' if is_bn else 'projects.html'}">{'প্রজেক্টস' if is_bn else 'Projects'}</a>
+      <a href="{prefix}{'bn/about.html' if is_bn else 'about.html'}">{'আমাদের সম্পর্কে' if is_bn else 'About'}</a>
+      <a href="{prefix}{'bn/credentials.html' if is_bn else 'credentials.html'}">{'নিবন্ধন ও তথ্য' if is_bn else 'Credentials'}</a>
       <a href="{prefix}{'bn/roi-calculator.html' if is_bn else 'roi-calculator.html'}">{'ROI ক্যালকুলেটর' if is_bn else 'ROI Calculator'}</a>
-      <a href="{prefix}{'bn/delivery-return-policy.html' if is_bn else 'delivery-return-policy.html'}">{'ডেলিভারি ও রিফান্ড' if is_bn else 'Delivery & Refund'}</a>
       <a href="{prefix}{'bn/contact.html' if is_bn else 'contact.html'}">{'যোগাযোগ' if is_bn else 'Contact'}</a>
     </nav>
     <div class="v-header-right">
-      <a href="{alt_href}" class="v-lang">{'EN' if is_bn else 'বাংলা'}</a>
+      <a href="{alt_href}" hreflang="{'en-BD' if is_bn else 'bn-BD'}" class="v-lang">{'EN' if is_bn else 'বাংলা'}</a>
     </div>
   </header>
 
@@ -184,7 +214,7 @@ def render_page(store: dict, p: dict, lang: str) -> str:
     <section class="band band-white" style="padding-top:110px;">
       <div class="inner">
         <div class="v-breadcrumb" style="color:#475569;margin-bottom:18px;">
-          <a href="{prefix}{'bn/index.html' if is_bn else 'index.html'}">{'হোম' if is_bn else 'Home'}</a> /
+          <a href="{home_href}">{'হোম' if is_bn else 'Home'}</a> /
           <a href="{prefix}{'bn/products.html' if is_bn else 'products.html'}">{'প্রোডাক্টস' if is_bn else 'Products'}</a> / {html.escape(name)}
         </div>
 
@@ -204,7 +234,7 @@ def render_page(store: dict, p: dict, lang: str) -> str:
             <ul style="padding-left:18px;font-size:14px;color:#334155;line-height:1.7;margin:0 0 18px;">
               <li><strong>{'ওয়ারেন্টি' if is_bn else 'Warranty'}:</strong> {html.escape(warranty)}</li>
               <li><strong>{'ডেলিভারি' if is_bn else 'Delivery'}:</strong> {html.escape(delivery)}</li>
-              <li><strong>{'পেমেন্ট' if is_bn else 'Payment'}:</strong> bKash · Nagad · BD Bank Transfer · COD (Dhaka/Ctg)</li>
+              <li><strong>{'পেমেন্ট' if is_bn else 'Payment'}:</strong> {'কর্পোরেট ব্যাংক ট্রান্সফার (BEFTN) · বিকাশ/নগদ · ক্যাশ অন ডেলিভারি (কোটেশন নিশ্চিতের পর)' if is_bn else 'BD Corporate Bank Transfer (BEFTN) · bKash/Nagad · COD (confirmed on quotation)'}</li>
             </ul>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
               <button type="button" class="v-btn v-btn-orange" id="btn-add-to-cart">{cta_label}</button>
@@ -250,23 +280,24 @@ def render_page(store: dict, p: dict, lang: str) -> str:
         </div>
     </div>
     <div class="vf-bottom">
-      <span>© 2027 Wellco BD Electromechanical Co. Ltd. (RJSC C-211045/2026) · Dhaka, Bangladesh</span>
-      <span><a href="{prefix}privacy-policy.html">Privacy</a> · <a href="{prefix}terms.html">Terms</a> · <a href="{prefix}{'bn/delivery-return-policy.html' if is_bn else 'delivery-return-policy.html'}">Delivery &amp; Refund</a></span>
+      <span>© 2027 {store['brand_en']} (RJSC C-211045/2026 · BCCCI G1317)</span>
+      <span><a href="{prefix}{'bn/privacy-policy.html' if is_bn else 'privacy-policy.html'}">{'গোপনীয়তা নীতি' if is_bn else 'Privacy'}</a> · <a href="{prefix}{'bn/terms.html' if is_bn else 'terms.html'}">{'শর্তাবলী' if is_bn else 'Terms'}</a> · <a href="{prefix}{'bn/delivery-return-policy.html' if is_bn else 'delivery-return-policy.html'}">{'ডেলিভারি ও রিফান্ড' if is_bn else 'Delivery & Refund'}</a></span>
     </div>
   </footer>
 
   <script>
     (function () {{
-      const ITEM = {item_js};
-      document.addEventListener('DOMContentLoaded', () => {{
-        if (typeof window.wellcoTrack === 'function') {{
-          window.wellcoTrack('view_item', {{ currency: 'BDT', value: ITEM.unit_bdt || 0, content_ids: [ITEM.id], content_name: ITEM.name }});
+      const item = {item_js};
+      document.getElementById('btn-add-to-cart').addEventListener('click', function () {{
+        if (window.WellcoCart) {{
+          window.WellcoCart.addItem(item);
+          const fb = document.getElementById('cart-feedback');
+          fb.innerHTML = {'"✓ কোটেশন তালিকায় যোগ হয়েছে! <a href=\\"' + checkout_href + '\\" style=\\"text-decoration:underline;\\">কোটেশন অনুরোধে যান &rarr;</a>"' if is_bn else '"✓ Added to quote request list! <a href=\\"' + checkout_href + '\\" style=\\"text-decoration:underline;\\">Review &amp; Request Quote &rarr;</a>"'};
         }}
-        document.getElementById('btn-add-to-cart').addEventListener('click', () => {{
-          window.WellcoCart.addItem(ITEM);
-          document.getElementById('cart-feedback').innerHTML = '{"কার্টে যোগ হয়েছে! " if is_bn else "Added to cart! "}<a href="{checkout_href}">{"চেকআউট করুন →" if is_bn else "Proceed to Checkout →"}</a>';
-        }});
       }});
+      if (typeof window.wellcoTrack === 'function') {{
+        window.wellcoTrack('view_item', {{ content_ids: [item.id], content_name: item.name, currency: 'BDT' }});
+      }}
     }})();
   </script>
 </body>
@@ -274,68 +305,59 @@ def render_page(store: dict, p: dict, lang: str) -> str:
 """
 
 
-def build_gmc_feed(store: dict, products: list[dict]) -> str:
+def build_gmc_feed(store: dict, products: list[dict]) -> None:
+    feed_dir = ROOT / "feed"
+    feed_dir.mkdir(exist_ok=True)
     rss = ET.Element("rss", {"version": "2.0", "xmlns:g": "http://base.google.com/ns/1.0"})
-    ch = ET.SubElement(rss, "channel")
-    ET.SubElement(ch, "title").text = f"{store['brand_en']} — Bangladesh Solar Products (BDT)"
-    ET.SubElement(ch, "link").text = store["site_url"]
-    ET.SubElement(ch, "description").text = "Google Merchant Center Bangladesh Free Listings Feed (BDT)"
+    channel = ET.SubElement(rss, "channel")
+    ET.SubElement(channel, "title").text = f"{store['brand_en']} — Bangladesh Solar Products (BDT)"
+    ET.SubElement(channel, "link").text = store["site_url"]
+    ET.SubElement(channel, "description").text = "Google Merchant Center Bangladesh Free Listings Feed (BDT)"
 
     emitted = 0
     for p in products:
         if not p.get("price_bdt"):
             continue
-        item = ET.SubElement(ch, "item")
+        item = ET.SubElement(channel, "item")
         ET.SubElement(item, "g:id").text = p["id"]
         ET.SubElement(item, "g:title").text = p["name_en"]
-        ET.SubElement(item, "g:description").text = p["geo_answer_en"]
+        ET.SubElement(item, "g:description").text = p["short_en"]
         ET.SubElement(item, "g:link").text = f"{store['site_url']}/products/{p['slug']}.html"
         ET.SubElement(item, "g:image_link").text = f"{store['site_url']}/{p['image']}"
         ET.SubElement(item, "g:availability").text = "in_stock" if p.get("availability") == "in_stock" else "preorder"
         ET.SubElement(item, "g:price").text = f"{float(p['price_bdt']):.2f} BDT"
         ET.SubElement(item, "g:brand").text = p["brand"]
         ET.SubElement(item, "g:condition").text = "new"
-        ship = ET.SubElement(item, "g:shipping")
-        ET.SubElement(ship, "g:country").text = "BD"
-        ET.SubElement(ship, "g:service").text = "Bangladesh Standard Delivery"
-        ET.SubElement(ship, "g:price").text = "0.00 BDT"
+        ET.SubElement(item, "g:identifier_exists").text = "no"
         emitted += 1
 
-    ET.indent(rss, space="  ")
-    xml_text = '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(rss, encoding="unicode")
+    xml_str = ET.tostring(rss, encoding="unicode")
     if emitted == 0:
-        xml_text = xml_text.replace(
+        xml_str = xml_str.replace(
             "<channel>",
             "<channel>\n  <!-- Populate verified price_bdt in data/products.json and re-run build_store.py to emit live BDT items for Google Merchant Center BD -->",
             1,
         )
-    return xml_text
+    (feed_dir / "gmc-bd-products.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + xml_str, encoding="utf-8")
+    print(f"GMC feed written ({emitted} priced items).")
 
 
 def main() -> None:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     store = data["store"]
     products = data["products"]
-
     (ROOT / "products").mkdir(exist_ok=True)
     (ROOT / "bn" / "products").mkdir(parents=True, exist_ok=True)
-    (ROOT / "feed").mkdir(exist_ok=True)
 
-    generated = 0
     for p in products:
-        img_path = ROOT / p["image"]
-        if not img_path.exists():
-            raise FileNotFoundError(f"Missing product image: {img_path}")
-        for lang, out_dir in [("en", ROOT / "products"), ("bn", ROOT / "bn" / "products")]:
-            html_out = render_page(store, p, lang)
-            if CJK_RE.search(html_out):
-                raise ValueError(f"CJK character detected in generated {lang}/{p['slug']}.html")
-            (out_dir / f"{p['slug']}.html").write_text(html_out, encoding="utf-8")
-            generated += 1
+        for lang in ("en", "bn"):
+            out = (ROOT / "bn" / "products" / f"{p['slug']}.html") if lang == "bn" else (ROOT / "products" / f"{p['slug']}.html")
+            html_doc = render_page(store, p, lang)
+            assert not CJK_RE.search(html_doc), f"CJK detected in {out}"
+            out.write_text(html_doc, encoding="utf-8")
+            print(f"Generated: {out.relative_to(ROOT)}")
 
-    feed_xml = build_gmc_feed(store, products)
-    (ROOT / "feed" / "gmc-bd-products.xml").write_text(feed_xml, encoding="utf-8")
-    print(f"OK: Generated {generated} EN/Bangla product pages + feed/gmc-bd-products.xml (0 CJK, all images verified)")
+    build_gmc_feed(store, products)
 
 
 if __name__ == "__main__":

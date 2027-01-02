@@ -1,9 +1,3 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
-  <channel>
-  <!-- Populate verified price_bdt in data/products.json and re-run build_store.py to emit live BDT items for Google Merchant Center BD -->
-    <title>Wellco BD Electromechanical Co. Ltd. — Bangladesh Solar Products (BDT)</title>
-    <link>https://wellcobd.com</link>
-    <description>Google Merchant Center Bangladesh Free Listings Feed (BDT)</description>
-  </channel>
-</rss>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>
+  <!-- Populate verified price_bdt in data/products.json and re-run build_store.py to emit live BDT items for Google Merchant Center BD --><title>Wellco BD Electromechanical Co. Ltd. — Bangladesh Solar Products (BDT)</title><link>https://wellcobd.com</link><description>Google Merchant Center Bangladesh Free Listings Feed (BDT)</description></channel></rss>

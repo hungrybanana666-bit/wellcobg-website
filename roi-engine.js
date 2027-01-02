@@ -1,20 +1,24 @@
-// Wellco BD — Simplified Bangladesh Solar Savings Calculator (BERC June 2026 Tariff Edition)
-// Zero tariff jargon: users pick Meter Category + System Size (kWp) -> instant Monthly / Annual / 25-Yr BDT Savings & Payback
-// Indicative budget is intentionally hidden to encourage direct WhatsApp (+880 1352-424213) BOQ inquiries.
+// Wellco BD — Transparent Bangladesh Solar Savings & Payback Calculator (BERC June 2026 Tariff Edition)
+// Single shared financial engine for English UI, Bangla UI, and WebMCP (navigator.modelContext).
+// Zero artificial payback clamps · Discloses indicative CAPEX & BDT/Wp · Models SREDA ৳10.50 export expiry (2030) · Avoided-bill residential slabs.
 (function () {
   const FX_BDT_PER_USD = 123;
-  const VAT_MULT = 1.05; // Standard 5% VAT on Bangladesh electricity bills
-  const AVG_25YR_RETENTION = 0.935; // Standard Tier-1 N-Type 25-yr average output factor
+  const VAT_MULT = 1.05; // 5% VAT on Bangladesh retail electricity bills
   const SELF_CONSUMPTION = 0.85; // 85% daytime self-use, 15% net-metered surplus export
-  const EXPORT_RATE_BDT = 10.50; // SREDA Feb 2027 surplus rooftop export tariff (BDT/kWh)
-  const ANNUAL_OM_PCT = 0.01; // 1.0% annual O&M reserve deducted from gross savings
+  const EXPORT_RATE_INCENTIVE_BDT = 10.50; // SREDA surplus rooftop export incentive (eligible installs by Feb 28, 2027; valid through Feb 28, 2030 -> Years 1–3)
+  const EXPORT_RATE_POST_2030_IND = 7.50; // Conservative post-2030 utility bulk/net-metering credit (Years 4–25)
+  const EXPORT_RATE_POST_2030_RES = 6.50; // Conservative post-2030 residential export credit (Years 4–25)
+  const ANNUAL_OM_PCT = 0.01; // 1.0% of CAPEX annual O&M reserve
+  const ANNUAL_DEGRADATION = 0.0045; // 0.45%/yr Tier-1 N-Type linear degradation
 
   // Official BERC June 2026 retail base rates (BDT/kWh before 5% VAT)
   const CATEGORIES = {
     large_industrial: {
       label: 'Large Industrial Factory (up to 5 MW)',
-      baseRate: 13.81, // Daytime blended between 11.56 off-peak & 16.06 peak
+      labelBn: 'বড় শিল্প কারখানা ও গার্মেন্টস (৫ মেগাওয়াট পর্যন্ত)',
+      baseRate: 13.81, // Daytime blended between ৳11.56 off-peak & ৳16.06 peak
       rateNote: 'BERC June 2026 Industrial (৳11.56 off-peak – ৳16.06 peak + 5% VAT)',
+      rateNoteBn: 'BERC জুন ২০২৬ ইন্ডাস্ট্রিয়াল ট্যারিফ (৳১১.৫৬ অফ-পিক – ৳১৬.০৬ পিক + ৫% ভ্যাট)',
       defaultKwp: 500,
       minKwp: 50,
       maxKwp: 10000,
@@ -24,8 +28,10 @@
     },
     small_factory: {
       label: 'Small Factory (LT-C1)',
-      baseRate: 12.73, // Flat 12.73 (11.45 off-peak – 15.27 peak)
+      labelBn: 'ক্ষুদ্র শিল্প কারখানা (LT-C1)',
+      baseRate: 12.73,
       rateNote: 'BERC June 2026 Small Industry LT-C1 (৳12.73 flat + 5% VAT)',
+      rateNoteBn: 'BERC জুন ২০২৬ ক্ষুদ্র শিল্প LT-C1 (৳১২.৭৩ ফ্ল্যাট + ৫% ভ্যাট)',
       defaultKwp: 100,
       minKwp: 10,
       maxKwp: 500,
@@ -35,8 +41,10 @@
     },
     commercial: {
       label: 'Office, Shop & Commercial (LT-E)',
-      baseRate: 15.36, // Flat 15.36 (13.82 off-peak – 18.43 peak)
+      labelBn: 'অফিস, শপিংমল ও কমার্শিয়াল (LT-E)',
+      baseRate: 15.36,
       rateNote: 'BERC June 2026 Commercial LT-E (৳15.36 flat + 5% VAT)',
+      rateNoteBn: 'BERC জুন ২০২৬ কমার্শিয়াল LT-E (৳১৫.৩৬ ফ্ল্যাট + ৫% ভ্যাট)',
       defaultKwp: 50,
       minKwp: 5,
       maxKwp: 500,
@@ -46,8 +54,10 @@
     },
     residential: {
       label: 'Home / Farmhouse (Residential LT-A)',
+      labelBn: 'বাসাবাড়ি ও ফার্মহাউস (আবাসিক LT-A)',
       isSlab: true,
-      rateNote: 'BERC June 2026 Residential LT-A Slabs (৳4.63–৳17.35 + ৳42/kW + 5% VAT)',
+      rateNote: 'BERC June 2026 Residential LT-A Slabs (৳4.63–৳17.35 + 5% VAT; fixed demand charge excluded from savings)',
+      rateNoteBn: 'BERC জুন ২০২৬ আবাসিক LT-A স্ল্যাব (৳৪.৬৩–৳১৭.৩৫ + ৫% ভ্যাট; ফিক্সড ডিমান্ড চার্জ বাদে)',
       defaultKwp: 10,
       minKwp: 3,
       maxKwp: 50,
@@ -57,8 +67,10 @@
     },
     irrigation: {
       label: 'Irrigation & Farming',
+      labelBn: 'সেচ ও কৃষি প্রকল্প',
       baseRate: 6.04,
       rateNote: 'BERC June 2026 Irrigation & Farming (৳6.04 + 5% VAT)',
+      rateNoteBn: 'BERC জুন ২০২৬ সেচ ও কৃষি (৳৬.০৪ + ৫% ভ্যাট)',
       defaultKwp: 30,
       minKwp: 5,
       maxKwp: 200,
@@ -68,8 +80,10 @@
     },
     institution: {
       label: 'School, Hospital & Charity',
+      labelBn: 'স্কুল, হাসপাতাল ও দাতব্য প্রতিষ্ঠান',
       baseRate: 9.05,
       rateNote: 'BERC June 2026 Education / Hospital / Charity (৳9.05 + 5% VAT)',
+      rateNoteBn: 'BERC জুন ২০২৬ শিক্ষা, হাসপাতাল ও দাতব্য প্রতিষ্ঠান (৳৯.০৫ + ৫% ভ্যাট)',
       defaultKwp: 50,
       minKwp: 5,
       maxKwp: 500,
@@ -79,8 +93,10 @@
     },
     construction: {
       label: 'Construction & Temporary Site',
-      baseRate: 18.09, // 18.09 to 23.81
+      labelBn: 'কনস্ট্রাকশন ও অস্থায়ী সংযোগ',
+      baseRate: 18.09,
       rateNote: 'BERC June 2026 Construction / Temporary (৳18.09+ + 5% VAT)',
+      rateNoteBn: 'BERC জুন ২০২৬ কনস্ট্রাকশন ও অস্থায়ী সংযোগ (৳১৮.০৯+ + ৫% ভ্যাট)',
       defaultKwp: 50,
       minKwp: 5,
       maxKwp: 500,
@@ -90,8 +106,8 @@
     },
   };
 
-  // Exact BERC June 2026 Residential LT-A progressive slab calculation (monthly kWh -> monthly BDT incl. 5% VAT)
-  function calcResidentialMonthlyBdt(monthlyKwh, kwp) {
+  // Exact BERC June 2026 Residential LT-A energy bill ONLY (excl. unavoidable fixed demand charge)
+  function calcResidentialEnergyBillBdt(monthlyKwh) {
     if (monthlyKwh <= 0) return 0;
     let energy = 0;
     if (monthlyKwh <= 50) {
@@ -99,10 +115,10 @@
     } else {
       const slabs = [
         [75, 5.26],
-        [125, 8.50],  // 76–200
-        [100, 9.10],  // 201–300
-        [100, 9.62],  // 301–400
-        [200, 15.01], // 401–600
+        [125, 8.50],   // 76–200
+        [100, 9.10],   // 201–300
+        [100, 9.62],   // 301–400
+        [200, 15.01],  // 401–600
         [Infinity, 17.35], // 601+
       ];
       let rem = monthlyKwh;
@@ -113,16 +129,12 @@
         if (rem <= 0) break;
       }
     }
-    const demandCharge = Math.max(2, Math.round(kwp * 0.8)) * 42;
-    return (energy + demandCharge) * VAT_MULT;
+    return energy * VAT_MULT;
   }
 
-  // Realistic Bangladesh EPC economy-of-scale unit cost curve (USD/Wp)
-  // Smaller sites carry higher fixed mobilization/BOS overhead per Wp; MW-scale unlocks bulk Tier-1 pricing
-  function getEffectiveCostPerWp(cat, kwp) {
+  function getEffectiveCostPerWpUsd(cat, kwp) {
     const base = cat.costPerWpUsd;
     if (cat.isSlab) {
-      // Residential / Farmhouse Hybrid (5–50 kWp)
       if (kwp <= 5) return base * 1.15;
       if (kwp <= 10) return base * 1.05;
       if (kwp <= 25) return base * 0.96;
@@ -136,31 +148,117 @@
     return base * 0.86;
   }
 
-  const IS_BN = (document.documentElement && (document.documentElement.lang || '').toLowerCase().startsWith('bn'));
+  // Single canonical calculation function shared by EN UI, BN UI, and WebMCP
+  function calculateSolarRoi(categoryKey, kwpInputVal) {
+    const cat = CATEGORIES[categoryKey] || CATEGORIES.large_industrial;
+    const kwp = Number(kwpInputVal);
+    const annualKwhYr1 = kwp * cat.yieldPerKwp;
+    const effectiveCostPerWpUsd = getEffectiveCostPerWpUsd(cat, kwp);
+    const capexUsd = kwp * 1000 * effectiveCostPerWpUsd;
+    const capexBdt = capexUsd * FX_BDT_PER_USD;
+    const capexBdtPerWp = effectiveCostPerWpUsd * FX_BDT_PER_USD;
+    const annualOmBdt = capexBdt * ANNUAL_OM_PCT;
 
-  const RATE_NOTES_BN = {
-    large_industrial: 'BERC জুন ২০২৬ ইন্ডাস্ট্রিয়াল ট্যারিফ (৳১১.৫৬ অফ-পিক – ৳১৬.০৬ পিক + ৫% ভ্যাট)',
-    small_factory: 'BERC জুন ২০২৬ ক্ষুদ্র শিল্প LT-C1 (৳১২.৭৩ ফ্ল্যাট + ৫% ভ্যাট)',
-    commercial: 'BERC জুন ২০২৬ কমার্শিয়াল LT-E (৳১৫.৩৬ ফ্ল্যাট + ৫% ভ্যাট)',
-    residential: 'BERC জুন ২০২৬ আবাসিক LT-A স্ল্যাব (৳৪.৬৩–৳১৭.৩৫ + ৳৪২/কিলোওয়াট + ৫% ভ্যাট)',
-    irrigation: 'BERC জুন ২০২৬ সেচ ও কৃষি (৳৬.০৪ + ৫% ভ্যাট)',
-    institution: 'BERC জুন ২০২৬ শিক্ষা, হাসপাতাল ও দাতব্য প্রতিষ্ঠান (৳৯.০৫ + ৫% ভ্যাট)',
-    construction: 'BERC জুন ২০২৬ কনস্ট্রাকশন ও অস্থায়ী সংযোগ (৳১৮.০৯+ + ৫% ভ্যাট)',
-  };
+    // Year-by-year 25-year simulation:
+    // - Years 1–3: SREDA ৳10.50/kWh export incentive (through Feb 28, 2030)
+    // - Years 4–25: Post-2030 conservative export rate
+    // - Annual linear degradation 0.45%/yr (Year 1 = 100%)
+    let cumNetBdt = 0;
+    let paybackYears = null;
+    let yr1NetBdt = 0;
+    let yr1ConsNetBdt = 0;
+
+    for (let yr = 1; yr <= 25; yr++) {
+      const degFactor = Math.max(0.80, 1 - (yr - 1) * ANNUAL_DEGRADATION);
+      const yrKwh = annualKwhYr1 * degFactor;
+      const exportRate = yr <= 3
+        ? EXPORT_RATE_INCENTIVE_BDT
+        : (cat.isSlab ? EXPORT_RATE_POST_2030_RES : EXPORT_RATE_POST_2030_IND);
+
+      let grossBdt = 0;
+      if (cat.isSlab) {
+        // Avoided-bill methodology: Baseline household consumption minus remaining grid draw
+        const monthlySolar = yrKwh / 12;
+        const monthlySelf = monthlySolar * SELF_CONSUMPTION;
+        const monthlyExport = monthlySolar * (1 - SELF_CONSUMPTION);
+        const baselineMonthlyKwh = Math.max(monthlySolar * 1.25, 450);
+        const originalBill = calcResidentialEnergyBillBdt(baselineMonthlyKwh);
+        const remainingBill = calcResidentialEnergyBillBdt(Math.max(0, baselineMonthlyKwh - monthlySelf));
+        const avoidedBillAnnual = (originalBill - remainingBill) * 12;
+        grossBdt = avoidedBillAnnual + (monthlyExport * 12 * exportRate);
+      } else {
+        const selfKwh = yrKwh * SELF_CONSUMPTION;
+        const exportKwh = yrKwh * (1 - SELF_CONSUMPTION);
+        grossBdt = (selfKwh * cat.baseRate * VAT_MULT) + (exportKwh * exportRate);
+      }
+
+      const netBdt = grossBdt - annualOmBdt;
+      if (yr === 1) {
+        yr1NetBdt = netBdt;
+        if (cat.isSlab) {
+          const monthlySelfCons = (yrKwh / 12) * 0.70;
+          const baselineMonthlyKwh = Math.max((yrKwh / 12) * 1.25, 450);
+          const consAvoided = (calcResidentialEnergyBillBdt(baselineMonthlyKwh) - calcResidentialEnergyBillBdt(Math.max(0, baselineMonthlyKwh - monthlySelfCons))) * 12;
+          yr1ConsNetBdt = consAvoided - annualOmBdt;
+        } else {
+          yr1ConsNetBdt = (yrKwh * 0.70 * cat.baseRate * VAT_MULT) - annualOmBdt;
+        }
+      }
+
+      const prevCum = cumNetBdt;
+      cumNetBdt += netBdt;
+      if (paybackYears === null && cumNetBdt >= capexBdt && netBdt > 0) {
+        paybackYears = (yr - 1) + ((capexBdt - prevCum) / netBdt);
+      }
+    }
+
+    // Honest unclamped payback (if >25 yrs, calculate simple ratio honestly)
+    const finalPaybackYrs = paybackYears !== null
+      ? paybackYears
+      : (yr1NetBdt > 0 ? capexBdt / yr1NetBdt : 99.9);
+    const consPaybackYrs = yr1ConsNetBdt > 0 ? (capexBdt / yr1ConsNetBdt) : 99.9;
+
+    return {
+      categoryKey: cat === CATEGORIES[categoryKey] ? categoryKey : 'large_industrial',
+      categoryLabel: cat.label,
+      categoryLabelBn: cat.labelBn,
+      rateNote: cat.rateNote,
+      rateNoteBn: cat.rateNoteBn,
+      kwp,
+      annualKwhYr1,
+      capexUsd,
+      capexBdt,
+      capexBdtPerWp,
+      annualOmBdt,
+      yr1NetBdt,
+      monthlyNetBdt: yr1NetBdt / 12,
+      yr1NetUsd: yr1NetBdt / FX_BDT_PER_USD,
+      total25YrNetBdt: cumNetBdt,
+      paybackYears: finalPaybackYrs,
+      conservativePaybackYears: consPaybackYrs,
+      fxRate: FX_BDT_PER_USD,
+    };
+  }
+
+  window.WellcoCalcSolarRoi = calculateSolarRoi;
+
+  const IS_BN = (document.documentElement && (document.documentElement.lang || '').toLowerCase().startsWith('bn'));
 
   function fmtNum(n) {
     return Math.round(n).toLocaleString('en-US');
   }
 
   function fmtBdtSmart(bdt) {
+    const sign = bdt < 0 ? '-' : '';
+    const abs = Math.abs(bdt);
     if (IS_BN) {
-      if (bdt >= 10000000) return `৳${(bdt / 10000000).toFixed(2)} কোটি`;
-      if (bdt >= 100000) return `৳${(bdt / 100000).toFixed(2)} লক্ষ`;
-      return `৳${fmtNum(bdt)}`;
+      if (abs >= 10000000) return `${sign}৳${(abs / 10000000).toFixed(2)} কোটি`;
+      if (abs >= 100000) return `${sign}৳${(abs / 100000).toFixed(2)} লক্ষ`;
+      return `${sign}৳${fmtNum(abs)}`;
     }
-    if (bdt >= 10000000) return `৳${(bdt / 10000000).toFixed(2)} Crore`;
-    if (bdt >= 100000) return `৳${(bdt / 100000).toFixed(2)} Lakh`;
-    return `৳${fmtNum(bdt)}`;
+    if (abs >= 10000000) return `${sign}৳${(abs / 10000000).toFixed(2)} Crore`;
+    if (abs >= 100000) return `${sign}৳${(abs / 100000).toFixed(2)} Lakh`;
+    return `${sign}৳${fmtNum(abs)}`;
   }
 
   function initWidget(root) {
@@ -180,7 +278,20 @@
     const out25Yr = root.querySelector('[data-roi="out-25yr"]');
     const outPayback = root.querySelector('[data-roi="out-payback"]');
     const outKwh = root.querySelector('[data-roi="out-kwh"]');
+    const outCapex = root.querySelector('[data-roi="out-capex"]');
     const waBtn = root.querySelector('[data-roi="wa-btn"]');
+
+    // Respect page-specific default category (e.g. data-default-cat="residential" on Home Solar pages)
+    const defaultCat = root.dataset.defaultCat;
+    if (defaultCat && CATEGORIES[defaultCat] && catSel) {
+      catSel.value = defaultCat;
+      if (kwpInput) kwpInput.value = String(CATEGORIES[defaultCat].defaultKwp);
+      if (kwpRange) {
+        kwpRange.min = String(CATEGORIES[defaultCat].minKwp);
+        kwpRange.max = String(CATEGORIES[defaultCat].presets[CATEGORIES[defaultCat].presets.length - 1]);
+        kwpRange.value = String(CATEGORIES[defaultCat].defaultKwp);
+      }
+    }
 
     function renderPresets(cat) {
       if (!presetsWrap) return;
@@ -222,7 +333,7 @@
       }
       if (kwpRange) {
         kwpRange.min = String(cat.minKwp);
-        kwpRange.max = String(cat.maxKwp);
+        kwpRange.max = String(cat.presets[cat.presets.length - 1]);
       }
 
       if (!isValid) {
@@ -230,7 +341,7 @@
           ? `অনুগ্রহ করে এই ক্যাটাগরির জন্য ${cat.minKwp}–${cat.maxKwp.toLocaleString('en-US')} kWp এর মধ্যে সঠিক সাইজ লিখুন।`
           : `Enter a valid system size between ${cat.minKwp} and ${cat.maxKwp.toLocaleString('en-US')} kWp for ${cat.label}.`;
         if (rateBadge) rateBadge.textContent = msg;
-        [outMonthly, outAnnualBdt, outAnnualUsd, out25Yr, outPayback, outKwh].forEach((el) => { if (el) el.textContent = '—'; });
+        [outMonthly, outAnnualBdt, outAnnualUsd, out25Yr, outPayback, outKwh, outCapex].forEach((el) => { if (el) el.textContent = '—'; });
         if (waBtn) {
           waBtn.removeAttribute('href');
           waBtn.setAttribute('aria-disabled', 'true');
@@ -248,64 +359,51 @@
         waBtn.style.pointerEvents = '';
       }
 
-      const kwp = parsed;
-      if (kwpRange) kwpRange.value = String(kwp);
-      const annualKwh = kwp * cat.yieldPerKwp;
-      const monthlyKwh = annualKwh / 12;
+      const r = calculateSolarRoi(catKey, parsed);
+      if (kwpRange) kwpRange.value = String(Math.min(parseFloat(kwpRange.max || 5000), parsed));
 
-      let grossAnnualSaveBdt = 0;
-      let consAnnualSaveBdt = 0;
-      if (cat.isSlab) {
-        grossAnnualSaveBdt = calcResidentialMonthlyBdt(monthlyKwh, kwp) * 12;
-        consAnnualSaveBdt = grossAnnualSaveBdt * 0.80;
-      } else {
-        const selfKwh = annualKwh * SELF_CONSUMPTION;
-        const exportKwh = annualKwh * (1 - SELF_CONSUMPTION);
-        grossAnnualSaveBdt = (selfKwh * cat.baseRate * VAT_MULT) + (exportKwh * EXPORT_RATE_BDT);
-        // Conservative zero-export-revenue scenario (70% daytime self-use, ৳0 surplus cash)
-        consAnnualSaveBdt = (annualKwh * 0.70 * cat.baseRate * VAT_MULT);
-      }
+      const paybackLabel = r.paybackYears >= 25
+        ? (IS_BN ? '>২৫ বছর' : '>25 Years')
+        : (IS_BN ? `~${r.paybackYears.toFixed(1)} বছর` : `~${r.paybackYears.toFixed(1)} Years`);
+      const consLabel = r.conservativePaybackYears >= 25
+        ? (IS_BN ? '>২৫ বছর' : '>25 yrs')
+        : (IS_BN ? `~${r.conservativePaybackYears.toFixed(1)} বছর` : `~${r.conservativePaybackYears.toFixed(1)} yrs`);
 
-      // Internal payback calculation with realistic kWp economy-of-scale curve & 1% annual O&M reserve
-      const effectiveCostPerWp = getEffectiveCostPerWp(cat, kwp);
-      const internalCapexUsd = kwp * 1000 * effectiveCostPerWp;
-      const annualOmBdt = internalCapexUsd * FX_BDT_PER_USD * ANNUAL_OM_PCT;
-      const annualSaveBdt = Math.max(1, grossAnnualSaveBdt - annualOmBdt);
-      const consNetBdt = Math.max(1, consAnnualSaveBdt - annualOmBdt);
-      const monthlySaveBdt = annualSaveBdt / 12;
-      const annualSaveUsd = annualSaveBdt / FX_BDT_PER_USD;
-      const total25YrBdt = annualSaveBdt * 25 * AVG_25YR_RETENTION;
-      const paybackYrs = Math.max(2.2, Math.min(8.5, internalCapexUsd / Math.max(1, annualSaveUsd)));
-      const consPaybackYrs = Math.max(paybackYrs + 0.4, Math.min(9.5, internalCapexUsd / Math.max(1, consNetBdt / FX_BDT_PER_USD)));
+      const capexSummary = IS_BN
+        ? `আনুমানিক CAPEX: ${fmtBdtSmart(r.capexBdt)} (~৳${r.capexBdtPerWp.toFixed(1)}/Wp @ ৳${FX_BDT_PER_USD}/USD, ভ্যাট/ডিউটি আলাদা)`
+        : `Indicative CAPEX: ${fmtBdtSmart(r.capexBdt)} (~৳${r.capexBdtPerWp.toFixed(1)}/Wp @ ৳${FX_BDT_PER_USD}/USD, excl. VAT/duties)`;
 
-      const baseNote = (IS_BN && RATE_NOTES_BN[catKey]) ? RATE_NOTES_BN[catKey] : cat.rateNote;
-      const assumptionSuffix = cat.isSlab
-        ? (IS_BN ? ` · ১% O&M বাদে (রক্ষণশীল পেব্যাক ~${consPaybackYrs.toFixed(1)} বছর)` : ` · Net of 1% O&M, undiscounted (Conservative ~${consPaybackYrs.toFixed(1)} yrs)`)
-        : (IS_BN ? ` · বেস: ৮৫% স্ব-ব্যবহার | রক্ষণশীল (৭০% ও শূন্য এক্সপোর্ট): ~${consPaybackYrs.toFixed(1)} বছর · ১% O&M বাদে` : ` · Base 85% self-use (~${paybackYrs.toFixed(1)} yrs) | Conservative 70% & ৳0 export (~${consPaybackYrs.toFixed(1)} yrs) · Net of 1% O&M, undiscounted`);
+      const baseNote = IS_BN ? r.rateNoteBn : r.rateNote;
+      const assumptionSuffix = IS_BN
+        ? ` · ${capexSummary} · ৮৫% স্ব-ব্যবহার, ১–৩ বছর ৳১০.৫০ এক্সপোর্ট (২০৩০ পর রক্ষণশীল রেট), ১% O&M বাদে · রক্ষণশীল পেব্যাক (৭০% ও শূন্য এক্সপোর্ট): ${consLabel}`
+        : ` · ${capexSummary} · 85% self-use, Yr 1–3 ৳10.50 export (post-2030 conservative step-down), net of 1% O&M · Conservative (70% & ৳0 export): ${consLabel}`;
+
       if (rateBadge) rateBadge.textContent = baseNote + assumptionSuffix;
-      if (outMonthly) outMonthly.textContent = IS_BN ? `${fmtBdtSmart(monthlySaveBdt)} / মাস` : `${fmtBdtSmart(monthlySaveBdt)} / mo`;
-      if (outAnnualBdt) outAnnualBdt.textContent = IS_BN ? `${fmtBdtSmart(annualSaveBdt)} / বছর` : `${fmtBdtSmart(annualSaveBdt)} / yr`;
-      if (outAnnualUsd) outAnnualUsd.textContent = IS_BN ? `≈ USD ${fmtNum(annualSaveUsd)} / বছর` : `≈ USD ${fmtNum(annualSaveUsd)} / yr`;
-      if (out25Yr) out25Yr.textContent = `${fmtBdtSmart(total25YrBdt)}`;
-      if (outPayback) outPayback.textContent = IS_BN ? `~${paybackYrs.toFixed(1)} বছর` : `~${paybackYrs.toFixed(1)} Years`;
-      if (outKwh) outKwh.textContent = IS_BN ? `${fmtNum(annualKwh)} ইউনিট / বছর` : `${fmtNum(annualKwh)} kWh / yr`;
+      if (outMonthly) outMonthly.textContent = IS_BN ? `${fmtBdtSmart(r.monthlyNetBdt)} / মাস` : `${fmtBdtSmart(r.monthlyNetBdt)} / mo`;
+      if (outAnnualBdt) outAnnualBdt.textContent = IS_BN ? `${fmtBdtSmart(r.yr1NetBdt)} / বছর` : `${fmtBdtSmart(r.yr1NetBdt)} / yr`;
+      if (outAnnualUsd) outAnnualUsd.textContent = IS_BN ? `≈ USD ${fmtNum(r.yr1NetUsd)} / বছর` : `≈ USD ${fmtNum(r.yr1NetUsd)} / yr`;
+      if (out25Yr) out25Yr.textContent = `${fmtBdtSmart(r.total25YrNetBdt)}`;
+      if (outPayback) outPayback.textContent = paybackLabel;
+      if (outKwh) outKwh.textContent = IS_BN ? `${fmtNum(r.annualKwhYr1)} ইউনিট / বছর` : `${fmtNum(r.annualKwhYr1)} kWh / yr`;
+      if (outCapex) outCapex.textContent = `${fmtBdtSmart(r.capexBdt)} (~৳${r.capexBdtPerWp.toFixed(1)}/Wp)`;
 
-      syncPresetActive(kwp);
+      syncPresetActive(parsed);
 
       const waNum = (window.WELLCO_TRACKING && window.WELLCO_TRACKING.whatsappNumber) || '8801352424213';
       const utmTag = (window.wellcoGetUtmTag ? window.wellcoGetUtmTag() : '');
-      const sizeLabel = kwp >= 1000 ? `${(kwp / 1000).toFixed(2)} MWp (${fmtNum(kwp)} kWp)` : `${fmtNum(kwp)} kWp`;
+      const sizeLabel = parsed >= 1000 ? `${(parsed / 1000).toFixed(2)} MWp (${fmtNum(parsed)} kWp)` : `${fmtNum(parsed)} kWp`;
       const msg = IS_BN
-        ? `আসসালামু আলাইকুম Wellco BD / Solar Well, আমি বাংলাদেশ সোলার ROI ক্যালকুলেটরে হিসাব করেছি:\n• ক্যাটাগরি: ${cat.label}\n• সিস্টেম সাইজ: ${sizeLabel}\n• আনুমানিক মাসিক সাশ্রয়: ${fmtBdtSmart(monthlySaveBdt)}/মাস\n• আনুমানিক বার্ষিক সাশ্রয়: ${fmtBdtSmart(annualSaveBdt)}/বছর (~${paybackYrs.toFixed(1)} বছরে পেব্যাক)\nঅনুগ্রহ করে ফ্রি সাইট সার্ভে ও BOQ কোটেশন দিন।${utmTag ? '\n' + utmTag : ''}`
-        : `Hello Wellco BD, I checked my Bangladesh Solar Savings:\n• Category: ${cat.label}\n• Selected Size: ${sizeLabel}\n• Est. Monthly Savings: ${fmtBdtSmart(monthlySaveBdt)}/mo\n• Est. Annual Savings: ${fmtBdtSmart(annualSaveBdt)}/yr (~${paybackYrs.toFixed(1)} yrs payback)\nPlease share a formal BOQ & free site survey schedule.${utmTag ? '\n' + utmTag : ''}`;
+        ? `আসসালামু আলাইকুম Wellco BD / Solar Well, আমি বাংলাদেশ সোলার ROI ক্যালকুলেটরে হিসাব করেছি:\n• ক্যাটাগরি: ${r.categoryLabelBn}\n• সিস্টেম সাইজ: ${sizeLabel}\n• আনুমানিক CAPEX: ${fmtBdtSmart(r.capexBdt)}\n• আনুমানিক মাসিক সাশ্রয়: ${fmtBdtSmart(r.monthlyNetBdt)}/মাস\n• আনুমানিক বার্ষিক সাশ্রয়: ${fmtBdtSmart(r.yr1NetBdt)}/বছর (${paybackLabel} পেব্যাক)\nঅনুগ্রহ করে ফ্রি সাইট সার্ভে ও BOQ কোটেশন দিন।${utmTag ? '\n' + utmTag : ''}`
+        : `Hello Wellco BD, I checked my Bangladesh Solar Savings:\n• Category: ${r.categoryLabel}\n• Selected Size: ${sizeLabel}\n• Indicative CAPEX: ${fmtBdtSmart(r.capexBdt)}\n• Est. Monthly Savings: ${fmtBdtSmart(r.monthlyNetBdt)}/mo\n• Est. Annual Savings: ${fmtBdtSmart(r.yr1NetBdt)}/yr (${paybackLabel} payback)\nPlease share a formal BOQ & free site survey schedule.${utmTag ? '\n' + utmTag : ''}`;
 
       if (waBtn) waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
 
       if (isUserAction && typeof window.wellcoTrack === 'function') {
         window.wellcoTrack('roi_calculator_complete', {
           category: catKey,
-          selected_kwp: Math.round(kwp),
-          est_monthly_bdt: Math.round(monthlySaveBdt),
+          selected_kwp: Math.round(parsed),
+          est_monthly_bdt: Math.round(r.monthlyNetBdt),
+          indicative_capex_bdt: Math.round(r.capexBdt),
         });
       }
     }
@@ -315,6 +413,7 @@
         const cat = CATEGORIES[catSel.value] || CATEGORIES.large_industrial;
         if (kwpInput) kwpInput.value = String(cat.defaultKwp);
         if (kwpRange) {
+          kwpRange.min = String(cat.minKwp);
           kwpRange.max = String(cat.presets[cat.presets.length - 1]);
           kwpRange.value = String(cat.defaultKwp);
         }
@@ -346,16 +445,21 @@
     compute(false);
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function boot() {
     document.querySelectorAll('[data-roi-widget]').forEach(initWidget);
-  });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
 
-  // Progressive-enhancement WebMCP tool registration (zero overhead in standard browsers)
+  // Unified WebMCP tool registration — calls the exact same calculateSolarRoi() engine as the UI
   if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
     try {
       navigator.modelContext.registerTool({
         name: 'calculate_bangladesh_solar_roi',
-        description: 'Estimate monthly, annual, and 25-year BDT electricity savings and payback period for a rooftop solar PV system in Bangladesh using BERC June 2026 tariffs.',
+        description: 'Estimate indicative CAPEX, monthly/annual/25-year net BDT savings, and unclamped simple payback for rooftop solar PV in Bangladesh using BERC June 2026 tariffs, 1% O&M, and post-2030 export step-down.',
         inputSchema: {
           type: 'object',
           properties: {
@@ -366,7 +470,7 @@
             },
             kwp: {
               type: 'number',
-              minimum: 1,
+              minimum: 3,
               maximum: 10000,
               description: 'Proposed solar PV system capacity in kWp',
             },
@@ -375,23 +479,23 @@
         },
         execute: async ({ category, kwp }) => {
           const cat = CATEGORIES[category] || CATEGORIES.large_industrial;
-          const size = Math.max(1, Math.min(10000, Number(kwp) || cat.defaultKwp));
-          const annualKwh = size * cat.yieldPerKwp;
-          const effRate = (cat.isSlab ? 13.5 : cat.baseRate) * VAT_MULT;
-          const annualBdt = Math.round(annualKwh * effRate);
-          const monthlyBdt = Math.round(annualBdt / 12);
-          const lifetime25YrBdt = Math.round(annualBdt * 25 * AVG_25YR_RETENTION);
-          const estCapexBdt = size * 1000 * cat.costPerWpUsd * FX_BDT_PER_USD;
-          const paybackYears = Number((estCapexBdt / Math.max(1, annualBdt)).toFixed(1));
+          const size = Math.max(cat.minKwp, Math.min(cat.maxKwp, Number(kwp) || cat.defaultKwp));
+          const r = calculateSolarRoi(category, size);
           return {
-            category: cat.label,
-            tariffBasis: cat.rateNote,
-            systemSizeKwp: size,
-            annualGenerationKwh: Math.round(annualKwh),
-            monthlySavingsBdt: monthlyBdt,
-            annualSavingsBdt: annualBdt,
-            lifetime25YrSavingsBdt: lifetime25YrBdt,
-            indicativePaybackYears: paybackYears,
+            category: r.categoryLabel,
+            tariffBasis: r.rateNote,
+            systemSizeKwp: r.kwp,
+            indicativeCapexBdt: Math.round(r.capexBdt),
+            indicativeCapexBdtPerWp: Number(r.capexBdtPerWp.toFixed(1)),
+            fxBdtPerUsd: r.fxRate,
+            annualGenerationYr1Kwh: Math.round(r.annualKwhYr1),
+            annualOmReserveBdt: Math.round(r.annualOmBdt),
+            monthlyNetSavingsYr1Bdt: Math.round(r.monthlyNetBdt),
+            annualNetSavingsYr1Bdt: Math.round(r.yr1NetBdt),
+            lifetime25YrNetSavingsBdt: Math.round(r.total25YrNetBdt),
+            indicativePaybackYears: Number(r.paybackYears.toFixed(1)),
+            conservativePaybackYears: Number(r.conservativePaybackYears.toFixed(1)),
+            methodologyNote: '85% self-consumption, 15% export (৳10.50/kWh Years 1–3 through Feb 2030, conservative step-down Years 4–25), 0.45%/yr degradation, 1% CAPEX annual O&M, undiscounted.',
             whatsappContact: 'https://wa.me/8801352424213',
           };
         },

@@ -6,6 +6,9 @@
   <title>Privacy Policy — Wellco BD Electromechanical Co. Ltd. (wellcobd.com)</title>
   <meta name="description" content="Privacy Policy for wellcobd.com describing how Wellco BD collects and uses inquiry form data, WhatsApp clicks, Google Analytics 4, Meta Pixel, and TikTok Pixel." />
   <link rel="canonical" href="https://wellcobd.com/privacy-policy.html" />
+  <link rel="alternate" hreflang="en-BD" href="https://wellcobd.com/privacy-policy.html" />
+  <link rel="alternate" hreflang="bn-BD" href="https://wellcobd.com/bn/privacy-policy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://wellcobd.com/privacy-policy.html" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -32,7 +35,7 @@
 
   <link rel="preload" as="image" href="assets/img/hero_poster.webp" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css?v=20270102i" />
-  <script defer src="tracking.js?v=20270102c"></script>
+  <script defer src="tracking.js?v=20270102j"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,7 +59,7 @@
 </head>
 <body>
     <header class="virya-header" id="virya-header">
-    <a href="index.html" class="v-brand">
+    <a href="/" class="v-brand">
       <img src="assets/logos/wellco_logo.png" alt="Wellco BD Electromechanical Co. Ltd. — Official Solar EPC &amp; MEP Logo, Dhaka, Bangladesh"  width="128"  height="128"  decoding="async" />
       <div>
         <strong>WELLCO BD</strong>
@@ -72,7 +75,7 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="v-header-right">
-      <a href="/bn/" class="v-lang">বাংলা</a>
+      <a href="/bn/privacy-policy.html" hreflang="bn-BD" class="v-lang">বাংলা</a>
     </div>
   </header>
 
@@ -82,7 +85,7 @@
       <canvas class="sub-hero-canvas" data-frames-base="assets/frames/" data-poster="assets/img/hero_poster.webp" aria-hidden="true"></canvas>
       <div class="sub-hero-scrim" aria-hidden="true"></div>
       <div class="inner">
-        <div class="v-breadcrumb"><a href="index.html">Home</a> / Privacy Policy</div>
+        <div class="v-breadcrumb"><a href="/">Home</a> / Privacy Policy</div>
         <div class="v-kicker">LEGAL & COMPLIANCE · PRIVACY POLICY</div>
         <h1>Privacy Policy <span class="soft">wellcobd.com</span></h1>
         <p class="sub-lead">Effective Date: December 29, 2026 · Wellco BD Electromechanical Co. Ltd. (RJSC No. C-211045/2026), Baridhara DOHS, Dhaka, Bangladesh.</p>
@@ -114,6 +117,40 @@
       </div>
     </section>
     
+  
+        <h2>Analytics, FormSubmit Relay &amp; Your Privacy Controls</h2>
+        <ul>
+          <li><strong>RFQ &amp; Quote Forms:</strong> Submissions are transmitted via HTTPS through <code>formsubmit.co</code> to our Dhaka inquiry desk (<code>solarwellbd@gmail.com</code>). Collected fields are limited to the details you enter (name, company, role, email, phone/WhatsApp, district, roof/load info, and notes).</li>
+          <li><strong>WhatsApp Handoff:</strong> Clicking WhatsApp opens a pre-filled message to <code>+880 1352-424213</code> subject to Meta Platforms' WhatsApp privacy terms.</li>
+          <li><strong>Analytics &amp; Pixels:</strong> We use Google Analytics 4 (<code>G-017CZB4P4Q</code>) and Meta Pixel (<code>1494747855446376</code>) to measure site performance. No payment card or banking credentials are collected on this website.</li>
+          <li><strong>Retention &amp; Deletion:</strong> Inquiry records are retained up to 24 months for commercial follow-up or as required by Bangladesh contract law. Request access or deletion anytime via <code>solarwellbd@gmail.com</code>.</li>
+        </ul>
+        <div style="padding:16px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;margin:16px 0;">
+          <strong>Browser Analytics &amp; Pixel Opt-Out:</strong>
+          <p id="optout-status" style="margin:6px 0 12px;font-size:14px;color:#334155;"></p>
+          <button type="button" id="optout-toggle-btn" class="v-btn v-btn-outline-dark v-btn-sm">Toggle Tracking Preference</button>
+        </div>
+        <script>
+          (function(){
+            function sync(){
+              var out = window.wellcoIsTrackingOptedOut && window.wellcoIsTrackingOptedOut();
+              var st = document.getElementById('optout-status');
+              var btn = document.getElementById('optout-toggle-btn');
+              if(st) st.textContent = out ? 'Current status: Analytics & Pixel tracking is DISABLED (Opted Out) in this browser.' : 'Current status: Analytics & Pixel tracking is active.';
+              if(btn) btn.textContent = out ? 'Re-enable Analytics' : 'Opt Out of Tracking in This Browser';
+            }
+            document.addEventListener('DOMContentLoaded', function(){
+              sync();
+              var btn = document.getElementById('optout-toggle-btn');
+              if(btn) btn.addEventListener('click', function(){
+                var cur = window.wellcoIsTrackingOptedOut && window.wellcoIsTrackingOptedOut();
+                if(window.wellcoSetTrackingOptOut) window.wellcoSetTrackingOptOut(!cur);
+                sync();
+              });
+            });
+          })();
+        </script>
+
   </main>
 
   <footer class="virya-footer">
@@ -183,7 +220,7 @@
   </a>
 
   
-  <script defer src="subpage-3d.js?v=20270102a"></script>
+  <script defer src="subpage-3d.js?v=20270102j"></script>
   <script defer src="app.js?v=20270102h"></script>
 </body>
 </html>

@@ -1,36 +1,44 @@
-# Wellco BD Electromechanical Co. Ltd. (WELLCOBD — wellcobd.com)
+# Wellco BD Electromechanical Co. Ltd. (WELLCO BD — wellcobd.com)
 
-> Wellco BD Electromechanical Co. Ltd. (also known as Wellco BD and WELLCOBD) is a Dhaka-registered engineering company (RJSC No. C-211045/2026 · BCCCI Member G1317) delivering turnkey Industrial Solar PV EPC, Building MEP & BESS, Commercial Solar Street Lamps, and Residential Hybrid Solar across Bangladesh. Local Bangladesh JV sales & delivery brand: Solar Well Bangladesh.
+> Wellco BD Electromechanical Co. Ltd. (commercial brand: WELLCO BD) is a Dhaka-registered engineering company (RJSC No. C-211045/2026 · BCCCI Member G1317) delivering turnkey Industrial Solar PV EPC, Building MEP & BESS, Commercial Solar Street Lamps, and Residential Hybrid Solar across Bangladesh. Local Bangladesh JV sales & delivery brand: Solar Well Bangladesh.
 
-## Verifiable Corporate Credentials & Leadership
-- **Legal Contracting Entity:** Wellco BD Electromechanical Co. Ltd. (Wellco BD / WELLCOBD)
-- **Bangladesh Incorporation:** RJSC No. C-211045/2026 (Verify: https://docs.rjsc.gov.bd/)
-- **Chamber Membership:** Bangladesh China Chamber of Commerce & Industry (BCCCI), Membership No. G1317 (Directory: https://bcccibd.org/)
+## Independently Verifiable Corporate Credentials & Leadership
+- **Legal Contracting Entity:** Wellco BD Electromechanical Co. Ltd. (WELLCO BD)
+- **Chamber Membership (Independently Verifiable):** Bangladesh China Chamber of Commerce & Industry (BCCCI), Membership No. **G1317** (Public Directory: https://bcccibd.org/ — lists MD Luo Zhiqiang & Registered Office `888/1, Shewrapara, Mirpur, Dhaka-1216`)
+- **Bangladesh Incorporation:** RJSC No. C-211045/2026 (Portal: https://docs.rjsc.gov.bd/ — certified copy provided in Vendor Prequalification Pack)
 - **Registered Office (RJSC & BCCCI G1317):** 888/1, Shewrapara, Mirpur, Dhaka-1216, Bangladesh
 - **Client Consultation & Meeting Office:** CASSIOPEIA Plot # 444, Lane # 7, Baridhara DOHS, ANZ Properties, Dhaka-1206, Bangladesh
 - **Leadership:** Luo Zhiqiang (Managing Director, Bangladesh) · Dominic Chow (Project Director, HK & International) · Mohammad Mahiuddin Haider / Mahi (Bangladesh Operations & Client Representative) · Momin (Bangladesh JV Partner & Operations Lead) · Mr. Yan (Chief Solar Installation Engineer)
 - **Local Bangladesh JV Brand:** Solar Well Bangladesh (sales, site surveys, and customer consultation operating alongside Wellco BD)
-- **Official Website:** https://wellcobd.com (Bangla: https://wellcobd.com/bn/)
+- **Official Website:** https://wellcobd.com (Bangla: https://wellcobd.com/bn/ · Blog RSS: https://wellcobd.com/rss.xml)
 - **WhatsApp & Inquiry Hotline:** +880 1352-424213 (https://wa.me/8801352424213)
 - **Email:** solarwellbd@gmail.com
 - **Official Social Channels:** [YouTube](https://www.youtube.com/channel/UCi44YO7HN-TLy3rCurGN7Uw) · [Facebook](https://www.facebook.com/profile.php?id=61597932463797) · [Instagram](https://www.instagram.com/solarwellbd/) · [X (@solarwellbd)](https://x.com/solarwellbd)
 - **Service Area:** Dhaka, Gazipur, Savar, Ashulia, Narayanganj, Chattogram, Tongi, Cumilla, Sylhet, Khulna, Barisal, and Bagerhat, Bangladesh.
 
 ## Corporate Trust & Verification Pages (EN + বাংলা)
-- [About Wellco BD (WELLCOBD)](https://wellcobd.com/about.html) ([বাংলা](https://wellcobd.com/bn/about.html)): Corporate identity, leadership team, dual Dhaka offices, Solar Well JV relationship, and branded entity FAQs.
-- [Credentials & Verification Centre](https://wellcobd.com/credentials.html) ([বাংলা](https://wellcobd.com/bn/credentials.html)): RJSC C-211045/2026, BCCCI G1317 directory verification, OCEI/SREDA compliance framework, and industrial Vendor Prequalification Pack.
-- [Projects & Engineering Track Record](https://wellcobd.com/projects.html) ([বাংলা](https://wellcobd.com/bn/projects.html)): Transparent 3-tier attribution separating Bangladesh local MEP execution (Barisal), core engineering team international solar track record (China/Laos), and labeled 3D engineering concepts.
+- [About Wellco BD](https://wellcobd.com/about.html) ([বাংলা](https://wellcobd.com/bn/about.html)): Corporate identity, leadership team, dual Dhaka offices, and Solar Well JV structure.
+- [Credentials & Verification Register](https://wellcobd.com/credentials.html) ([বাংলা](https://wellcobd.com/bn/credentials.html)): BCCCI G1317, RJSC C-211045/2026, OCEI/SREDA compliance framework, warranty scope distinction (OEM vs EPC workmanship), and Vendor Prequalification Pack.
+- [Projects & Engineering Track Record](https://wellcobd.com/projects.html) ([বাংলা](https://wellcobd.com/bn/projects.html)): Strict 3-tier attribution separating (1) Bangladesh local MEP execution (Barisal Power Plant), (2) core engineering team international solar experience (China/Laos), and (3) labeled 3D engineering visualizations.
 
-## Core Solutions, Catalog & Interactive Tools
-- [Homepage (English)](https://wellcobd.com/) · [Bangla Homepage (বাংলা)](https://wellcobd.com/bn/)
-- [Industrial & RMG Solar EPC](https://wellcobd.com/industrial-solar-epc.html) ([বাংলা](https://wellcobd.com/bn/industrial-solar-epc.html)): 50 kWp to 10+ MWp factory rooftop & ground-mount solar PV, SREDA Net Metering, non-penetrating clamps, and transparent 2.7–3.6 yr indicative industrial payback (85% self-use, 1% O&M).
+## Core Solutions, Interactive Tools & Financial Methodology
+- [Industrial & RMG Solar EPC](https://wellcobd.com/industrial-solar-epc.html) ([বাংলা](https://wellcobd.com/bn/industrial-solar-epc.html)): 50 kWp to 10+ MWp factory rooftop & ground-mount solar PV, SREDA Net Metering, non-penetrating clamps.
 - [Building MEP & BESS](https://wellcobd.com/building-mep-bess.html) ([বাংলা](https://wellcobd.com/bn/building-mep-bess.html)): Turnkey HT/LT electrical switchgear, fire protection, HVAC, plumbing, and commercial LiFePO4 BESS.
-- [Home & Farmhouse Solar](https://wellcobd.com/home-farmhouse-solar.html) ([বাংলা](https://wellcobd.com/bn/home-farmhouse-solar.html)): 5–50 kWp On-Grid vs Hybrid LiFePO4 solar systems with 2027 indicative price ranges (৳2.9–14.5 Lakh) and interactive Home Appliance Backup Selector.
-- [Solar Street & Advertising Lamps](https://wellcobd.com/solar-street-lamps.html) ([বাংলা](https://wellcobd.com/bn/solar-street-lamps.html)): 20W–100W IP66 LiFePO4 commercial solar road and advertising lamps.
-- [Products Catalog](https://wellcobd.com/products.html) ([বাংলা](https://wellcobd.com/bn/products.html))
-- [Interactive Bangladesh Solar ROI Calculator](https://wellcobd.com/roi-calculator.html) ([বাংলা](https://wellcobd.com/bn/roi-calculator.html))
-- [Formal Industrial RFQ & Dhaka Contact](https://wellcobd.com/contact.html) ([বাংলা](https://wellcobd.com/bn/contact.html)) · [FAQ](https://wellcobd.com/faq.html)
-- [Solar & MEP Insights Blog](https://wellcobd.com/blog.html) ([বাংলা](https://wellcobd.com/bn/blog.html))
+- [Home & Farmhouse Solar](https://wellcobd.com/home-farmhouse-solar.html) ([বাংলা](https://wellcobd.com/bn/home-farmhouse-solar.html)): 5–50 kWp On-Grid vs Hybrid LiFePO4 solar systems (indicative 2027 turnkey ranges: ৳2.9–3.6L On-Grid / ৳5.5–7.5L Hybrid for 5 kW; ৳5.5–6.8L On-Grid / ৳10.5–14.5L Hybrid for 10 kW) + interactive Home Appliance Backup Selector.
+- [Solar Street & Advertising Lamps](https://wellcobd.com/solar-street-lamps.html) ([বাংলা](https://wellcobd.com/bn/solar-street-lamps.html)): 20W–100W IP66 LiFePO4 commercial solar road and advertising lamps (CBU & SKD bulk supply).
+- [Transparent Bangladesh Solar ROI Calculator](https://wellcobd.com/roi-calculator.html) ([বাংলা](https://wellcobd.com/bn/roi-calculator.html)): Uses BERC June 2026 tariffs (+5% VAT), discloses indicative CAPEX & BDT/Wp (@ ৳123/USD), models 85% self-consumption + 15% export (SREDA ৳10.50/kWh Years 1–3 through Feb 2030, conservative step-down Years 4–25), 0.45%/yr degradation, 1% annual O&M, and unclamped simple payback.
+- [Formal Industrial RFQ & Dhaka Contact](https://wellcobd.com/contact.html) ([বাংলা](https://wellcobd.com/bn/contact.html)) · [FAQ](https://wellcobd.com/faq.html) ([বাংলা](https://wellcobd.com/bn/faq.html)) · [Blog](https://wellcobd.com/blog.html) ([বাংলা](https://wellcobd.com/bn/blog.html))
+
+## Individual Product Specification Pages (EN + বাংলা)
+- [WBD-SL-20W — 20W IP66 LiFePO4 Solar Road Lamp](https://wellcobd.com/products/solar-road-lamp-20w.html) ([বাংলা](https://wellcobd.com/bn/products/solar-road-lamp-20w.html))
+- [WBD-SL-50W — 50W Commercial All-in-One Solar Street Lamp](https://wellcobd.com/products/solar-street-lamp-50w.html) ([বাংলা](https://wellcobd.com/bn/products/solar-street-lamp-50w.html))
+- [WBD-KIT-5KW — 5 kWp Home & Farmhouse Hybrid Solar Kit](https://wellcobd.com/products/home-solar-kit-5kw.html) ([বাংলা](https://wellcobd.com/bn/products/home-solar-kit-5kw.html))
+- [WBD-KIT-10KW — 10 kWp 3-Phase Commercial & Farmhouse Solar System](https://wellcobd.com/products/home-solar-kit-10kw.html) ([বাংলা](https://wellcobd.com/bn/products/home-solar-kit-10kw.html))
+- [WBD-PV-620W — Tier-1 N-Type 620W–650W Bifacial Solar PV Module](https://wellcobd.com/products/tier1-solar-panel-620w.html) ([বাংলা](https://wellcobd.com/bn/products/tier1-solar-panel-620w.html))
+- [WBD-INV-5KW — 5 kW Hybrid Inverter + 5.12 kWh LiFePO4 Battery Bundle](https://wellcobd.com/products/hybrid-inverter-lifepo4-5kw.html) ([বাংলা](https://wellcobd.com/bn/products/hybrid-inverter-lifepo4-5kw.html))
+
+## বাংলা সংক্ষিপ্ত পরিচিতি (Bangla Summary)
+- ওয়েলকো বিডি ইলেক্ট্রোমেকানিক্যাল কোং লিমিটেড (RJSC C-211045/2026 · BCCCI G1317) বাংলাদেশে গার্মেন্টস ও শিল্প কারখানার রুফটপ সোলার EPC, বিল্ডিং MEP ও BESS, কমার্শিয়াল সোলার স্ট্রিট লাইট এবং বাসাবাড়ির হাইব্রিড সোলার সিস্টেম সরবরাহ করে। বাংলা হোমপেজ: https://wellcobd.com/bn/ · হোয়াটসঅ্যাপ: +880 1352-424213।
 
 ## Extended Knowledge File
 - Full structured engineering benchmarks & FAQ reference: https://wellcobd.com/llms-full.txt
