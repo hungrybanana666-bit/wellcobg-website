@@ -1024,3 +1024,160 @@ h1, h2, h3, h4, .v-h2, .v-kpi-num, .v-sla-num, .v-brand strong {
   .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
 }
 
+/* ==========================================================================
+   V9 MOBILE HAMBURGER MENU (<= 1080px, Matches Floating Pill Aesthetic)
+   ========================================================================== */
+.v-menu-btn {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.v-menu-btn span {
+  display: block;
+  width: 15px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.22s ease, opacity 0.18s ease;
+}
+.virya-header.scrolled .v-menu-btn {
+  background: var(--concrete);
+  border-color: var(--hairline);
+  color: var(--obsidian);
+}
+.v-menu-btn[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(5.6px) rotate(45deg);
+}
+.v-menu-btn[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.v-menu-btn[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-5.6px) rotate(-45deg);
+}
+
+.v-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 154;
+  background: rgba(17, 18, 20, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.v-mobile-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.v-mobile-drawer {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  width: min(calc(100% - 20px), 440px);
+  z-index: 158;
+  background: rgba(17, 18, 20, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: 0 24px 48px rgba(17, 18, 20, 0.34);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+}
+.v-mobile-drawer.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.v-mobile-drawer nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.v-mobile-drawer nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.18s ease;
+}
+.v-mobile-drawer nav a::after {
+  content: '→';
+  font-size: 13px;
+  opacity: 0.45;
+}
+.v-mobile-drawer nav a:hover,
+.v-mobile-drawer nav a:active {
+  background: rgba(255, 255, 255, 0.10);
+}
+.v-mobile-drawer-cta {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.v-mobile-drawer-cta a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--obsidian);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.v-mobile-drawer-cta a::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wa-green);
+}
+
+@media (max-width: 1080px) {
+  .v-menu-btn {
+    display: inline-flex;
+  }
+}
+@media (max-width: 640px) {
+  .v-menu-btn {
+    width: 30px;
+    height: 30px;
+  }
+  .v-menu-btn span {
+    width: 13px;
+  }
+  .v-mobile-drawer {
+    top: 58px;
+  }
+}
+
+

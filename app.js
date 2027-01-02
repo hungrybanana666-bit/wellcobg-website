@@ -8,6 +8,62 @@
     onScroll();
   }
 
+  // Mobile Hamburger Menu (<= 1080px) — auto-built from page's exact .v-nav links (EN or বাংলা)
+  if (header) {
+    const nav = header.querySelector('.v-nav');
+    const rightSlot = header.querySelector('.v-header-right');
+    if (nav && rightSlot && !header.querySelector('.v-menu-btn')) {
+      const isBn = (document.documentElement.lang || '').toLowerCase().startsWith('bn');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'v-menu-btn';
+      btn.setAttribute('aria-label', isBn ? 'মেনু খুলুন' : 'Toggle navigation menu');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<span></span><span></span><span></span>';
+      rightSlot.appendChild(btn);
+
+      const backdrop = document.createElement('div');
+      backdrop.className = 'v-mobile-backdrop';
+
+      const drawer = document.createElement('div');
+      drawer.className = 'v-mobile-drawer';
+      drawer.setAttribute('role', 'dialog');
+      drawer.setAttribute('aria-label', isBn ? 'মোবাইল নেভিগেশন' : 'Mobile Navigation');
+
+      const mNav = document.createElement('nav');
+      nav.querySelectorAll('a').forEach((origLink) => {
+        const a = document.createElement('a');
+        a.href = origLink.getAttribute('href') || '#';
+        a.textContent = origLink.textContent.trim();
+        a.addEventListener('click', () => setOpen(false));
+        mNav.appendChild(a);
+      });
+      drawer.appendChild(mNav);
+
+      const ctaWrap = document.createElement('div');
+      ctaWrap.className = 'v-mobile-drawer-cta';
+      const waLink = document.createElement('a');
+      waLink.href = 'https://wa.me/8801352424213?text=Hello%20Wellco%20BD%2C%20I%20would%20like%20a%20solar%20quote%20in%20Bangladesh.';
+      waLink.target = '_blank';
+      waLink.rel = 'noopener';
+      waLink.textContent = isBn ? 'হোয়াটসঅ্যাপ +880 1352-424213' : 'WhatsApp +880 1352-424213';
+      ctaWrap.appendChild(waLink);
+      drawer.appendChild(ctaWrap);
+
+      document.body.appendChild(backdrop);
+      document.body.appendChild(drawer);
+
+      function setOpen(open) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        drawer.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+      }
+      btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+      backdrop.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    }
+  }
+
   // Filter Pills (works for Projects, Products, and Blog Hub cards)
   const filterBtns = document.querySelectorAll('.v-filter-btn');
   const filterItems = document.querySelectorAll('[data-cat]');

@@ -156,9 +156,10 @@ def render_page(store: dict, p: dict, lang: str) -> str:
   <link rel="alternate" hreflang="bn-BD" href="{bn_url}" />
   <link rel="alternate" hreflang="x-default" href="{en_url}" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="stylesheet" href="{prefix}styles.css?v=20270102b" />
+  <link rel="stylesheet" href="{prefix}styles.css?v=20270102h" />
   <script defer src="{prefix}tracking.js?v=20270102c"></script>
   <script defer src="{prefix}cart.js?v=20270102a"></script>
+  <script defer src="{prefix}app.js?v=20270102h"></script>
   {schemas}
 </head>
 <body>

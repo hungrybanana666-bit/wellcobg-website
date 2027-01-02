@@ -151,7 +151,7 @@ def footer_html(lang: str, depth: int) -> str:
     <span>WhatsApp +880 1352-424213</span>
   </a>
   <script defer src="{prefix}subpage-3d.js?v=20270102a"></script>
-  <script defer src="{prefix}app.js?v=20261230a"></script>"""
+  <script defer src="{prefix}app.js?v=20270102h"></script>"""
     return f"""  <footer class="virya-footer">
     <div class="vf-grid">
       <div class="vf-col">
@@ -201,7 +201,7 @@ def footer_html(lang: str, depth: int) -> str:
     <span>WhatsApp +880 1352-424213</span>
   </a>
   <script defer src="{prefix}subpage-3d.js?v=20270102a"></script>
-  <script defer src="{prefix}app.js?v=20261230a"></script>"""
+  <script defer src="{prefix}app.js?v=20270102h"></script>"""
 
 
 def write_checked(rel_path: str, content: str) -> None:
@@ -298,7 +298,7 @@ def build_article_page(cfg: dict) -> None:
   <meta name="twitter:image:alt" content="{cfg['img1_alt']}" />
 {FONTS_HTML}
   <link rel="preload" as="image" href="{prefix}assets/img/hero_poster.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="{prefix}styles.css?v=20270102f" />
+  <link rel="stylesheet" href="{prefix}styles.css?v=20270102h" />
   <script defer src="{prefix}tracking.js?v=20270102e"></script>
   <script type="application/ld+json">{json.dumps(article_ld, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
@@ -439,7 +439,7 @@ def build_bn_solution_page(cfg: dict) -> None:
   <meta name="twitter:image" content="https://wellcobd.com/{cfg['img1']}" />
 {FONTS_HTML}
   <link rel="preload" as="image" href="../assets/img/hero_poster.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="../styles.css?v=20270102f" />
+  <link rel="stylesheet" href="../styles.css?v=20270102h" />
   <script defer src="../tracking.js?v=20270102e"></script>
   <script type="application/ld+json">{json.dumps(service_ld, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
@@ -643,7 +643,7 @@ def build_bn_blog_hub() -> None:
   <meta name="twitter:card" content="summary_large_image" />
 {FONTS_HTML}
   <link rel="preload" as="image" href="../assets/img/hero_poster.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="../styles.css?v=20270102f" />
+  <link rel="stylesheet" href="../styles.css?v=20270102h" />
   <script defer src="../tracking.js?v=20270102e"></script>
   <script type="application/ld+json">{json.dumps(bc_ld, ensure_ascii=False)}</script>
 </head>
@@ -726,7 +726,7 @@ def build_bn_contact() -> None:
   <meta name="twitter:card" content="summary_large_image" />
 {FONTS_HTML}
   <link rel="preload" as="image" href="../assets/img/hero_poster.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="../styles.css?v=20270102f" />
+  <link rel="stylesheet" href="../styles.css?v=20270102h" />
   <script defer src="../tracking.js?v=20270102e"></script>
   <script type="application/ld+json">{json.dumps(bc_ld, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(lb_ld, ensure_ascii=False)}</script>
