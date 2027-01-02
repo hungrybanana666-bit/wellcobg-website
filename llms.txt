@@ -28,3 +28,11 @@
 
 ## Extended Knowledge File
 - Full structured engineering benchmarks & FAQ reference: https://wellcobd.com/llms-full.txt
+
+## Regional Bangladesh Service Hubs (EN + বাংলা)
+- [Gazipur, Savar & Ashulia RMG Solar EPC](https://wellcobd.com/solar-epc-gazipur-savar.html) ([বাংলা](https://wellcobd.com/bn/solar-epc-gazipur-savar.html)): BREB/PBS Net Metering, zero-drill standing-seam clamps, Higg FEM/LEED compliance.
+- [Chattogram Coastal Solar EPC & Farmhouses](https://wellcobd.com/solar-epc-chattogram.html) ([বাংলা](https://wellcobd.com/bn/solar-epc-chattogram.html)): BPDB integration, C5 coastal anti-corrosion, cyclone-rated mounting, CFR Chattogram Port MW supply.
+- [Dhaka & Narayanganj Solar EPC](https://wellcobd.com/solar-epc-dhaka-narayanganj.html) ([বাংলা](https://wellcobd.com/bn/solar-epc-dhaka-narayanganj.html)): DESCO/DPDC Net Metering, elevated concrete-roof H-beam canopies, Baridhara DOHS 48-hour O&M.
+
+## 2027 Bangladesh Energy Crisis & Solar Shield Briefing
+- [Bangladesh Fuel & Diesel Price Surge (US–Iran Crisis 2026–2027) Solar Shield Guide](https://wellcobd.com/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html) ([বাংলা](https://wellcobd.com/bn/blog/bangladesh-fuel-diesel-hike-us-iran-war-solar-shield-2027.html)): Comparing ~BDT 135/L diesel generators (BDT 35–48/kWh) and BERC industrial grid tariffs against ~BDT 4.0–4.5/kWh rooftop solar LCOE and the Feb 28, 2027 SREDA BDT 10.50/kWh surplus buy-back window.
