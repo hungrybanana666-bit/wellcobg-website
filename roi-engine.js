@@ -212,11 +212,9 @@
       }
     }
 
-    // Honest unclamped payback (if >25 yrs, calculate simple ratio honestly)
-    const finalPaybackYrs = paybackYears !== null
-      ? paybackYears
-      : (yr1NetBdt > 0 ? capexBdt / yr1NetBdt : 99.9);
-    const consPaybackYrs = yr1ConsNetBdt > 0 ? (capexBdt / yr1ConsNetBdt) : 99.9;
+    // Honest unclamped payback: null if not recovered within the 25-year modeling horizon
+    const finalPaybackYrs = paybackYears;
+    const consPaybackYrs = yr1ConsNetBdt > 0 && (capexBdt / yr1ConsNetBdt) <= 25 ? (capexBdt / yr1ConsNetBdt) : null;
 
     return {
       categoryKey: cat === CATEGORIES[categoryKey] ? categoryKey : 'large_industrial',
@@ -362,10 +360,10 @@
       const r = calculateSolarRoi(catKey, parsed);
       if (kwpRange) kwpRange.value = String(Math.min(parseFloat(kwpRange.max || 5000), parsed));
 
-      const paybackLabel = r.paybackYears >= 25
-        ? (IS_BN ? '>২৫ বছর' : '>25 Years')
+      const paybackLabel = r.paybackYears === null
+        ? (IS_BN ? '২৫ বছরে উঠে আসে না' : 'Not recovered in 25 yrs')
         : (IS_BN ? `~${r.paybackYears.toFixed(1)} বছর` : `~${r.paybackYears.toFixed(1)} Years`);
-      const consLabel = r.conservativePaybackYears >= 25
+      const consLabel = r.conservativePaybackYears === null
         ? (IS_BN ? '>২৫ বছর' : '>25 yrs')
         : (IS_BN ? `~${r.conservativePaybackYears.toFixed(1)} বছর` : `~${r.conservativePaybackYears.toFixed(1)} yrs`);
 
@@ -493,8 +491,9 @@
             monthlyNetSavingsYr1Bdt: Math.round(r.monthlyNetBdt),
             annualNetSavingsYr1Bdt: Math.round(r.yr1NetBdt),
             lifetime25YrNetSavingsBdt: Math.round(r.total25YrNetBdt),
-            indicativePaybackYears: Number(r.paybackYears.toFixed(1)),
-            conservativePaybackYears: Number(r.conservativePaybackYears.toFixed(1)),
+            indicativePaybackYears: r.paybackYears !== null ? Number(r.paybackYears.toFixed(1)) : null,
+            paybackStatus: r.paybackYears !== null ? 'recovered_within_25_years' : 'not_recovered_within_25_years',
+            conservativePaybackYears: r.conservativePaybackYears !== null ? Number(r.conservativePaybackYears.toFixed(1)) : null,
             methodologyNote: '85% self-consumption, 15% export (৳10.50/kWh Years 1–3 through Feb 2030, conservative step-down Years 4–25), 0.45%/yr degradation, 1% CAPEX annual O&M, undiscounted.',
             whatsappContact: 'https://wa.me/8801352424213',
           };

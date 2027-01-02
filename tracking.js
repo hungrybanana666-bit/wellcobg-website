@@ -131,7 +131,7 @@
 
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, payload);
-      if (eventName === 'whatsapp_click' || eventName === 'rfq_delivered') {
+      if (eventName === 'whatsapp_click' || eventName === 'rfq_delivered' || eventName === 'order_inquiry_delivered') {
         window.gtag('event', 'generate_lead', Object.assign({ lead_method: eventName }, payload));
       }
     }
@@ -139,7 +139,7 @@
     if (typeof window.fbq === 'function') {
       if (eventName === 'whatsapp_click') {
         window.fbq('track', 'Contact', payload);
-      } else if (eventName === 'rfq_delivered' || eventName === 'order_inquiry_prepared') {
+      } else if (eventName === 'rfq_delivered' || eventName === 'order_inquiry_delivered') {
         window.fbq('track', 'Lead', payload);
       } else if (eventName === 'roi_calculator_complete' || eventName === 'file_download' || eventName === 'view_item') {
         window.fbq('track', 'ViewContent', payload);
@@ -154,7 +154,7 @@
 
     if (window.ttq && typeof window.ttq.track === 'function') {
       if (eventName === 'whatsapp_click') window.ttq.track('Contact', payload);
-      else if (eventName === 'rfq_delivered' || eventName === 'order_inquiry_prepared') window.ttq.track('SubmitForm', payload);
+      else if (eventName === 'rfq_delivered' || eventName === 'order_inquiry_delivered') window.ttq.track('SubmitForm', payload);
       else if (eventName === 'roi_calculator_complete') window.ttq.track('ViewContent', payload);
     }
   };

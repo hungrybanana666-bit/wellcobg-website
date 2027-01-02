@@ -13,7 +13,29 @@
   function loadCart() {
     try {
       const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-      return Array.isArray(raw) ? raw : [];
+      if (!Array.isArray(raw)) return [];
+      // Migrate legacy modes (direct_buy -> quote_request, booking_deposit -> booking_quote) and merge duplicate SKUs
+      const merged = [];
+      for (const item of raw) {
+        if (!item || !item.id) continue;
+        const normMode = item.mode === 'booking_deposit' || item.mode === 'booking_quote' ? 'booking_quote' : 'quote_request';
+        const qty = Math.max(1, parseInt(item.qty || 1, 10));
+        const existing = merged.find((x) => x.id === item.id);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          merged.push({
+            id: item.id,
+            slug: item.slug || '',
+            name: item.name || item.id,
+            unit_bdt: item.unit_bdt !== null && item.unit_bdt !== undefined && !isNaN(Number(item.unit_bdt)) ? Number(item.unit_bdt) : null,
+            mode: normMode,
+            image: item.image || '',
+            qty,
+          });
+        }
+      }
+      return merged;
     } catch (e) {
       return [];
     }
@@ -37,8 +59,8 @@
     formatBDT,
     addItem(item) {
       const items = loadCart();
-      const mode = item.mode || 'quote_request';
-      const idx = items.findIndex((x) => x.id === item.id && x.mode === mode);
+      const mode = item.mode === 'booking_deposit' || item.mode === 'booking_quote' ? 'booking_quote' : 'quote_request';
+      const idx = items.findIndex((x) => x.id === item.id);
       const qty = Math.max(1, parseInt(item.qty || 1, 10));
       if (idx >= 0) {
         items[idx].qty += qty;
@@ -290,9 +312,9 @@
         relayOk = false;
       }
 
-      // Honest analytics: NEVER fire 'purchase' without verified backend payment
+      // Honest analytics: NEVER fire 'purchase' without verified backend payment; only count delivered inquiries as leads
       if (typeof window.wellcoTrack === 'function') {
-        window.wellcoTrack('order_inquiry_prepared', {
+        window.wellcoTrack(relayOk ? 'order_inquiry_delivered' : 'order_inquiry_delivery_failed', {
           inquiry_id: inquiryId,
           relay_delivered: relayOk,
           num_items: window.WellcoCart.count(),
